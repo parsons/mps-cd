@@ -1,38 +1,44 @@
 <aside>
 	<h2>{{ text.explore.heading }}</h2>
-	{% for cohort in projects %}
-		<details {%- if forloop.first %} open{% endif %} name="explore">
-			<summary>{{ cohort.year }}</summary>
-			<ul>
-				{% assign sorted = cohort.projects | sort_natural: 'title' %}
-				{% for project in sorted %}
-					<li>
-						<hgroup>
-							<h3>
-								<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
-									{{- project.title -}}
-								</a>
-							</h3>
-							<address>
-								<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
-									{{- project.student.first }} {{ project.student.last -}}
-								</a>
-							</address>
-						</hgroup>
-						{% if project.description %}
-							<section>
-								{{ project.description | markdown }}
-							</section>
-						{% endif %}
-						<figure>
-							{% for image in project.images %}
-								{% resizedImg image 120 %}
-							{% endfor %}
-						</figure>
-					</li>
-				{% endfor %}
-			</ul>
-		</details>
-	{% endfor %}
+	<ul>
+		{% for cohort in projects %}
+			<li>
+				<details {%- if forloop.first %} open{% endif %} name="explore">
+					<summary>
+						<h3>{{ cohort.year }}</h3>
+					</summary>
+					<ul>
+						{% assign sorted = cohort.projects | sort_natural: 'title' %}
+						{% for project in sorted %}
+							<li>
+								<hgroup>
+									<h4>
+										<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
+											{{- project.title -}}
+										</a>
+									</h4>
+									<address>
+										<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
+											{{- project.student.first }} {{ project.student.last -}}
+										</a>
+									</address>
+								</hgroup>
+								{% if project.description %}
+									<section>
+										{{ project.description | markdown }}
+									</section>
+								{% endif %}
+								<figure>
+									{% for image in project.images %}
+										{% resizedImg image 120 %}
+									{% endfor %}
+								</figure>
+							</li>
+						{% endfor %}
+					</ul>
+				</details>
+			</li>
+		{% endfor %}
+	</ul>
 	{{ text.explore.license | markdown }}
 </aside>
