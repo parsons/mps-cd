@@ -22,13 +22,13 @@ export default (config) => {
 	// Set common base layout for everything.
 	config.addGlobalData('layout', 'base.liquid')
 
-	config.addPassthroughCopy('assets/reset.css')
+	config.addPassthroughCopy('assets/styles/reset.css')
 
 	// Try to future-proof `styles.liquid` for eventual rename:
 	// https://github.com/11ty/eleventy-plugin-bundle/blob/main/src/BundlePlucker.js#L8-L12
 	config.addBundle('css', {
 		bundleHtmlContentFromSelector: 'style[buildawesome:bucket="components"]',
-		toFileDirectory: 'assets',
+		toFileDirectory: 'assets/styles',
 	})
 
 	// Full rebuilds are needed for re-bundling.
@@ -62,7 +62,7 @@ export default (config) => {
 
 	// Resize images.
 	config.addAsyncShortcode('resizedImg', async function (src, size) {
-		const urlPath = '/assets/'
+		const urlPath = '/assets/images/'
 
 		// `eleventy-img` sizes by width only, so get the intrinsic separately.
 		const { width: srcWidth, height: srcHeight } =
@@ -89,7 +89,7 @@ export default (config) => {
 
 	// Copy cached images into the real output after each build.
 	config.on('buildawesome.after', () => {
-		fs.cpSync(outputDir, path.join(config.directories.output, 'assets'), { recursive: true })
+		fs.cpSync(outputDir, path.join(config.directories.output, 'assets/images'), { recursive: true })
 	})
 
 	return {
