@@ -1,6 +1,11 @@
 /* Base variables. */
 :root {
-	--size:    18;
+	--size--small:  12;
+	--size--base:   18;
+	--size--medium: 24;
+	--size--large:  32;
+	--size--extra:  56;
+
 	--leading: calc(4 / 3);
 
 	/* Colors. */
@@ -12,6 +17,10 @@
 
 	/* “Not a phone.” */
 	@media (width >= 28em) and (height >= 60em), (width >= 60em) and (height >= 28em) {
-		--size: 22;
+		--size--small:  14;
+		--size--base:   22;
+		--size--medium: 32;
+		--size--large:  56;
+		--size--extra:  96;
 	}
 }

@@ -4,7 +4,7 @@
 	-webkit-text-size-adjust: none;
 
 	font-family:    var(--family, sans-serif);
-	font-size:      calc((var(--size) / 16) * 100%);
+	font-size:      calc((var(--size--base) / 16) * 100%);
 	font-synthesis: none;
 	line-height:    var(--leading);
 
