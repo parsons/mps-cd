@@ -1,5 +1,7 @@
 {% css 'base' %}
-	{% renderFile './assets/styles/base.css' %}
+	{% comment %} These are (naïvely) concatenated/bundled into one file, below! {% endcomment %}
+	{% renderFile './assets/styles/variables.css' %}
+	{% renderFile './assets/styles/fonts.css' %}
 {% endcss %}
 <style>
 	@layer reset, base, components;

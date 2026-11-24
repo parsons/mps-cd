@@ -1,0 +1,10 @@
+/* Base variables. */
+:root {
+	--size:    18;
+	--leading: calc(4 / 3);
+
+	/* “Not a phone.” */
+	@media (width >= 28em) and (height >= 60em), (width >= 60em) and (height >= 28em) {
+		--size: 22;
+	}
+}

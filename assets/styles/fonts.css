@@ -1,0 +1,20 @@
+:where(:root) {
+	-moz-osx-font-smoothing:  grayscale;
+	-webkit-font-smoothing:   antialiased;
+	-webkit-text-size-adjust: none;
+
+	font-family:    var(--family, sans-serif);
+	font-size:      calc((var(--size) / 16) * 100%);
+	font-synthesis: none;
+	line-height:    var(--leading);
+
+	:where(*, ::before, ::after) {
+		color:          var(--color, currentcolor);
+		font-family:    var(--family, sans-serif);
+		font-size:      var(--size, 1rem);
+		letter-spacing: var(--kerning, 0em);
+		line-height:    var(--leading, 1rlh);
+		text-box:       trim-both cap alphabetic;
+		text-wrap:      var(--wrap, pretty);
+	}
+}
