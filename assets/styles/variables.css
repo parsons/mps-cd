@@ -3,6 +3,13 @@
 	--size:    18;
 	--leading: calc(4 / 3);
 
+	/* Colors. */
+	--color:      black;
+	--background: white;
+
+	--aqua:   #b8f8f0;
+	--violet: #8e93f7;
+
 	/* “Not a phone.” */
 	@media (width >= 28em) and (height >= 60em), (width >= 60em) and (height >= 28em) {
 		--size: 22;
