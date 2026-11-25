@@ -1,12 +1,15 @@
 /* Base variables. */
 :root {
-	--size--small:  12;
-	--size--base:   18;
-	--size--medium: 24;
-	--size--large:  32;
-	--size--extra:  56;
+	--family: sans-serif; /* Default/OS! */
 
-	--leading: calc(4 / 3);
+	--size--base: 22;
+
+	--size--small:  0.666rem;
+	--size--medium: 1.125rem;
+	--size--large:  1.5rem;
+	--size--extra:  2.5rem;
+
+	--leading: calc(1cap + 1ex);
 
 	/* Colors. */
 	--color:      black;
@@ -17,10 +20,11 @@
 
 	/* “Not a phone.” */
 	@media (width >= 28em) and (height >= 60em), (width >= 60em) and (height >= 28em) {
-		--size--small:  14;
-		--size--base:   22;
-		--size--medium: 32;
-		--size--large:  56;
-		--size--extra:  96;
+		--size--base: 26;
+
+		--size--small:  0.6rem;
+		--size--medium: 1.25rem;
+		--size--large:  2rem;
+		--size--extra:  3.5rem;
 	}
 }
