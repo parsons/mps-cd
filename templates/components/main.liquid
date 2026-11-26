@@ -1,22 +1,37 @@
 <style buildawesome:bucket="components">
-	main {
-		background-color: var(--background);
-		position:         relative;
-		z-index:          1;
+	body > details {
+		background-color:      var(--background);
+		display:               grid;
+		grid-template-columns: auto 1fr;
+		inset-block:           0;
+		position:              fixed;
+		z-index:               1;
 
-		details {
+		> summary {
+			--size: var(--size--small);
 
-			&::details-content {
-				padding: var(--gutter);
-			}
+			border-block-end: var(--border);
+			display:          none;
+			overflow:         hidden;
+			padding:          1cap;
+			text-align:       center;
+			text-overflow:    ellipsis;
+			white-space:      nowrap;
+			writing-mode:     sideways-lr;
+
+			@media (width >= 28em) { display: block }
 		}
+
+		&::details-content { overflow-y: scroll }
+
+		main { padding: var(--gutter) }
 	}
 </style>
-<main>
-	<details open>
-		<summary>{{ text.schoolFull }} – {{ text.program }} – {{ text.concentration }}</summary>
+<details open>
+	<summary>{{ text.schoolFull }} – {{ text.program }} – {{ text.concentration }}</summary>
+	<main>
 		{% include 'nav.liquid' %}
 		{% include 'article.liquid' %}
 		{% include 'footer.liquid' %}
-	</details>
-</main>
+	</main>
+</details>

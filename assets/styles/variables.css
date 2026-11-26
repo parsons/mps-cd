@@ -12,6 +12,8 @@
 	--leading: 3ex;
 	--gutter:  2rex;
 
+	--border: 0.075rem solid currentColor;
+
 	--enlargement: 0.25rem;
 	--focus:       2px; /* Don’t scale with type. */
 	--underline:   0.075em;
