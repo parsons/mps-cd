@@ -9,7 +9,8 @@
 	--size--large:  1.5rem;
 	--size--extra:  2.5rem;
 
-	--leading: calc(1cap + 1ex);
+	--leading: 3ex;
+	--gutter:  2rex;
 
 	--enlargement: 0.25rem;
 	--focus:       2px; /* Don’t scale with type. */
