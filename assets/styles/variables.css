@@ -11,6 +11,10 @@
 
 	--leading: calc(1cap + 1ex);
 
+	--enlargement: 0.25rem;
+	--focus:       2px; /* Don’t scale with type. */
+	--underline:   0.075em;
+
 	/* Colors. */
 	--color:      black;
 	--background: white;
