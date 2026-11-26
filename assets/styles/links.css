@@ -1,5 +1,6 @@
 :where(:root) { -webkit-tap-highlight-color: transparent }
 
+/* Block links. */
 a:where([href]), summary {
 	cursor:         pointer;
 	display:        block;
@@ -23,4 +24,22 @@ a:where([href]), summary {
 		inset:    calc(-1 * var(--enlargement));
 		position: absolute;
 	}
+}
+
+/* Inline. */
+:where(p) a {
+	box-decoration-break:      clone; /* “Restart” inline `padding`/`margin` on wrapped links. */
+	display:                   inline;
+	line-height:               inherit;
+	margin:                    calc(-1 * var(--enlargement));
+	outline-offset:            unset;
+	padding:                   var(--enlargement);
+	position:                  unset;
+	text-decoration-color:     var(--color);
+	text-decoration-line:      underline;
+	text-decoration-thickness: var(--underline);
+	text-underline-offset:     calc(1cap - 1ex - var(--underline));
+
+	/* Might wrap, so no pseudo. */
+	&::after { all: unset }
 }
