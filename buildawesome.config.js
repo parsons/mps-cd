@@ -17,7 +17,8 @@ const toRelative = (from, target) => {
 const outputDir = '.cache/'
 
 export default (config) => {
-	config.setServerOptions({ host: '0.0.0.0' }) // Allow local IP/hostname for `--serve`.
+	// Allow local IP/hostname for `--serve`.
+	config.setServerOptions({ host: '0.0.0.0', allowedHosts: ['.local'] })
 
 	// Set common base layout for everything.
 	config.addGlobalData('layout', 'base.liquid')
