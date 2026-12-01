@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import Image from '@11ty/eleventy-img'
 import markdownIt from 'markdown-it'
 import path from 'node:path'
+import pngToIco from 'png-to-ico'
 
 // Relative URL helper.
 const toRelative = (from, target) => {
@@ -96,9 +97,20 @@ export default (config) => {
 		return `<img alt="" decoding="async" height="${ height / 2 }" loading="lazy" src="${ toRelative(this.page.url, url) }" width="${ width / 2 }">`
 	})
 
-	// Copy cached images into the real output after each build.
-	config.on('buildawesome.after', () => {
+	config.on('buildawesome.after', async ({ runMode, outputMode }) => {
+		// Copy cached images into the real output after each build.
 		fs.cpSync(outputDir, path.join(config.directories.output, 'assets/images'), { recursive: true })
+
+		// Generate legacy `favicon.ico` on build.
+		if (runMode === 'build' && outputMode === 'fs') {
+			const { png: [{ buffer }] } = await Image('assets/icons/favicon.svg', {
+				dryRun: true,
+				formats: ['png'],
+				widths: [64],
+			})
+
+			fs.writeFileSync(path.join(config.directories.output, 'favicon.ico'), await pngToIco([buffer]))
+		}
 	})
 
 	return {
