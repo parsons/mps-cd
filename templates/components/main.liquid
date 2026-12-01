@@ -1,25 +1,26 @@
 <style buildawesome:bucket="components">
 	body > details {
 		background-color:      var(--background);
+		border-block:          var(--border);
 		display:               grid;
 		grid-template-columns: auto 1fr;
-		inset-block:           0;
-		inset-inline-start:    0;
+		inline-size:           fit-content;
 		max-inline-size:       min(var(--main--min), var(--main), var(--main--max));
-		position:              fixed;
+		position:              relative;
 		z-index:               1;
 
 		> summary {
 			--size: var(--size--small);
 
-			border-block-end: var(--border);
-			display:          none;
-			overflow:         hidden;
-			padding:          1cap;
-			text-align:       center;
-			text-overflow:    ellipsis;
-			white-space:      nowrap;
-			writing-mode:     sideways-lr;
+			border-block:    var(--border);
+			display:         none;
+			min-inline-size: 100dvh;
+			overflow:        hidden;
+			padding:         1cap;
+			text-align:      center;
+			text-overflow:   ellipsis;
+			white-space:     nowrap;
+			writing-mode:    sideways-lr;
 
 			@media (width >= 28em) { display: block }
 		}
