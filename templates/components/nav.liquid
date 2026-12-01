@@ -69,12 +69,27 @@
 					--indicator: 1cap;
 				}
 
+				@media (hover: hover) {
+					&:hover {
+						--current: block;
+
+						@container style(--columns) { --shift: var(--inset) }
+					}
+				}
+
 				&[aria-current="page"] {
 					--background: currentColor;
 					--color:      initial;
 					--current:    block;
 
 					@container style(--columns) { --shift: var(--inset) }
+
+					@media (hover: hover) {
+						&:hover {
+							--background: initial;
+							--color:      currentColor;
+						}
+					}
 				}
 			}
 		}
