@@ -3,7 +3,7 @@
 	{% for eachPage in pages %}
 		<li>
 			<a {%- if eachPage.url == page.url %} aria-current="page"{% endif %} href="{{ eachPage.url | url }}">
-				{{- eachPage.data.title -}}
+				<span>{{- eachPage.data.title -}}</span>
 			</a>
 		</li>
 	{% endfor %}
