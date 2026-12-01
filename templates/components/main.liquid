@@ -1,42 +1,69 @@
 <style buildawesome:bucket="components">
 	body > details {
+		align-self:            stretch;
 		background-color:      var(--background);
 		border-inline-end:     var(--border);
 		display:               grid;
 		grid-template-columns: auto 1fr;
 		inline-size:           fit-content;
 		max-inline-size:       min(var(--main--min), var(--main), var(--main--max));
-		min-block-size:        100dvh;
 		position:              relative;
 		z-index:               1;
 
 		> summary {
 			--size: var(--size--small);
 
-			block-size:         100dvh;
-			display:            none;
-			grid-template-rows: max-content minmax(0, 1fr) max-content;
-			inset-block-start:  0;
-			position:           sticky;
+			block-size:        100lvh;
+			display:           none;
+			inset-block-start: 0;
+			padding:           1cap;
+			position:          sticky;
 
-			@media (width >= 28em) { display: grid; }
+			@media (width >= 28em) { display: grid }
 
 			p {
-				padding:      1cap;
-				rotate:       180deg;
-				writing-mode: vertical-rl; /* Keep ellipses at the right end in Safari. */
-			}
+				align-self:   start;
+				grid-area:    1 / 1;
+				white-space:  nowrap;
+				writing-mode: sideways-lr;
 
-			p:not(:first-child, :last-child) {
-				align-self:     stretch;
-				text-align:     center;
-				overflow:       hidden;
-				padding-inline: 2cap;
-				text-overflow:  ellipsis;
-				white-space:    nowrap;
-			}
+				&:has(span) {
+					align-self: center;
 
-			p:last-child { visibility: hidden } /* Only show first; second is for even spacing. */
+					span { white-space: inherit }
+
+					span:nth-child(1) { display: var(--short) }
+					span:nth-child(2) { display: var(--medium) }
+					span:nth-child(3) { display: var(--long) }
+					span:nth-child(4) { display: var(--full) }
+
+					--short:  inline;
+					--medium: none;
+					--long:   none;
+					--full:   none;
+
+					@media (height >= 25rem) {
+						--short:  none;
+						--medium: inline;
+						--long:   none;
+						--full:   none;
+					}
+
+					@media (height >= 35rem) {
+						--short:  none;
+						--medium: none;
+						--long:   inline;
+						--full:   none;
+					}
+
+					@media (height >= 45rem) {
+						--short:  none;
+						--medium: none;
+						--long:   none;
+						--full:   inline;
+					}
+				}
+			}
 		}
 
 		&::details-content { overflow-y: scroll }
@@ -51,8 +78,12 @@
 <details open>
 	<summary>
 		<p>Info</p>
-		<p>{{ text.schoolFull }} – {{ text.programFull }} – {{ text.concentration }}</p>
-		<p inert>Info</p> {% comment %} For even spacing! {% endcomment %}
+		<p>
+			<span>{{ text.school }} – {{ text.program }}</span>
+			<span>{{ text.school }} – {{ text.programFull }}</span>
+			<span>{{ text.school }} – {{ text.programFull }} – {{ text.concentration }}</span>
+			<span>{{ text.schoolFull }} – {{ text.programFull }} – {{ text.concentration }}</span>
+		</p>
 	</summary>
 	<main>
 		{% include 'nav.liquid' %}
