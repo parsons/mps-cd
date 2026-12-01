@@ -31,7 +31,7 @@
 				/* When closed. */
 				&:first-child {
 					align-self: start;
-					display:    var(--info, block);
+					visibility: var(--info, visible);
 				}
 
 				/* Program label. */
@@ -69,14 +69,18 @@
 
 			/* Click “cover” over examples. */
 			&::after {
-				background-color: gold;
 				content:          '';
-				display:          var(--cover, none);
 				inline-size:      calc(100vw - var(--main));
 				inset-block:      0;
 				inset-inline-end: 0;
 				position:         fixed;
+				visibility:       var(--cover, hidden);
 			}
+		}
+
+		&[open] {
+			--info:  hidden;
+			--cover: visible;
 		}
 
 		&::details-content { overflow-y: scroll }
@@ -85,11 +89,6 @@
 			border-inline-start: var(--border);
 			overflow:            clip;
 			padding:             var(--gutter);
-		}
-
-		&[open] {
-			--info:  none;
-			--cover: block;
 		}
 	}
 </style>
