@@ -44,7 +44,6 @@
 				--border:    inset 0 0 0 var(--outline) var(--color);
 
 				align-items:         end;
-				block-size:          1cap;
 				column-gap:          var(--gap);
 				display:             flex;
 				margin-inline-start: calc(-1 * var(--shift));
@@ -65,8 +64,8 @@
 				}
 
 				@container style(--columns) {
-					--order: 0;
 					--indicator: 1cap;
+					--order:     0;
 				}
 
 				@media (hover: hover) {
