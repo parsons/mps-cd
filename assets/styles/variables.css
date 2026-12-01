@@ -50,5 +50,5 @@
 	}
 
 	/* When there is room, based on type/strings. */
-	@media (width >= 47em) and (height < 39em), (width >= 54em) { --columns: 2 }
+	@media (width >= 47em) and (height < 39em), (width >= 62em) { --columns: 2 }
 }
