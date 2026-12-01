@@ -1,5 +1,13 @@
 html {
 	background-color: black; /* Behind everything, for Safari tinting. */
 
-	body { background: linear-gradient(217deg, var(--aqua), var(--violet)) fixed }
+	@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth }
+
+	body {
+		background: linear-gradient(217deg, var(--aqua), var(--violet)) fixed;
+		display:    grid;
+
+		/* Prevent collapsing iOS. */
+		@supports (-webkit-touch-callout: none) { min-block-size: calc(100vh + 60px) }
+	}
 }
