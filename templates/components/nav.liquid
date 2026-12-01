@@ -1,3 +1,27 @@
+<style buildawesome:bucket="components">
+	main > nav {
+		--size:    var(--size--medium);
+		--leading: var(--leading--tight);
+
+		column-gap: var(--alley);
+		display:    flex;
+		flex-wrap:  wrap;
+		row-gap:    var(--line);
+
+		> * {
+			flex-basis:      calc((100% - var(--alley)) / 2);
+			flex-grow:       1;
+			flex-shrink:     1;
+			min-inline-size: min-content;
+		}
+
+		> ul {
+			display:        flex;
+			flex-direction: column;
+			row-gap:        var(--lead);
+		}
+	}
+</style>
 <nav aria-labelledby="nav">
 	<h2 id="nav">
 		<a {%- if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | url }}">

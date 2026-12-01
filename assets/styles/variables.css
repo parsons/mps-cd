@@ -6,7 +6,7 @@
 	--size--base: 22;
 
 	--size--small:  0.666rem;
-	--size--medium: 1.125rem;
+	--size--medium: 1.333rem;
 	--size--large:  1.5rem;
 	--size--extra:  2.5rem;
 
@@ -16,8 +16,14 @@
 	--underline:   0.075em;
 
 	/* Layout. */
-	--leading: 3ex;
-	--gutter:  2rex;
+	--leading:        3ex;
+	--leading--tight: 2ex;
+
+	--lead: calc(1lh - 1cap);
+	--line: calc(1lh + var(--lead));
+
+	--gutter: 2rex;
+	--alley:  calc(2 * var(--gutter));
 
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
 	--main--min: 100vw - var(--gutter);
@@ -39,7 +45,6 @@
 		--size--base: 26;
 
 		--size--small:  0.6rem;
-		--size--medium: 1.25rem;
 		--size--large:  2rem;
 		--size--extra:  3.5rem;
 	}
