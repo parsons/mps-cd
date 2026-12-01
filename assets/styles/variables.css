@@ -33,7 +33,7 @@
 	--violet: #8e93f7;
 
 	/* “Not a phone.” */
-	@media (width >= 28em) and (height >= 60em), (width >= 60em) and (height >= 28em) {
+	@media (width >= 42em) and (height >= 39em) {
 		--size--base: 26;
 
 		--size--small:  0.6rem;
