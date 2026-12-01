@@ -1,41 +1,50 @@
 <style buildawesome:bucket="components">
 	body > details {
 		background-color:      var(--background);
-		border-block:          var(--border);
+		border-inline-end:     var(--border);
 		display:               grid;
 		grid-template-columns: auto 1fr;
 		inline-size:           fit-content;
 		max-inline-size:       min(var(--main--min), var(--main), var(--main--max));
+		min-block-size:        200dvh;
 		position:              relative;
 		z-index:               1;
 
 		> summary {
 			--size: var(--size--small);
 
-			border-block:    var(--border);
-			display:         none;
-			min-inline-size: 100dvh;
-			overflow:        hidden;
-			padding:         1cap;
-			text-align:      center;
-			text-overflow:   ellipsis;
-			white-space:     nowrap;
-			writing-mode:    sideways-lr;
+			block-size:        100dvh;
+			display:           none;
+			inset-block-start: 0;
+			place-content:     center;
+			place-items:       stretch;
+			position:          sticky;
 
-			@media (width >= 28em) { display: block }
+			@media (width >= 28em) { display: grid }
+
+			> p {
+				overflow:      hidden;
+				padding:       1cap;
+				rotate:        180deg;
+				text-overflow: ellipsis;
+				white-space:   nowrap;
+				writing-mode:  vertical-rl; /* Keep ellipses at the right end in Safari. */
+			}
 		}
 
 		&::details-content { overflow-y: scroll }
 
 		main {
-			overflow:          clip;
-			padding:           var(--gutter);
-			border-inline-end: var(--border);
+			border-inline-start: var(--border);
+			overflow:            clip;
+			padding:             var(--gutter);
 		}
 	}
 </style>
 <details open>
-	<summary>{{ text.schoolFull }} – {{ text.program }} – {{ text.concentration }}</summary>
+	<summary>
+		<p>{{ text.schoolFull }} – {{ text.program }} – {{ text.concentration }}</p>
+	</summary>
 	<main>
 		{% include 'nav.liquid' %}
 		{% include 'article.liquid' %}
