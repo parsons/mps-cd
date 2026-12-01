@@ -3,18 +3,12 @@
 		--size:    var(--size--medium);
 		--leading: var(--leading--tight);
 
-		column-gap: var(--alley);
-		display:    flex;
-		flex-wrap:  wrap;
-		row-gap:    var(--line);
+		column-gap:            var(--alley);
+		display:               grid;
+		grid-template-columns: var(--columns);
+		row-gap:               var(--line);
 
-		/* Two even columns when there is room. */
-		> * {
-			flex-basis:      calc((100% - var(--alley)) / 2);
-			flex-grow:       1;
-			flex-shrink:     1;
-			min-inline-size: min-content;
-		}
+		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 
 		> ul {
 			display:        flex;

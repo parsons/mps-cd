@@ -48,4 +48,7 @@
 		--size--small:  0.6rem;
 		--size--extra:  3.5rem;
 	}
+
+	/* When there is room, based on type/strings. */
+	@media (width >= 47em) and (height < 39em), (width >= 54em) { --columns: 2 }
 }
