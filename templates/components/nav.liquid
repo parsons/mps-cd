@@ -38,32 +38,44 @@
 			row-gap:        var(--lead);
 
 			a {
-				display:     flex;
-				align-items: end;
-				column-gap:  0.5cap;
-				block-size:  1cap;
+				--gap:       0.5cap;
+				--indicator: 1ex;
+				--inset:     calc(var(--gap) + var(--indicator));
+				--border:    inset 0 0 0 var(--outline) var(--color);
 
-				&[aria-current="page"]:not(:hover) {
-					--background: currentColor;
-					--current:    block;
-				}
+				align-items:         end;
+				block-size:          1cap;
+				column-gap:          var(--gap);
+				display:             flex;
+				margin-inline-start: calc(-1 * var(--shift));
+				position:            relative;
 
 				&::before {
 					aspect-ratio:     1;
 					background-color: var(--background);
-					block-size:       var(--indicator, 1ex);
+					block-size:       var(--indicator);
 					border-radius:    50%;
-					box-shadow:       inset 0 0 0 var(--outline) currentColor; /* `border` rounds! */
+					box-shadow:       var(--border); /* Because actual `border` rounds! */
 					box-sizing:       content-box; /* For an overshoot. */
 					content:          '';
-					display:          inline-block;
 					display:          var(--current, none);
 					margin:           calc(-1 * var(--outline));
 					order:            var(--order, 1);
 					padding:          var(--outline);
 				}
 
-				@media (hover: hover) { &:hover { --current: block } }
+				@container style(--columns) {
+					--order: 0;
+					--indicator: 1cap;
+				}
+
+				&[aria-current="page"] {
+					--background: currentColor;
+					--color:      initial;
+					--current:    block;
+
+					@container style(--columns) { --shift: var(--inset) }
+				}
 			}
 		}
 	}
