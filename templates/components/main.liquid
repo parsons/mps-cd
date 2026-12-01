@@ -1,9 +1,15 @@
 <style buildawesome:bucket="components">
 	body > details {
+		--peek:   var(--gutter) * 1.5;
+		--midway: 40vw + 8rem;
+		--cap:    30rem;
+
 		background-color:      var(--background);
 		display:               grid;
 		grid-template-columns: auto 1fr;
 		inset-block:           0;
+		inset-inline-start:    0;
+		max-inline-size:       min(100vw - var(--peek), var(--midway), var(--cap));
 		position:              fixed;
 		z-index:               1;
 
@@ -24,7 +30,11 @@
 
 		&::details-content { overflow-y: scroll }
 
-		main { padding: var(--gutter) }
+		main {
+			overflow:          clip;
+			padding:           var(--gutter);
+			border-inline-end: var(--border);
+		}
 	}
 </style>
 <details open>
