@@ -1,5 +1,6 @@
 /* Base variables. */
 :root {
+	/* Type. */
 	--family: sans-serif; /* Default/OS! */
 
 	--size--base: 22;
@@ -9,14 +10,20 @@
 	--size--large:  1.5rem;
 	--size--extra:  2.5rem;
 
-	--leading: 3ex;
-	--gutter:  2rex;
-
-	--border: 0.075rem solid currentColor;
-
+	/* Links. */
 	--enlargement: 0.25rem;
 	--focus:       2px; /* Don’t scale with type. */
 	--underline:   0.075em;
+
+	/* Layout. */
+	--leading: 3ex;
+	--gutter:  2rex;
+
+	--main--min: 100vw - var(--gutter);
+	--main:      calc((100vw + 16rem) / 2 - var(--gutter));
+	--main--max: 32rem;
+
+	--border: 0.075rem solid currentColor;
 
 	/* Colors. */
 	--color:      black;
