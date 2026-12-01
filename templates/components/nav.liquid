@@ -10,6 +10,7 @@
 
 		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 
+		/* Title. */
 		> h2 {
 			--wrap: balance;
 
@@ -17,22 +18,23 @@
 			pointer-events:    none;
 
 			span { pointer-events: auto } /* On each word, for text-only clicks. */
+
+			/* “Outlined” program name. */
+			em {
+				-webkit-text-stroke-width: var(--outline);
+				-webkit-text-stroke-color: var(--color);
+
+				color: var(--background);
+
+				* { color: transparent }
+			}
 		}
 
+		/* Pages proper. */
 		> ul {
 			display:        flex;
 			flex-direction: column;
 			row-gap:        var(--lead);
-		}
-
-		/* “Outlined” program name. */
-		em {
-			-webkit-text-stroke-width: calc(var(--stroke) / 3);
-			-webkit-text-stroke-color: var(--color);
-
-			color: var(--background);
-
-			* { color: transparent }
 		}
 	}
 </style>
