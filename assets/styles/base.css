@@ -1,5 +1,6 @@
 html {
 	background-color: black; /* Behind everything, for Safari tinting. */
+	scrollbar-width:  none;
 
 	@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth }
 
