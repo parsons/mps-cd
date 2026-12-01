@@ -1,0 +1,5 @@
+html {
+	background-color: black; /* Behind everything, for Safari tinting. */
+
+	body { background: linear-gradient(217deg, var(--aqua), var(--violet)) fixed }
+}
