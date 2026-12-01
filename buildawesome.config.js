@@ -34,6 +34,7 @@ export default (config) => {
 	// Full rebuilds are needed for re-bundling.
 	config.addWatchTarget('**/*.css', { resetConfig: true })
 	config.addWatchTarget('**/*.js', { resetConfig: true })
+	config.addWatchTarget('**/*.svg', { resetConfig: true })
 
 	config.addPlugin(RenderPlugin) // To render out bundled CSS.
 	config.addExtension('css', { compile: (content) => () => content }) // Read CSS as-is with `renderFile`.
@@ -59,6 +60,9 @@ export default (config) => {
 	config.addFilter('url', function (target) {
 		return toRelative(this.page.url, target)
 	})
+
+	// Inline SVGs.
+	config.addShortcode('inlineSvg', async (svg) => (await Image(svg, { dryRun: true, formats: ['svg'] }))?.svg?.[0]?.buffer?.toString())
 
 	// Resize images.
 	config.addAsyncShortcode('resizedImg', async function (src, size) {
