@@ -20,7 +20,7 @@
 	--gutter:  2rex;
 
 	--main--min: 100vw - var(--gutter);
-	--main:      calc((100vw + 16rem) / 2 - var(--gutter));
+	--main:      calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
 	--main--max: 32rem;
 
 	--border: 0.075rem solid currentColor;
