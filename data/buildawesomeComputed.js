@@ -32,7 +32,7 @@ const addProjects = (year, name, student) => {
 export default {
 	title: (data) => data.page.fileSlug // Use the folder name…
 		.replace(/^./, (initial) => initial.toUpperCase()) // …capitalized.
-		|| `${data.text.school} ${data.text.programFull}`, // Fallback to school/program.
+		|| `${data.text.schoolShort} ${data.text.program}`, // Fallback to school/program.
 
 	// Sort, remodel.
 	students: ({ students }) =>

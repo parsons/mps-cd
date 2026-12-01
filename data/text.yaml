@@ -1,7 +1,7 @@
-school:        Parsons
-schoolFull:    Parsons School of Design
-program:       MPS CD
-programFull:   MPS Communication Design
+school:        Parsons School of Design
+schoolShort:   Parsons
+program:       MPS Communication Design
+programShort:  MPS CD
 concentration: Digital Product Design
 
 intro: |
