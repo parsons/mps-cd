@@ -10,6 +10,15 @@
 
 		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 
+		> h2 {
+			--wrap: balance;
+
+			margin-inline-end: var(--gutter); /* Avoid bingoing. */
+			pointer-events:    none;
+
+			span { pointer-events: auto } /* On each word, for text-only clicks. */
+		}
+
 		> ul {
 			display:        flex;
 			flex-direction: column;
@@ -22,13 +31,15 @@
 			-webkit-text-stroke-color: var(--color);
 
 			color: var(--background);
+
+			* { color: transparent }
 		}
 	}
 </style>
 <nav aria-labelledby="nav">
 	<h2 id="nav">
 		<a {%- if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | url }}">
-			{{- text.schoolShort }} {{ text.program }} <em>{{ text.concentration }}</em>
+			{{- text.schoolShort | wordSpans }} {{ text.program | wordSpans }} <em>{{ text.concentration | wordSpans }}</em>
 		</a>
 	</h2>
 	{% include 'pages.liquid' %}

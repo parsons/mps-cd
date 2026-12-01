@@ -19,6 +19,17 @@ a:where([href]), summary {
 	}
 }
 
+/* Pseudo for clicks, enlarged without shenanigans on parent. */
+a:where([href]){
+	span { position: relative } /* For text-only clicks. */
+
+	:where(&, span)::after {
+		content:  '';
+		inset:    calc(-1 * var(--enlargement));
+		position: absolute;
+	}
+}
+
 /* Inline. */
 :where(p) a {
 	box-decoration-break:      clone; /* “Restart” inline `padding`/`margin` on wrapped links. */
