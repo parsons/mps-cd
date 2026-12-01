@@ -23,6 +23,7 @@ export default (config) => {
 	// Set common base layout for everything.
 	config.addGlobalData('layout', 'base.liquid')
 
+	config.addPassthroughCopy({ 'assets/icons/favicon.svg': '/favicon.svg' })
 	config.addPassthroughCopy('assets/styles/reset.css')
 
 	// Try to future-proof `styles.liquid` for eventual rename:
