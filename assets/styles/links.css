@@ -17,13 +17,6 @@ a:where([href]), summary {
 			outline-width: var(--focus);
 		}
 	}
-
-	/* Pseudo for clicks, enlarged without shenanigans on parent. */
-	&::after {
-		content:  '';
-		inset:    calc(-1 * var(--enlargement));
-		position: absolute;
-	}
 }
 
 /* Inline. */
