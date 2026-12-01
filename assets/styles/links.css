@@ -36,3 +36,9 @@ a:where([href]), summary {
 	/* Might wrap, so no pseudo. */
 	&::after { all: unset }
 }
+
+/* Don’t select when quickly tapping. */
+summary {
+	-webkit-user-select: none; /* Safari */
+	user-select:         none;
+}
