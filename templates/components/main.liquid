@@ -6,30 +6,37 @@
 		grid-template-columns: auto 1fr;
 		inline-size:           fit-content;
 		max-inline-size:       min(var(--main--min), var(--main), var(--main--max));
-		min-block-size:        200dvh;
+		min-block-size:        100dvh;
 		position:              relative;
 		z-index:               1;
 
 		> summary {
 			--size: var(--size--small);
 
-			block-size:        100dvh;
-			display:           none;
-			inset-block-start: 0;
-			place-content:     center;
-			place-items:       stretch;
-			position:          sticky;
+			block-size:         100dvh;
+			display:            none;
+			grid-template-rows: max-content minmax(0, 1fr) max-content;
+			inset-block-start:  0;
+			position:           sticky;
 
-			@media (width >= 28em) { display: grid }
+			@media (width >= 28em) { display: grid; }
 
-			> p {
-				overflow:      hidden;
-				padding:       1cap;
-				rotate:        180deg;
-				text-overflow: ellipsis;
-				white-space:   nowrap;
-				writing-mode:  vertical-rl; /* Keep ellipses at the right end in Safari. */
+			p {
+				padding:      1cap;
+				rotate:       180deg;
+				writing-mode: vertical-rl; /* Keep ellipses at the right end in Safari. */
 			}
+
+			p:not(:first-child, :last-child) {
+				align-self:     stretch;
+				text-align:     center;
+				overflow:       hidden;
+				padding-inline: 2cap;
+				text-overflow:  ellipsis;
+				white-space:    nowrap;
+			}
+
+			p:last-child { visibility: hidden } /* Only show first; second is for even spacing. */
 		}
 
 		&::details-content { overflow-y: scroll }
@@ -43,7 +50,9 @@
 </style>
 <details open>
 	<summary>
-		<p>{{ text.schoolFull }} – {{ text.program }} – {{ text.concentration }}</p>
+		<p>Info</p>
+		<p>{{ text.schoolFull }} – {{ text.programFull }} – {{ text.concentration }}</p>
+		<p inert>Info</p> {% comment %} For even spacing! {% endcomment %}
 	</summary>
 	<main>
 		{% include 'nav.liquid' %}
