@@ -8,21 +8,32 @@
 		inline-size:           fit-content;
 		max-inline-size:       min(var(--main--min), var(--main), var(--main--max));
 
-		/* Sidebar. */
+		/* State. */
+		&[open] {
+			--cover: visible;
+			--info:  hidden;
+
+			@media (width < 28em) {
+				--divider: none;
+				--sidebar: 0;
+			}
+		}
+
+		/* The sidebar. */
 		> summary {
 			--size: var(--size--small);
 
 			block-size:        100lvh;
-			display:           none;
+			display:           grid;
+			inline-size:       var(--sidebar, fit-content);
 			inset-block-start: 0;
-			padding:           1cap;
+			overflow:          clip;
 			position:          sticky;
-
-			@media (width >= 28em) { display: grid }
 
 			/* Labels. */
 			p {
 				grid-area:    1 / 1;
+				padding:      1cap;
 				white-space:  nowrap;
 				writing-mode: sideways-lr;
 
@@ -76,15 +87,10 @@
 			}
 		}
 
-		&[open] {
-			--info:  hidden;
-			--cover: visible;
-		}
-
-		&::details-content { overflow-y: scroll }
+		&::details-content { overflow: hidden }
 
 		main {
-			border-inline-start: var(--border);
+			border-inline-start: var(--divider, var(--border));
 			overflow:            clip;
 			padding:             var(--gutter);
 		}
