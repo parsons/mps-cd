@@ -10,6 +10,7 @@
 		position:              relative;
 		z-index:               1;
 
+		/* Sidebar. */
 		> summary {
 			--size: var(--size--small);
 
@@ -21,12 +22,19 @@
 
 			@media (width >= 28em) { display: grid }
 
+			/* Labels. */
 			p {
-				align-self:   start;
 				grid-area:    1 / 1;
 				white-space:  nowrap;
 				writing-mode: sideways-lr;
 
+				/* When closed. */
+				&:first-child {
+					align-self: start;
+					display:    var(--info, block);
+				}
+
+				/* Program label. */
 				&:has(span) {
 					align-self: center;
 
@@ -66,6 +74,10 @@
 			border-inline-start: var(--border);
 			overflow:            clip;
 			padding:             var(--gutter);
+		}
+
+		&[open] {
+			--info:  none;
 		}
 	}
 </style>
