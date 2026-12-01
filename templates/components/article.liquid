@@ -1,5 +1,16 @@
 <style buildawesome:bucket="components">
 	article {
+		display: grid;
+		row-gap: var(--line);
+
+		h1, h2 {
+			--leading: var(--leading--tight);
+			--wrap:    balance;
+		}
+
+		h1 { --size: var(--size--extra) }
+		h2 { --size: var(--size--large) }
+
 		/* “Body copy.” */
 		> p { --family: serif }
 	}
