@@ -1,43 +1,57 @@
 :where(:root) { -webkit-tap-highlight-color: transparent }
 
-/* Block links. */
-a:where([href]), summary {
+/* Focus. */
+a:where([href]),
+summary {
 	cursor:         pointer;
-	display:        block;
 	outline-offset: var(--enlargement);
 
-	/* Focus outline. */
-	&:focus {
-		outline: none;
+	&:focus-visible {
+		outline-color: var(--color);
+		outline-style: solid;
+		outline-width: var(--focus);
+	}
+}
 
-		&:focus-visible {
-			outline-color: var(--color);
-			outline-style: solid;
-			outline-width: var(--focus);
+/* Block. */
+a:where([href]:not(p a)),
+summary {
+	display: block;
+
+	/* Sometimes using `span` on each word for text-only clicks. */
+	&:not(:has(span)),
+	span {
+		position: relative;
+
+		/* Pseudo for clicks, enlarged without shenanigans on parent. */
+		&::after {
+			content:  '';
+			inset:    calc(-1 * var(--enlargement));
+			position: absolute;
 		}
 	}
+
+	&:has(span) {
+		pointer-events: none; /* Not on parent… */
+
+		span { pointer-events: auto } /* …only children. */
+	}
+}
+
+/* Don’t select these when quickly tapping. */
+summary {
+	-webkit-user-select: none; /* Safari */
+	user-select:         none;
 }
 
 /* Inline. */
 :where(p) a {
 	box-decoration-break:      clone; /* “Restart” inline `padding`/`margin` on wrapped links. */
-	display:                   inline;
 	line-height:               inherit;
 	margin:                    calc(-1 * var(--enlargement));
-	outline-offset:            unset;
 	padding:                   var(--enlargement);
-	position:                  unset;
 	text-decoration-color:     var(--color);
 	text-decoration-line:      underline;
 	text-decoration-thickness: var(--underline);
 	text-underline-offset:     calc(1cap - 1ex - var(--underline));
-
-	/* Might wrap, so no pseudo. */
-	&::after { all: unset }
-}
-
-/* Don’t select when quickly tapping. */
-summary {
-	-webkit-user-select: none; /* Safari */
-	user-select:         none;
 }
