@@ -3,8 +3,7 @@
 /* Focus. */
 a:where([href]),
 summary {
-	cursor:         pointer;
-	outline-offset: var(--enlargement);
+	cursor: pointer;
 
 	&:focus-visible {
 		outline-color: var(--color);
@@ -16,7 +15,8 @@ summary {
 /* Block. */
 a:where([href]:not(p a)),
 summary {
-	display: block;
+	display:        block;
+	outline-offset: var(--enlargement);
 
 	/* Sometimes using `span` on each word for text-only clicks. */
 	&:not(:has(span)),
