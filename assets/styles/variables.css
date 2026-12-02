@@ -45,9 +45,9 @@
 	@media (width >= 42em) and (height >= 39em) {
 		--size--base: 26;
 
-		--size--small:  0.6rem;
-		--size--large:  2.5rem;
-		--size--extra:  3.5rem;
+		--size--small: 0.6rem;
+		--size--large: 2.5rem;
+		--size--extra: 3.5rem;
 	}
 
 	/* When there is room, based on type/strings. */
