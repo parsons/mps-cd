@@ -1,6 +1,42 @@
 <style buildawesome:bucket="components">
 	footer {
-		p { --size: var(--size--small) }
+		--leading: var(--leading--tight);
+
+		align-items:           start;
+		border-block-start:    var(--border);
+		column-gap:            var(--alley);
+		display:               grid;
+		grid-template-columns: var(--columns);
+		padding-block-start:   var(--alley);
+		row-gap:               var(--alley);
+
+		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
+
+		/* Repeated nav. */
+		> nav {
+			--size: var(--size--large);
+
+			grid-column:      1 / -1;
+			margin-block-end: var(--alley);
+
+			> ul {
+				display:       grid;
+				justify-items: start;
+				row-gap:       var(--lead);
+			}
+		}
+
+		/* Blocks. */
+		> :is(aside, section) {
+			--size: var(--size--small);
+			--wrap: balance;
+
+			display:           grid;
+			row-gap:           var(--line);
+			margin-inline-end: var(--gutter); /* Prevent bingoing. */
+
+			h2 { --size: initial }
+		}
 	}
 </style>
 <footer>
