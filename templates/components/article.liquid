@@ -17,7 +17,12 @@
 		}
 
 		/* “Body copy.” */
-		> p { --family: serif }
+		> p {
+			--family:    serif;
+			--underline: var(--underline--serif);
+
+			margin-inline-end: clamp(1ex, 2vw, 1em); /* Avoid bingoing. */
+		}
 	}
 </style>
 <article>
