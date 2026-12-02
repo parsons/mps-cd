@@ -3,13 +3,11 @@ order: 1
 ---
 
 <style buildawesome:bucket="page">
-	article > section {
+	article table {
 		--leading: var(--leading--tight);
 
-		display: grid;
-		row-gap: var(--spacing);
+		margin-block-start: var(--spacing--line);
 
-		/* Table shenanigans. */
 		tr {
 			--size: var(--size--medium);
 			--gap:  var(--line) solid transparent;
@@ -19,7 +17,7 @@ order: 1
 
 			&:not(:first-of-type) { border-block-start: var(--gap) }
 
-			/* CRN / Credits. */
+			/* CRN / credits. */
 			td:first-child {
 				--size: var(--size--small);
 

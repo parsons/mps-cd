@@ -8,7 +8,12 @@
 			--wrap:    balance;
 		}
 
-		h1 { --size: var(--size--extra) }
+		h1 {
+			--size: var(--size--extra);
+
+			+ * { margin-block-start: var(--spacing--line) }
+		}
+
 		h2 { --size: var(--size--large) }
 
 		> h2 {
