@@ -5,7 +5,6 @@ a:where([href]), summary {
 	cursor:         pointer;
 	display:        block;
 	outline-offset: var(--enlargement);
-	position:       relative;
 
 	/* Focus outline. */
 	&:focus {
@@ -16,18 +15,6 @@ a:where([href]), summary {
 			outline-style: solid;
 			outline-width: var(--focus);
 		}
-	}
-}
-
-/* Pseudo for clicks, enlarged without shenanigans on parent. */
-a:where([href]) {
-	span { position: relative } /* For text-only clicks. */
-
-	&::after,
-	span::after {
-		content:  '';
-		inset:    calc(-1 * var(--enlargement));
-		position: absolute;
 	}
 }
 

@@ -1,0 +1,53 @@
+<style buildawesome:bucket="components">
+	a:where([href]) {
+		/* Sometimes using `span` on each word for text-only clicks. */
+		&:not(:has(span)), span {
+			position: relative;
+
+			/* Pseudo for clicks, enlarged without shenanigans on parent. */
+			&::after {
+				content:  '';
+				inset:    calc(-1 * var(--enlargement));
+				position: absolute;
+			}
+		}
+
+		&:has(span) {
+			pointer-events: none; /* Not on parent… */
+
+			svg, span { pointer-events: auto } /* …only children. */
+		}
+
+		/* “Featured” ones with the arrow. */
+		&:has(> svg) {
+			align-items:     baseline;
+			column-gap:      var(--alley);
+			display:         flex;
+			justify-content: space-between;
+
+			> svg {
+				block-size:   1ex;
+				stroke-width: var(--underline);
+				rotate:       var(--rotate);
+			}
+
+			@media (hover: hover) {
+				&:hover {
+					--rotate: -45deg;
+
+					-webkit-text-fill-color:   var(--background);
+					-webkit-text-stroke-color: var(--color);
+					-webkit-text-stroke-width: var(--outline);
+				}
+			}
+		}
+	}
+</style>
+<a {%- if url %} href="{{ url }}"{% endif %}>
+	{% if featured %}
+		<p>{{- title | wordSpans -}}</p>
+		{% inlineSvg 'assets/icons/arrow.svg' %}
+	{% else %}
+		{{- title -}}
+	{% endif %}
+</a>
