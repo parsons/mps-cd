@@ -32,7 +32,7 @@
 	--main--max: 32rem;
 
 	--border:  round(0.06rem, 0.5px) solid currentColor;
-	--outline: 0.05rem;
+	--outline: 0.045rem;
 
 	/* Colors. */
 	--color:      black;
