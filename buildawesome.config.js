@@ -69,8 +69,14 @@ export default (config) => {
 		return toRelative(this.page.url, target)
 	})
 
-	// Wrap words in `span` for text-only clicks.
-	config.addFilter('wordSpans', (content) => String(content).replace(/\S+/g, (word) => `<span>${markdown.utils.escapeHtml(word)}</span>`))
+	// Wrap words for text-only clicks.
+	config.addFilter('wordSpans', (() => {
+		const parser = markdownIt('zero', { html: true }).enable(['html_inline', 'entity'])
+
+		parser.renderer.rules.text = (tokens, index) => tokens[index].content.replace(/\S+/g, (word) => `<span>${parser.utils.escapeHtml(word)}</span>`)
+
+		return (content) => parser.renderInline(String(content))
+	})())
 
 	// Inline SVGs.
 	config.addShortcode('inlineSvg', async (svg) => (await Image(svg, { dryRun: true, formats: ['svg'] }))?.svg?.[0]?.buffer?.toString())
