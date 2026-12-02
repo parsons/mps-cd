@@ -6,9 +6,10 @@
 	{% renderFile './assets/styles/base.css' %}
 {% endcss %}
 <style>
-	@layer reset, base, components;
+	@layer reset, base, components, page;
 
 	@import url('{{ '/assets/styles/reset.css' | url }}') layer(reset);
 	@import url('{{ '/' | url | remove_last: '/' }}{% getBundleFileUrl 'css', 'base' %}') layer(base);
 	@import url('{{ '/' | url | remove_last: '/' }}{% getBundleFileUrl 'css' %}') layer(components);
 </style>
+<style>{% getBundle 'page' %}</style>

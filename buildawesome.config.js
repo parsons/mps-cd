@@ -34,6 +34,11 @@ export default (config) => {
 		toFileDirectory: 'assets/styles',
 	})
 
+	config.addBundle('page', {
+		bundleHtmlContentFromSelector: 'style[buildawesome:bucket="page"]',
+		transforms: [(content) => `@layer page {\n${content}\n}`],
+	})
+
 	// Full rebuilds are needed for re-bundling.
 	config.addWatchTarget('**/*.css', { resetConfig: true })
 	config.addWatchTarget('**/*.js', { resetConfig: true })
