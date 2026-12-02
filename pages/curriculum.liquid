@@ -59,9 +59,19 @@ order: 1
 						block-size:          1ex;
 						margin-inline-start: 0.5cap;
 						stroke-width:        var(--underline);
+						rotate:              var(--rotate);
 					}
 				}
 
+				@media (hover: hover) {
+					&:hover {
+						--rotate: -45deg;
+
+						-webkit-text-fill-color:   var(--background);
+						-webkit-text-stroke-color: var(--color);
+						-webkit-text-stroke-width: var(--outline);
+					}
+				}
 			}
 		}
 	}
