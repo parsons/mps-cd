@@ -35,7 +35,17 @@
 			row-gap:           var(--line);
 			margin-inline-end: var(--gutter); /* Prevent bingoing. */
 
-			h2 { --size: initial }
+			> h2 { --size: initial }
+
+			/* License badges. */
+			> a {
+				--size: initial;
+
+				inline-size: fit-content;
+				display:     flex;
+				block-size:  1cap;
+				column-gap:  0.25cap;
+			}
 		}
 
 		/* Logo link. */
@@ -65,5 +75,11 @@
 		<h2>{{ text.footer.colophon.heading }}</h2>
 		{{ text.footer.colophon.blurb | markdown }}
 		{{ text.footer.colophon.license | markdown }}
+		<a aria-label="Creative Commons license" href="{{ links.license.site }}">
+			{% inlineSvg 'assets/icons/cc.svg' %}
+			{% inlineSvg 'assets/icons/cc--by.svg' %}
+			{% inlineSvg 'assets/icons/cc--nc.svg' %}
+			{% inlineSvg 'assets/icons/cc--sa.svg' %}
+		</a>
 	</aside>
 </footer>
