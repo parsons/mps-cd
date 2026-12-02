@@ -54,7 +54,10 @@
 			inline-size:       fit-content;
 			margin-inline-end: var(--gutter); /* Prevent bingoing. */
 
-			> svg { inline-size: 100% }
+			> svg {
+				inline-size:    100%;
+				max-block-size: 4cap;
+			}
 		}
 	}
 </style>
