@@ -3,3 +3,10 @@ apply:       https://www.newschool.edu/parsons/how-to-apply-graduate/
 requestInfo: https://www.newschool.edu/request-info/grad/
 events:      https://www.newschool.edu/parsons/graduate-admission-events/
 parsons:     https://www.newschool.edu/parsons/
+
+repo:     https://github.com/parsons/mps-cd
+typeface: https://github.com/parsons/mps-typeface
+
+license:
+  site:    https://creativecommons.org/licenses/by-nc-sa/4.0/
+  student: https://creativecommons.org/licenses/by-nc-nd/4.0/

@@ -72,10 +72,12 @@ footer:
   colophon:
     heading: Colophon
     blurb:   |
-      This site was built with the help of Parsons MPS faculty and students (Patrick, [Stephany](https://stephanymadi.com), [Yifu](https://www.yifuzhang.xyz/), and [Defne](https://www.defnekaynak.com/)) in collaboration with [XXIX](http://www.xxix.co). <!--The [custom typeface](https://github.com/XXIX/mps-typeface) is open-source and can be contributed to by the MPS community.-->
+      This site was built with the help of Parsons MPS [faculty](/faculty) and [students](/students), past and present.
     license: |
-      [![](https://mirrors.creativecommons.org/presskit/icons/cc.svg)![](https://mirrors.creativecommons.org/presskit/icons/by.svg)![](https://mirrors.creativecommons.org/presskit/icons/nc.svg)![](https://mirrors.creativecommons.org/presskit/icons/sa.svg) CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+      It is licensed under [<nobr>CC BY-NC-SA 4.0</nobr>]({{ links.license.site}}) for personal and educational, non-commercial use. The [source code]({{ links.repo }}) is also available.
+
+      <!-- Our [custom typeface]({{ links.typeface }}) is open-source and can be contributed to by the MPS community. -->
 explore:
   heading: Explore
   license: |
-    [Student work ![](https://mirrors.creativecommons.org/presskit/icons/cc.svg)![](https://mirrors.creativecommons.org/presskit/icons/by.svg)![](https://mirrors.creativecommons.org/presskit/icons/nc.svg)![](https://mirrors.creativecommons.org/presskit/icons/nd.svg) CC BY-NC-ND 4.0](http://creativecommons.org/licenses/by-nc-nd/4.0/)
+    The student work here is shown under the [CC BY-NC-ND 4.0]({{ links.license.student }}) license, and all their respective rights are reserved.
