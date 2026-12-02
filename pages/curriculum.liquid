@@ -2,25 +2,47 @@
 order: 1
 ---
 
+<style buildawesome:bucket="page">
+	article > section {
+		--leading:    var(--leading--tight);
+		--additional: calc(var(--spacing) - var(--line));
+
+		border-block-start:  var(--border);
+		display:             grid;
+		margin-block-start:  var(--additional);
+		padding-block-start: var(--alley);
+		row-gap:             var(--alley);
+
+		h2 { margin-block: initial }
+
+		&:last-of-type { margin-block-end: var(--additional) }
+	}
+</style>
+
 {{ text.curriculum.intro | markdown }}
 {% for semester in curriculum %}
-	<h2>{{ semester.first | capitalize }} semester</h2>
-	<table>
-		<tbody>
-			{% for course in semester.last %}
-				<tr>
-					<td>
-						{%- if course.number %}
-							<p>{{ course.number }}</p>
-						{% endif %}
-						<p>{{ course.credits }} Credits</p>
-					</td>
-					<td>
-						<a href="{{ links.catalog | append: course.number | remove: ' ' }}">{{ course.title }}</a>
-					</td>
-				</tr>
-			{% endfor %}
-		</tbody>
-	</table>
+	<section>
+		<h2>{{ semester.first | capitalize }} Semester</h2>
+		<table>
+			<tbody>
+				{% for course in semester.last %}
+					<tr>
+						<td>
+							{%- if course.number %}
+								<p>{{ course.number }}</p>
+							{% endif %}
+							<p>{{ course.credits }} Credits</p>
+						</td>
+						<td>
+							<a href="{{ links.catalog | append: course.number | remove: ' ' }}">
+								{{ course.title | wordSpans -}}
+								<nobr>{% inlineSvg 'assets/icons/arrow.svg' %}</nobr>
+							</a>
+						</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</section>
 {% endfor %}
 {{ text.curriculum.outro | markdown }}
