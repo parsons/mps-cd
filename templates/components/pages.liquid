@@ -1,3 +1,10 @@
+<style buildawesome:bucket="components">
+	nav > ul {
+		display:       grid;
+		justify-items: start;
+		row-gap:       var(--lead);
+	}
+</style>
 <ul>
 	{% assign pages = collections.all | where: 'data.order' | sort: 'data.order' %}
 	{% for eachPage in pages %}

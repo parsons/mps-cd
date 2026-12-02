@@ -36,60 +36,53 @@
 		}
 
 		/* Pages proper. */
-		> ul {
-			align-items:    start;
-			display:        flex;
-			flex-direction: column;
-			row-gap:        var(--lead);
+		> ul a {
+			--gap:       0.5cap;
+			--indicator: 1ex;
+			--inset:     calc(var(--gap) + var(--indicator));
+			--border:    inset 0 0 0 var(--outline) var(--color);
 
-			a {
-				--gap:       0.5cap;
-				--indicator: 1ex;
-				--inset:     calc(var(--gap) + var(--indicator));
-				--border:    inset 0 0 0 var(--outline) var(--color);
+			align-items:         end;
+			column-gap:          var(--gap);
+			display:             flex;
+			margin-inline-start: calc(-1 * var(--shift));
+			position:            relative;
 
-				align-items:         end;
-				column-gap:          var(--gap);
-				display:             flex;
-				margin-inline-start: calc(-1 * var(--shift));
-				position:            relative;
+			&::before {
+				aspect-ratio:     1;
+				background-color: var(--background);
+				block-size:       var(--indicator);
+				border-radius:    50%;
+				box-shadow:       var(--border); /* Because actual `border` rounds! */
+				box-sizing:       content-box; /* For an overshoot. */
+				content:          '';
+				display:          var(--current, none);
+				margin:           calc(-1 * var(--outline) / 2);
+				order:            var(--order, 1);
+				padding:          calc(var(--outline) / 2);
+			}
 
-				&::before {
-					aspect-ratio:     1;
-					background-color: var(--background);
-					block-size:       var(--indicator);
-					border-radius:    50%;
-					box-shadow:       var(--border); /* Because actual `border` rounds! */
-					box-sizing:       content-box; /* For an overshoot. */
-					content:          '';
-					display:          var(--current, none);
-					margin:           calc(-1 * var(--outline) / 2);
-					order:            var(--order, 1);
-					padding:          calc(var(--outline) / 2);
+			@container style(--columns) { --order: 0 }
+
+			@media (hover: hover) {
+				&:hover {
+					--current: block;
+
+					@container style(--columns) { --shift: var(--inset) }
 				}
+			}
 
-				@container style(--columns) { --order: 0 }
+			&[aria-current="page"] {
+				--background: currentColor;
+				--color:      initial;
+				--current:    block;
+
+				@container style(--columns) { --shift: var(--inset) }
 
 				@media (hover: hover) {
 					&:hover {
-						--current: block;
-
-						@container style(--columns) { --shift: var(--inset) }
-					}
-				}
-
-				&[aria-current="page"] {
-					--background: currentColor;
-					--color:      initial;
-					--current:    block;
-
-					@container style(--columns) { --shift: var(--inset) }
-
-					@media (hover: hover) {
-						&:hover {
-							--background: initial;
-							--color:      currentColor;
-						}
+						--background: initial;
+						--color:      currentColor;
 					}
 				}
 			}
