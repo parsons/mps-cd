@@ -27,6 +27,8 @@
 	--alley:   calc(2 * var(--gutter));
 	--spacing: calc(2 * var(--alley));
 
+	--bingo: clamp(1ex, 2vw, 1em); /* Avoid bingoing. */
+
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
 	--main--min: 100vw - var(--gutter);
 	--main--med: calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
