@@ -20,10 +20,11 @@ a:where([href]), summary {
 }
 
 /* Pseudo for clicks, enlarged without shenanigans on parent. */
-a:where([href]){
+a:where([href]) {
 	span { position: relative } /* For text-only clicks. */
 
-	:where(&, span)::after {
+	&::after,
+	span::after {
 		content:  '';
 		inset:    calc(-1 * var(--enlargement));
 		position: absolute;
