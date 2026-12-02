@@ -69,6 +69,9 @@ export default (config) => {
 		return toRelative(this.page.url, target)
 	})
 
+	// Adds a `nobr` if there is a space (for names).
+	config.addFilter('wordsNobr', (content) => String(content).includes(' ') ? `<nobr>${content}</nobr>` : content)
+
 	// Wrap words for text-only clicks.
 	config.addFilter('wordSpans', (() => {
 		const parser = markdownIt('zero', { html: true }).enable(['html_inline', 'entity'])
