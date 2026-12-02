@@ -16,6 +16,42 @@ order: 1
 		h2 { margin-block: initial }
 
 		&:last-of-type { margin-block-end: var(--additional) }
+
+		/* Table shenanigans. */
+		tr {
+			--size: var(--size--medium);
+
+			display: var(--display, grid); /* Stacked to start. */
+			row-gap: 1cap;
+
+			&:not(:first-of-type) { border-block-start: var(--alley) solid transparent }
+
+			/* CRN / Credits. */
+			p {
+				--size: var(--size--small);
+
+				&:not(:first-of-type) { margin-block-start: var(--lead) }
+			}
+
+			a {
+				inline-size:    fit-content;
+				pointer-events: none;
+
+				span, nobr { pointer-events: auto } /* On each word, for text-only clicks. */
+
+				nobr {
+					/* `&ZeroWidthSpace;` to trigger the `white-space` property (keeps wrapped SVGs with previous word). */
+					&::before { content: '\200B' }
+
+					svg {
+						block-size:          1ex;
+						margin-inline-start: 0.5cap;
+						stroke-width:        var(--underline);
+					}
+				}
+
+			}
+		}
 	}
 </style>
 
