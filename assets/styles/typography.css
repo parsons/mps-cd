@@ -18,3 +18,5 @@
 		text-wrap:      var(--wrap, pretty);
 	}
 }
+
+nobr { white-space: nowrap }
