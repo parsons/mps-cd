@@ -13,7 +13,7 @@
 	/* Links. */
 	--enlargement: 0.25rem;
 	--focus:       2px; /* Don’t scale with type. */
-	--underline:   0.075em;
+	--underline:   0.085em;
 
 	/* Layout. */
 	--leading:        3ex;
@@ -32,7 +32,6 @@
 	--main--max: 32rem;
 
 	--border:  round(0.06rem, 0.5px) solid currentColor;
-	--stroke:  0.085em;
 	--outline: calc(var(--stroke) / 3);
 
 	/* Colors. */
