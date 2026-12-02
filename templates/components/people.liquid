@@ -1,3 +1,17 @@
+<style buildawesome:bucket="components">
+	ul:has(li > address) {
+		--leading: var(--leading--tight);
+		--wrap:    balance;
+
+		column-gap:            var(--alley);
+		display:               grid;
+		grid-template-columns: var(--columns);
+		justify-items:         start;
+		row-gap:               var(--lead);
+
+		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
+	}
+</style>
 <ul>
 	{% assign sorted = people | sort_natural: 'last' %}
 	{% for person in sorted %}
