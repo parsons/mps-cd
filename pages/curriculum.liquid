@@ -11,7 +11,7 @@ order: 1
 		display:             grid;
 		margin-block-start:  var(--additional);
 		padding-block-start: var(--alley);
-		row-gap:             var(--alley);
+		row-gap:             var(--spacing);
 
 		h2 { margin-block: initial }
 
@@ -20,11 +20,22 @@ order: 1
 		/* Table shenanigans. */
 		tr {
 			--size: var(--size--medium);
+			--gap:  var(--alley) solid transparent;
 
 			display: var(--display, grid); /* Stacked to start. */
 			row-gap: 1cap;
 
-			&:not(:first-of-type) { border-block-start: var(--alley) solid transparent }
+
+			@container style(--columns) {
+				display: table-row;
+
+				td:last-child {
+					border-inline-start: var(--gap);
+					vertical-align:      top;
+				}
+			}
+
+			&:not(:first-of-type) { border-block-start: var(--gap) }
 
 			/* CRN / Credits. */
 			p {
