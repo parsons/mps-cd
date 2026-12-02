@@ -31,9 +31,8 @@
 			--size: var(--size--small);
 			--wrap: balance;
 
-			display:           grid;
-			row-gap:           var(--line);
-			margin-inline-end: var(--gutter); /* Prevent bingoing. */
+			display: grid;
+			row-gap: var(--line);
 
 			> h2 { --size: initial }
 
@@ -48,17 +47,21 @@
 			}
 		}
 
+		> :is(a, aside, section) { margin-inline-end: var(--gutter) } /* Prevent bingoing. */
+
 		/* Logo link. */
 		> a {
-			display:           flex;
-			inline-size:       fit-content;
-			margin-inline-end: var(--gutter); /* Prevent bingoing. */
+			display:     flex;
+			inline-size: fit-content;
 
 			> svg {
 				inline-size:    100%;
 				max-block-size: 4cap;
 			}
 		}
+
+		/* More space around the logo and colophon. */
+		> :is(a, aside) { margin-block-start:  var(--alley) }
 	}
 </style>
 <footer>
