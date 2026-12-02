@@ -9,6 +9,12 @@
 		justify-items:         start;
 		row-gap:               var(--lead);
 
+		/* “Featured” ones. */
+		&:has(a > svg) {
+			grid-template-columns: initial;
+			justify-items:         stretch;
+		}
+
 		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 	}
 </style>
@@ -17,9 +23,10 @@
 	{% for person in sorted %}
 		<li>
 			<address>
-				<a {%- if person.url %} href="{{ person.url }}" {% endif %}>
-					{{- person.first }} {{ person.last -}}
-				</a>
+				{% capture name %}
+					{{- person.first | wordsNobr }} {{ person.last | wordsNobr -}}
+				{% endcapture %}
+				{% render 'link.liquid', title: name, url: person.url, featured: featured, spans: true %}
 			</address>
 		</li>
 	{% endfor %}

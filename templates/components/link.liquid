@@ -47,6 +47,8 @@
 	{% if featured %}
 		<p>{{- title | wordSpans -}}</p>
 		{% inlineSvg 'assets/icons/arrow.svg' %}
+	{% elsif spans %}
+		{{- title | wordSpans -}}
 	{% else %}
 		{{- title -}}
 	{% endif %}
