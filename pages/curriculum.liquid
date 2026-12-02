@@ -20,40 +20,36 @@ order: 1
 		/* Table shenanigans. */
 		tr {
 			--size: var(--size--medium);
-			--gap:  var(--alley) solid transparent;
+			--gap:  var(--line) solid transparent;
 
 			display: var(--display, grid); /* Stacked to start. */
-			row-gap: 1cap;
-
-
-			@container style(--columns) {
-				display: table-row;
-
-				td:last-child {
-					border-inline-start: var(--gap);
-					vertical-align:      top;
-				}
-			}
+			gap:     1cap;
 
 			&:not(:first-of-type) { border-block-start: var(--gap) }
 
 			/* CRN / Credits. */
-			p {
+			td:first-child {
 				--size: var(--size--small);
 
-				&:not(:first-of-type) { margin-block-start: var(--lead) }
+				column-gap:     inherit;
+				display:        flex;
+				flex-direction: var(--stack, row);
+				row-gap:        var(--lead);
 			}
 
-			a {
-				inline-size:       fit-content;
-				margin-inline-end: var(--bingo);
-				pointer-events:    none;
+			/* Course title. */
+			td:last-child {
+				vertical-align:      top;
+				border-inline-start: var(--separate);
 
-				span, nobr { pointer-events: auto } /* On each word, for text-only clicks. */
+				a {
+					align-items:     baseline;
+					column-gap:      var(--alley);
+					display:         flex;
+					justify-content: space-between;
+					pointer-events:  none;
 
-				nobr {
-					/* `&ZeroWidthSpace;` to trigger the `white-space` property (keeps wrapped SVGs with previous word). */
-					&::before { content: '\200B' }
+					span, svg { pointer-events: auto } /* On each word, for text-only clicks. */
 
 					svg {
 						block-size:          1ex;
@@ -61,17 +57,23 @@ order: 1
 						stroke-width:        var(--underline);
 						rotate:              var(--rotate);
 					}
-				}
 
-				@media (hover: hover) {
-					&:hover {
-						--rotate: -45deg;
+					@media (hover: hover) {
+						&:hover {
+							--rotate: -45deg;
 
-						-webkit-text-fill-color:   var(--background);
-						-webkit-text-stroke-color: var(--color);
-						-webkit-text-stroke-width: var(--outline);
+							-webkit-text-fill-color:   var(--background);
+							-webkit-text-stroke-color: var(--color);
+							-webkit-text-stroke-width: var(--outline);
+						}
 					}
 				}
+			}
+
+			@container style(--columns) {
+				--display:  table-row;
+				--separate: var(--gap);
+				--stack:    column;
 			}
 		}
 	}
@@ -93,8 +95,8 @@ order: 1
 						</td>
 						<td>
 							<a href="{{ links.catalog | append: course.number | remove: ' ' }}">
-								{{ course.title | wordSpans -}}
-								<nobr>{% inlineSvg 'assets/icons/arrow.svg' %}</nobr>
+								<p>{{ course.title | wordSpans -}}</p>
+								{% inlineSvg 'assets/icons/arrow.svg' %}
 							</a>
 						</td>
 					</tr>
