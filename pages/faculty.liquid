@@ -1,14 +1,26 @@
 ---
 order: 2
 ---
+<style buildawesome:bucket="page">
+	article {
+		/* Current. */
+		section:first-of-type {
+			--size: var(--size--medium);
+		}
 
+	}
+</style>
 {{ text.faculty.intro | markdown }}
-{% assign currentFaculty = faculty | where: 'current' %}
-{% render 'people.liquid', people: currentFaculty %}
-<details>
-	<summary>Previous {{ title | downcase }}</summary>
-	{% assign previousFaculty = faculty | reject: 'current' %}
-	{% render 'people.liquid', people: previousFaculty %}
-</details>
-{{ text.faculty.visiting | markdown }}
-{% render 'people.liquid', people: guests %}
+<section>
+	{% assign currentFaculty = faculty | where: 'current' %}
+	{% render 'people.liquid', people: currentFaculty %}
+	<details>
+		<summary>Previous {{ title | downcase }}</summary>
+		{% assign previousFaculty = faculty | reject: 'current' %}
+		{% render 'people.liquid', people: previousFaculty %}
+	</details>
+</section>
+<section>
+	{{ text.faculty.visiting | markdown }}
+	{% render 'people.liquid', people: guests %}
+</section>
