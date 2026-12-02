@@ -21,9 +21,9 @@ a:where([href]), summary {
 
 /* Pseudo for clicks, enlarged without shenanigans on parent. */
 a:where([href]){
-	span { position: relative } /* For text-only clicks. */
+	span, nobr:has(> svg) { position: relative } /* For text-only clicks. */
 
-	:where(&, span)::after {
+	:where(&, span, nobr:has(> svg))::after {
 		content:  '';
 		inset:    calc(-1 * var(--enlargement));
 		position: absolute;
