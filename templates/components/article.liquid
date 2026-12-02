@@ -9,19 +9,35 @@
 		}
 
 		h1 { --size: var(--size--extra) }
+		h2 { --size: var(--size--large) }
 
-		h2 {
-			--size: var(--size--large);
+		> h2 {
+			border-block-start:  var(--border);
+			margin-block-start:  var(--spacing--line);
+			padding-block-start: 1cap;
+		}
 
-			margin-block-start: 1rlh;
+		> section {
+			display: inherit;
+			row-gap: inherit;
+
+			&:has(h2:first-child) {
+				margin-block-start: var(--spacing--line);
+				border-block-start: var(--border);
+
+				h2 { padding-block-start: 1cap }
+			}
+
+			+ * { margin-block-start: var(--spacing--line) }
 		}
 
 		/* “Body copy.” */
-		> p {
+		> p,
+		> section > p  {
 			--family:    serif;
 			--underline: var(--underline--serif);
 
-			margin-inline-end: var(--bingo)
+			margin-inline-end: var(--bingo);
 		}
 	}
 </style>

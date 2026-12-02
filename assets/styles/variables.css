@@ -23,9 +23,10 @@
 	--lead: calc(1lh - 1cap);
 	--line: calc(1lh + var(--lead));
 
-	--gutter:  2rex;
-	--alley:   calc(2 * var(--gutter));
-	--spacing: calc(2 * var(--alley));
+	--gutter:        2rex;
+	--alley:         calc(2 * var(--gutter));
+	--spacing:       calc(2 * var(--alley));
+	--spacing--line: calc(var(--spacing) - (2rlh - 1rcap));
 
 	--bingo: clamp(1ex, 2vw, 1em); /* Avoid bingoing. */
 
