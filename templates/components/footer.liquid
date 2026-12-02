@@ -75,7 +75,7 @@
 		<h2>{{ text.footer.colophon.heading }}</h2>
 		{{ text.footer.colophon.blurb | markdown }}
 		{{ text.footer.colophon.license | markdown }}
-		<a aria-label="Creative Commons license" href="{{ links.license.site }}">
+		<a aria-label="Creative Commons license" href="{{ links.license.site }}" tabindex="-1">
 			{% inlineSvg 'assets/icons/cc.svg' %}
 			{% inlineSvg 'assets/icons/cc--by.svg' %}
 			{% inlineSvg 'assets/icons/cc--nc.svg' %}
