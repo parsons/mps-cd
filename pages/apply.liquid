@@ -7,13 +7,14 @@ order: 4
 		--size: var(--size--extra);
 
 		align-items:      baseline;
-		background-color: var(--color);
+		background-color: var(--hover, var(--color));
+		box-shadow:       var(--border); /* Because actual `border` rounds! */
 		column-gap:       var(--alley);
 		display:          flex;
 		justify-content:  space-between;
 		padding:          1ex;
 
-		span {
+		p {
 			--color: var(--background);
 
 			margin-inline-start: -0.15em; /* Optically adjust. */
@@ -22,12 +23,51 @@ order: 4
 
 		svg {
 			block-size:   1ex;
+			filter:       var(--filter); /* SVG filter below for “outline” on `stroke`. */
 			stroke-width: var(--underline);
 
 			* { stroke: var(--background) }
 		}
+
+		@media (hover: hover) {
+			&:hover {
+				--border: inset 0 0 0 var(--outline) var(--color);
+				--filter: url('#outline');
+				--hover:  var(--background);
+
+				-webkit-text-fill-color:   var(--background);
+				-webkit-text-stroke-color: var(--color);
+				-webkit-text-stroke-width: var(--outline);
+			}
+		}
 	}
 </style>
+
 {{ text.apply.intro | markdown }}
-<a href="{{ links.apply }}"><span>Apply</span>{% inlineSvg 'assets/icons/arrow.svg' %}</a>
+<a href="{{ links.apply }}">
+	<p>Apply</p> {% inlineSvg 'assets/icons/arrow.svg' %}
+</a>
 {{ text.apply.outro | markdown }}
+
+<svg aria-hidden="true" height="0" width="0">
+	<filter color-interpolation-filters="sRGB" height="200%" id="outline" width="200%" x="-50%" y="-50%">
+		<feMorphology in="SourceAlpha" operator="dilate" radius="0.52" result="square" />
+		<feOffset dx="0.73" dy="0" in="square" result="right" />
+		<feOffset dx="-0.73" dy="0" in="square" result="left" />
+		<feOffset dx="0" dy="0.73" in="square" result="down" />
+		<feOffset dx="0" dy="-0.73" in="square" result="up" />
+		<feMerge result="grown">
+			<feMergeNode in="square" />
+			<feMergeNode in="right" />
+			<feMergeNode in="left" />
+			<feMergeNode in="down" />
+			<feMergeNode in="up" />
+		</feMerge>
+		<feFlood flood-color="black" />
+		<feComposite in2="grown" operator="in" result="outline" />
+		<feMerge>
+			<feMergeNode in="outline" />
+			<feMergeNode in="SourceGraphic" />
+		</feMerge>
+	</filter>
+</svg>
