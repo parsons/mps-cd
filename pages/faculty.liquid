@@ -7,9 +7,9 @@ order: 2
 		section:first-of-type {
 			--size: var(--size--medium);
 
+			/* Previous. */
 			details {
 				display: grid;
-				row-gap: inherit;
 
 				summary {
 					align-items:     end;
@@ -34,7 +34,13 @@ order: 2
 					}
 				}
 
-				ul { --size: initial } /* Smaller list. */
+				/* List itself. */
+				div {
+					--size:    initial; /* Smaller list. */
+					--leading: initial;
+
+					margin-block-start: var(--line);
+				}
 
 				&[open] { --crossbar: none } /* Hide it. */
 			}
