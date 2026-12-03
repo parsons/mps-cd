@@ -19,7 +19,7 @@ summary {
 	outline-offset: var(--enlargement);
 
 	/* Sometimes using `span` on each word for text-only clicks. */
-	&:not(:has(span)),
+	&:where(a):not(:has(span)),
 	span {
 		position: relative;
 
@@ -31,7 +31,7 @@ summary {
 		}
 	}
 
-	&:has(span) {
+	&:where(a):has(span) {
 		pointer-events: none; /* Not on parent… */
 
 		span { pointer-events: auto } /* …only children. */
