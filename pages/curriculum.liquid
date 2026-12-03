@@ -5,39 +5,51 @@ order: 1
 <style buildawesome:bucket="page">
 	article table {
 		--leading: var(--leading--tight);
+		--display: grid; /* Stacked to start. */
 
 		margin-block-start: var(--spacing--line);
 
-		tr {
-			--size: var(--size--medium);
-			--gap:  var(--line) solid transparent;
+		tbody {
+			display: var(--display, table-row-group);
+			gap:     var(--line);
 
-			display: var(--display, grid); /* Stacked to start. */
-			gap:     1cap;
+			tr {
+				--size: var(--size--medium);
 
-			&:not(:first-of-type) { border-block-start: var(--gap) }
+				display: var(--display, table-row);
+				gap:     var(--lead);
 
-			/* CRN / credits. */
-			td:first-child {
-				--size: var(--size--small);
+				&:not(:first-of-type) { border-block-start: var(--row) solid transparent }
 
-				column-gap:     1lh;
-				display:        flex;
-				flex-direction: var(--stack, row);
-				row-gap:        var(--lead);
+				/* CRN / credits. */
+				td:first-child {
+					--size: var(--size--small);
+
+					display:        flex;
+					flex-direction: var(--stack, row);
+					row-gap:        var(--lead);
+
+					/* Separator when side-by-side. */
+					p:nth-child(2)::before {
+						content:       var(--separator, '/');
+						margin-inline: 1ex;
+					}
+				}
+
+				/* Course title. */
+				td:last-child {
+					border-inline-start: var(--column) solid transparent;
+					vertical-align:      bottom;
+				}
 			}
+		}
 
-			/* Course title. */
-			td:last-child {
-				vertical-align:      top;
-				border-inline-start: var(--separate);
-			}
-
-			@container style(--columns) {
-				--display:  table-row;
-				--separate: var(--gap);
-				--stack:    column;
-			}
+		@container style(--columns) {
+			--column:    var(--alley);
+			--display:   initial; /* Back to table. */
+			--row:       1cap;
+			--separator: none;
+			--stack:     column;
 		}
 	}
 </style>
