@@ -10,6 +10,8 @@
 		row-gap:               var(--lead);
 		text-indent:           var(--gutter) hanging;
 
+		> li { order: random(1, var(--count), 1) }
+
 		/* “Featured” ones. */
 		&:has(a > svg) {
 			grid-template-columns: initial;
@@ -19,7 +21,7 @@
 		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 	}
 </style>
-<ul>
+<ul style="--count: {{ people | size }}">
 	{% assign sorted = people | sort_natural: 'last' %}
 	{% for person in sorted %}
 		<li>
