@@ -46,8 +46,8 @@
 </style>
 <div>
 	<ul>
-		{% assign sorted = people | sort_natural: 'last' %}
-		{% for person in sorted %}
+		{% assign shuffledPeople = people | shuffle %}
+		{% for person in shuffledPeople %}
 			<li>
 				<address>
 					{% capture name %}

@@ -1,5 +1,6 @@
 import { imageDimensionsFromStream } from 'image-dimensions'
 import { load } from 'js-yaml'
+import { randomInt } from 'node:crypto'
 import { RenderPlugin } from '@awesome.me/buildawesome'
 import fs from 'node:fs'
 import Image from '@11ty/eleventy-img'
@@ -67,6 +68,21 @@ export default (config) => {
 	// Override filter with relative URLs, for portability.
 	config.addFilter('url', function (target) {
 		return toRelative(this.page.url, target)
+	})
+
+	// Per-build shuffling for some base randomness.
+	config.addFilter('shuffle', (items) => {
+		const shuffled = [...items]
+
+		for (let index = shuffled.length - 1; index > 0; index--) {
+			const target = randomInt(index + 1)
+			const item = shuffled[index]
+
+			shuffled[index] = shuffled[target]
+			shuffled[target] = item
+		}
+
+		return shuffled
 	})
 
 	// Adds a `nobr` if there is a space (for names).
