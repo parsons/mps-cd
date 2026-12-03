@@ -74,13 +74,8 @@ export default (config) => {
 	config.addFilter('shuffle', (items) => {
 		const shuffled = [...items]
 
-		for (let index = shuffled.length - 1; index > 0; index--) {
-			const target = randomInt(index + 1)
-			const item = shuffled[index]
-
-			shuffled[index] = shuffled[target]
-			shuffled[target] = item
-		}
+		for (let index = shuffled.length - 1; index > 0; index--)
+			shuffled[index] = shuffled.splice(randomInt(index + 1), 1, shuffled[index])[0]
 
 		return shuffled
 	})
