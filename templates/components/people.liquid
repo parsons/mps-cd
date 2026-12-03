@@ -9,23 +9,36 @@
 			row-gap:     var(--lead);
 			text-indent: var(--gutter) hanging;
 
-			> li { order: random(1, var(--count), 1) } /* Visually, each load! */
+			> li {
+				margin-inline-end: var(--bingo);
+				order:             random(1, var(--count), 1); /* Visually, each load! */
+			}
 
 			/* “Featured” ones. */
 			&:has(a > svg) a { align-items: end } /* Arrow at the end for wrapping names. */
 
 			/* “Regular” ones. */
-			&:not(:has(a > svg)) {
-				justify-items: start;
-
-				a { margin-inline-end: var(--bingo) }
-			}
+			&:not(:has(a > svg)) { justify-items: start }
 		}
 
 		@container style(--columns) {
 			&:not(:has(a > svg)) {
-				column-count:     2;
-				column-gap:       var(--alley);
+				column-count: 2;
+				column-gap:   var(--alley);
+
+				/* Safari wraps/clips through odd-numbered ones; alternate approach for recent versions. */
+				@supports (font: -apple-system-body) and (display: grid-lanes) {
+					column-count: auto;
+
+					> ul {
+						display:               grid-lanes;
+						grid-template-columns: repeat(2, minmax(0, 1fr));
+						column-gap:            var(--alley);
+
+						> li:nth-child(odd)  { grid-column: 1 }
+						> li:nth-child(even) { grid-column: 2 }
+					}
+				}
 			}
 		}
 	}
@@ -33,7 +46,7 @@
 </style>
 <div>
 	<ul style="--count: {{ people | size }}">
-		{% comment %} TODO Random order on build! {% endcomment %}
+		{% assign sorted = people | sort_natural: 'last' %}
 		{% for person in sorted %}
 			<li>
 				<address>
