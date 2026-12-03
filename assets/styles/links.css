@@ -31,10 +31,10 @@ summary {
 		}
 	}
 
-	&:where(a):has(span) {
+	&:where(a, summary:not(:has(p))):has(span) {
 		pointer-events: none; /* Not on parent… */
 
-		span { pointer-events: auto } /* …only children. */
+		span, svg { pointer-events: auto } /* …only children. */
 	}
 }
 
