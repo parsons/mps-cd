@@ -6,8 +6,39 @@ order: 2
 		/* Current. */
 		section:first-of-type {
 			--size: var(--size--medium);
-		}
 
+			details {
+				display: grid;
+				row-gap: inherit;
+
+				summary {
+					align-items:     end;
+					display:         flex;
+					justify-content: space-between;
+
+					svg {
+						block-size:          1ex;
+						margin-inline-start: 1ch;
+						stroke-width:        var(--underline);
+
+						/* The crossbar on the plus. */
+						line:last-of-type { display: var(--crossbar, block) }
+					}
+
+					@media (hover: hover) {
+						&:hover {
+							-webkit-text-fill-color:   var(--background);
+							-webkit-text-stroke-color: var(--color);
+							-webkit-text-stroke-width: var(--outline);
+						}
+					}
+				}
+
+				ul { --size: initial } /* Smaller list. */
+
+				&[open] { --crossbar: none } /* Hide it. */
+			}
+		}
 	}
 </style>
 {{ text.faculty.intro | markdown }}
@@ -15,7 +46,7 @@ order: 2
 	{% assign currentFaculty = faculty | where: 'current' %}
 	{% render 'people.liquid', people: currentFaculty, featured: true %}
 	<details>
-		<summary>Previous {{ title | downcase }}</summary>
+		<summary><span>Previous {{ title }}</span>{% inlineSvg 'assets/icons/plus.svg' %}</summary>
 		{% assign previousFaculty = faculty | reject: 'current' %}
 		{% render 'people.liquid', people: previousFaculty %}
 	</details>
