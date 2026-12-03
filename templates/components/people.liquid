@@ -11,7 +11,7 @@
 
 			> li {
 				margin-inline-end: var(--bingo);
-				order:             random(1, var(--count), 1); /* Visually, each load! */
+				order:             random(1, sibling-count(), 1);; /* Visually, each load! */
 			}
 
 			/* “Featured” ones. */
@@ -27,7 +27,7 @@
 				column-count: 2;
 				column-gap:   var(--alley);
 
-				/* Older Safari wraps/clips through odd-numbered ones, fallback to grid (with some empty wrapping spaces). */
+				/* Older Safari wraps/clips through odd-numbered, fallback to grid (with some empty wrapping spaces). */
 				@supports (display: grid-lanes) or (font: -apple-system-body) {
 					column-count: auto;
 
@@ -45,7 +45,7 @@
 
 </style>
 <div>
-	<ul style="--count: {{ people | size }}">
+	<ul>
 		{% assign sorted = people | sort_natural: 'last' %}
 		{% for person in sorted %}
 			<li>
