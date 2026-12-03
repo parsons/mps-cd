@@ -26,14 +26,14 @@
 				column-count: 2;
 				column-gap:   var(--alley);
 
-				/* Safari wraps/clips through odd-numbered ones; alternate approach for recent versions. */
-				@supports (font: -apple-system-body) and (display: grid-lanes) {
+				/* Alternate/simpler approach for recent browsers. */
+				@supports (display: grid-lanes) {
 					column-count: auto;
 
 					> ul {
 						display:               grid-lanes;
 						grid-template-columns: repeat(2, minmax(0, 1fr));
-						column-gap:            var(--alley);
+						column-gap:            inherit;
 					}
 				}
 			}
