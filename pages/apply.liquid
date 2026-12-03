@@ -2,6 +2,32 @@
 order: 4
 ---
 
+<style buildawesome:bucket="page">
+	article > a {
+		--size: var(--size--extra);
+
+		align-items:      baseline;
+		background-color: var(--color);
+		column-gap:       var(--alley);
+		display:          flex;
+		justify-content:  space-between;
+		padding:          1ex;
+
+		span {
+			--color: var(--background);
+
+			margin-inline-start: -0.15em; /* Optically adjust. */
+			text-box-edge:       ex alphabetic; /* To the x-height, here. */
+		}
+
+		svg {
+			block-size:   1ex;
+			stroke-width: var(--underline);
+
+			* { stroke: var(--background) }
+		}
+	}
+</style>
 {{ text.apply.intro | markdown }}
-<a href="{{ links.apply }}">Apply</a>
+<a href="{{ links.apply }}"><span>Apply</span>{% inlineSvg 'assets/icons/arrow.svg' %}</a>
 {{ text.apply.outro | markdown }}
