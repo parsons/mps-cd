@@ -23,16 +23,16 @@ order: 4
 
 		svg {
 			block-size:   1ex;
-			filter:       var(--filter); /* SVG filter below for “outline” on `stroke`. */
-			stroke-width: var(--underline);
-
-			* { stroke: var(--background) }
+			fill:         var(--background);
+			overflow:     visible; /* Preserve the original arrow’s optical overshoot. */
+			stroke-width: var(--outline);
+			stroke:       var(--arrow, none);
 		}
 
 		@media (hover: hover) {
 			&:hover {
+				--arrow:  var(--color);
 				--border: inset 0 0 0 var(--outline) var(--color);
-				--filter: url('#outline');
 				--hover:  var(--background);
 
 				-webkit-text-fill-color:   var(--background);
@@ -45,29 +45,6 @@ order: 4
 
 {{ text.apply.intro | markdown }}
 <a href="{{ links.apply }}">
-	<p>Apply</p> {% inlineSvg 'assets/icons/arrow.svg' %}
+	<p>Apply</p> {% inlineSvg 'assets/icons/arrow--fill.svg' %}
 </a>
 {{ text.apply.outro | markdown }}
-
-<svg aria-hidden="true" height="0" width="0">
-	<filter color-interpolation-filters="sRGB" height="200%" id="outline" width="200%" x="-50%" y="-50%">
-		<feMorphology in="SourceAlpha" operator="dilate" radius="0.52" result="square" />
-		<feOffset dx="0.73" dy="0" in="square" result="right" />
-		<feOffset dx="-0.73" dy="0" in="square" result="left" />
-		<feOffset dx="0" dy="0.73" in="square" result="down" />
-		<feOffset dx="0" dy="-0.73" in="square" result="up" />
-		<feMerge result="grown">
-			<feMergeNode in="square" />
-			<feMergeNode in="right" />
-			<feMergeNode in="left" />
-			<feMergeNode in="down" />
-			<feMergeNode in="up" />
-		</feMerge>
-		<feFlood flood-color="black" />
-		<feComposite in2="grown" operator="in" result="outline" />
-		<feMerge>
-			<feMergeNode in="outline" />
-			<feMergeNode in="SourceGraphic" />
-		</feMerge>
-	</filter>
-</svg>
