@@ -9,16 +9,17 @@
 			row-gap:     var(--lead);
 			text-indent: var(--gutter) hanging;
 
-			> li {
-				margin-inline-end: var(--bingo);
-				order:             random(1, sibling-count(), 1);; /* Visually, each load! */
-			}
+			> li { order: random(1, sibling-count(), 1) } /* Visually, each load! */
 
 			/* “Featured” ones. */
 			&:has(a > svg) a { align-items: end } /* Arrow at the end for wrapping names. */
 
 			/* “Regular” ones. */
-			&:not(:has(a > svg)) { justify-items: start }
+			&:not(:has(a > svg)) {
+				justify-items: start;
+
+				li { margin-inline-end: var(--bingo) }
+			}
 		}
 
 		@container style(--columns) {
