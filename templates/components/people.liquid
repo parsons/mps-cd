@@ -27,25 +27,16 @@
 				column-count: 2;
 				column-gap:   var(--alley);
 
-				/* Alternate/simpler approach for recent browsers. */
-				@supports (display: grid-lanes) {
-					column-count: auto;
-
-					> ul {
-						display:               grid-lanes;
-						grid-template-columns: repeat(2, minmax(0, 1fr));
-						column-gap:            var(--alley);
-					}
-				}
-
 				/* Older Safari wraps/clips through odd-numbered ones, fallback to grid (with some empty wrapping spaces). */
-				@supports (font: -apple-system-body) not (display: grid-lanes) {
+				@supports (display: grid-lanes) or (font: -apple-system-body) {
 					column-count: auto;
 
 					> ul {
 						column-gap:            var(--alley);
-						grid-auto-flow:        row dense;
 						grid-template-columns: repeat(2, minmax(0, 1fr));
+
+						/* Alternate/simpler approach for recent browsers, no gaps! */
+						@supports (display: grid-lanes) { display: grid-lanes }
 					}
 				}
 			}
