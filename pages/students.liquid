@@ -6,12 +6,19 @@ order: 3
 	article > ul {
 		--size: var(--size--small);
 
-		border-block-end:  var(--border);
-		column-gap:        var(--gutter);
-		display:           flex;
-		flex-wrap:         wrap;
-		padding-block-end: var(--lead);
-		row-gap:           var(--lead);
+		background-color:   var(--background);
+		border-block-end:   var(--border);
+		column-gap:         var(--gutter);
+		display:            flex;
+		flex-wrap:          wrap;
+		inset-block-start:  0;
+		margin-block-start: calc(-1 * var(--lead) + var(--spacing--line));
+		margin-inline:      calc(-1 * var(--gutter));
+		padding-block:      var(--lead);
+		padding-inline:     var(--gutter);
+		position:           sticky;
+		row-gap:            var(--lead);
+		z-index:            1;
 
 		+ section {
 			border-block-start: initial;
