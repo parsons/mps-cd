@@ -23,27 +23,35 @@ order: 3
 </script>
 <style buildawesome:bucket="page">
 	article {
+		--cap:   calc(var(--size--small) * (1rcap / 1rem));
+		--above: var(--cap);
+		--below: var(--cap);
+
 		/* Base height of year nav. */
-		--sticky: calc(var(--lines, 3) * (var(--size--small) * (1rcap / 1rem)));
+		--sticky: calc(var(--above) + var(--cap) + var(--below));
+
+		/* Extra space above on phones, to avoid “tap to top.” */
+		@container style(--phone) { --above: var(--gutter) }
 
 		> nav {
 			--size: var(--size--small);
 
-			background-color:   var(--background);
-			border-block-end:   var(--border);
-			inset-block-start:  0;
-			margin-block-start: calc(-1 * 1cap + var(--spacing--line));
-			margin-inline:      calc(-1 * var(--gutter));
-			padding-block:      1cap;
-			padding-inline:     var(--gutter);
-			position:           sticky;
-			z-index:            1;
+			background-color:    var(--background);
+			border-block-end:    var(--border);
+			inset-block-start:   0;
+			margin-block-start:  calc(-1 * var(--above) + var(--spacing--line));
+			margin-inline:       calc(-1 * var(--gutter));
+			padding-block-end:   var(--below);
+			padding-block-start: var(--above);
+			padding-inline:      var(--gutter);
+			position:            sticky;
+			z-index:             1;
 
 			> ul {
 				column-gap: var(--gutter);
 				display:    flex;
 				flex-wrap:  wrap;
-				row-gap:    1cap;
+				row-gap:    2cap;
 			}
 
 			/* Mobile Safari add border on top when stuck! */

@@ -45,6 +45,9 @@
 	--aqua:   #b8f8f0;
 	--violet: #8e93f7;
 
+	/* “Boolean” for type scale. */
+	--phone: true;
+
 	/* “Not a phone.” */
 	@media (width >= 44em) and (height >= 39em) {
 		--size--base: 26;
@@ -53,6 +56,8 @@
 		--size--medium: 1.5rem;
 		--size--large:  2.5rem;
 		--size--extra:  3.5rem;
+
+		--phone: initial;
 	}
 
 	@media (width >= 70em) { --size--extra: 4rem }
