@@ -64,6 +64,27 @@ order: 3
 
 		/* Headings below. */
 		[id] { scroll-margin-block-start: round(down, var(--sticky), 1px) }
+
+		/* Approximate “is stuck */
+		@supports (animation-timeline: view()) {
+			timeline-scope: --students-heading;
+
+			/* Scroll “sentinel” for when this is out of view. */
+			> h1 {
+				view-timeline:       --students-heading block;
+				view-timeline-inset: calc(var(--above) - var(--spacing)) 0;
+			}
+
+			> nav {
+				animation:          students-stuck auto step-end both;
+				animation-range:    exit;
+				animation-timeline: --students-heading;
+			}
+		}
+	}
+
+	@keyframes students-stuck {
+		to { box-shadow: inset 0 var(--border--width) currentColor }
 	}
 </style>
 
