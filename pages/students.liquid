@@ -2,12 +2,30 @@
 order: 3
 ---
 
+<script buildawesome:bucket="page">
+	const nav = document.querySelector('article > nav')
+	const years = nav.querySelector('ul')
+	let frame = null
+
+	const queueNavMeasure = () => {
+		frame ??= requestAnimationFrame(() => {
+			// Different row positions mean the years have wrapped.
+			if (years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop)
+				nav.parentElement.style.setProperty('--sticky', `${nav.getBoundingClientRect().height}px`)
+			else
+				nav.parentElement.style.removeProperty('--sticky')
+
+			frame = null
+		})
+	}
+
+	queueNavMeasure()
+	window.addEventListener('resize', queueNavMeasure)
+</script>
 <style buildawesome:bucket="page">
 	article {
 		/* Height of nav. */
 		--sticky: calc(var(--lines, 3) * (var(--size--small) * (1rcap / 1rem)));
-
-		@media (width <= 55em) { --lines: 5 } /* Based on number of years. */
 
 		> nav {
 			--size: var(--size--small);
