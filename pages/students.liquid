@@ -6,20 +6,16 @@ order: 3
 	const nav = document.querySelector('article > nav')
 	const years = nav.querySelector('ul')
 
-	// Different row positions mean the years have wrapped.
+	// Different row positions mean the years have wrapped, adjust the `sticky` height.
 	const measureNav = () => {
 		const wrapped = years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop
 
 		nav.parentElement.style.setProperty('--sticky', wrapped
 			? `${nav.getBoundingClientRect().height}px`
 			: '')
-
-		frame = null
 	}
 
-	let frame = requestAnimationFrame(measureNav)
-
-	window.addEventListener('resize', () => frame ??= requestAnimationFrame(measureNav))
+	new ResizeObserver(measureNav).observe(nav)
 </script>
 <style buildawesome:bucket="page">
 	article {
