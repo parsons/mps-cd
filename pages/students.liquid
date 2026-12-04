@@ -2,10 +2,35 @@
 order: 3
 ---
 
+<style buildawesome:bucket="page">
+	article > ul {
+		--size: var(--size--small);
+
+		border-block-end:  var(--border);
+		column-gap:        var(--gutter);
+		display:           flex;
+		flex-wrap:         wrap;
+		padding-block-end: var(--lead);
+		row-gap:           var(--lead);
+
+		+ section {
+			border-block-start: initial;
+			margin-block-start: calc(-1 * var(--line));
+		}
+	}
+</style>
+
 {{ text.students.intro | markdown }}
+<ul>
+	{% for cohort in students %}
+		<li>
+			<a href="#{{ cohort.year }}">{{ cohort.year }}</a>
+		</li>
+	{% endfor %}
+</ul>
 {% for cohort in students %}
 	<section>
-		<h2>{{ cohort.year }}</h2>
+		<h2 id="{{ cohort.year }}">{{ cohort.year }}</h2>
 		{% render 'people.liquid', people: cohort.students %}
 	</section>
 {% endfor %}
