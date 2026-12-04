@@ -34,7 +34,7 @@ summary {
 	&:where(a, summary:not(:has(p))):has(span) {
 		pointer-events: none; /* Not on parent… */
 
-		span, svg { pointer-events: auto } /* …only children. */
+		&::before, &::after, span, svg { pointer-events: auto } /* …only children. */
 	}
 }
 

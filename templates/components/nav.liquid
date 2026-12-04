@@ -57,6 +57,12 @@
 				padding:          calc(var(--outline) / 2);
 			}
 
+			/* Make `:hover` continuous across text/indicator. */
+			span {
+				margin-inline: calc(-1 * var(--between));
+				padding-inline: var(--between);
+			}
+
 			@container style(--columns) { --order: 0 }
 
 			@media (hover: hover) {
