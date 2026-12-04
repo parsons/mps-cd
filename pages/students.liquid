@@ -16,6 +16,16 @@ order: 3
 	}
 
 	new ResizeObserver(measureNav).observe(nav)
+
+	// “Polyfill” for `scroll-state(stuck: top)`, below.
+	if (!CSS.supports('container-type: scroll-state')) {
+		const markStuck = () => nav.style.setProperty('--stuck', nav.getBoundingClientRect().top <= 0 ? 'true' : '')
+
+		window.addEventListener('scroll', markStuck, { passive: true })
+		window.addEventListener('resize', markStuck)
+
+		markStuck()
+	}
 </script>
 <style buildawesome:bucket="page">
 	article {
@@ -53,6 +63,9 @@ order: 3
 
 				/* When the `nav` is stuck! */
 				@container scroll-state(stuck: top) { --bleed: var(--gutter) }
+
+				/* JS fallback! */
+				@container style(--stuck) { --bleed: var(--gutter) }
 			}
 
 			/* Mobile Safari add border on top when stuck! */
