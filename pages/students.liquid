@@ -11,7 +11,7 @@ order: 3
 		const wrapped = years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop
 
 		nav.parentElement.style.setProperty('--sticky', wrapped
-			? `${nav.getBoundingClientRect().height}px`
+			? `${Math.floor(nav.getBoundingClientRect().height)}px`
 			: '')
 	}
 
@@ -35,7 +35,6 @@ order: 3
 
 		/* Base height of cohort nav. */
 		--sticky: calc(var(--above) + var(--cap) + var(--below));
-		--scroll: round(down, var(--sticky), 1px); /* Land in margin. */
 
 		/* Extra space above on short phones, to avoid “tap to top.” */
 		@container style(--squat) { --above: var(--gutter) }
@@ -75,12 +74,12 @@ order: 3
 				margin-block-start: calc(-1 * var(--line));
 
 				/* Don’t trigger `sticky` on first heading. */
-				[id] { scroll-margin-block-start: calc(var(--scroll) + 0.035em) }
+				[id] { scroll-margin-block-start: calc(var(--sticky) + 0.035em) }
 			}
 		}
 
 		/* Headings below. */
-		section [id] { scroll-margin-block-start: var(--scroll) }
+		section [id] { scroll-margin-block-start: var(--sticky) }
 	}
 </style>
 
