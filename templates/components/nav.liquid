@@ -20,14 +20,14 @@
 			em {
 				-webkit-text-fill-color:   var(--background);
 				-webkit-text-stroke-color: var(--color);
-				-webkit-text-stroke-width: var(--outline);
+				-webkit-text-stroke-width: var(--hairline);
 			}
 
 			@media (hover: hover) {
 				&:hover {
 					-webkit-text-fill-color:   var(--background);
 					-webkit-text-stroke-color: var(--color);
-					-webkit-text-stroke-width: var(--outline);
+					-webkit-text-stroke-width: var(--hairline);
 				}
 			}
 		}
@@ -48,13 +48,13 @@
 				background-color: var(--background);
 				block-size:       var(--indicator);
 				border-radius:    50%;
-				box-shadow:       var(--border--shadow); /* Because actual `border` rounds! */
+				box-shadow:       var(--hairline--shadow);
 				box-sizing:       content-box; /* For an overshoot. */
 				content:          '';
 				display:          var(--current, none);
-				margin:           calc(-1 * var(--outline) / 2);
+				margin:           calc(-1 * var(--hairline) / 2);
 				order:            var(--order, 1);
-				padding:          calc(var(--outline) / 2);
+				padding:          calc(var(--hairline) / 2);
 			}
 
 			/* Make `:hover` continuous across text/indicator. */

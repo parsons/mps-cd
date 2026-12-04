@@ -1,0 +1,37 @@
+{% comment %}Using an SVG filter for “hairlined” `stroke`. Browsers each render this differently!{% endcomment %}
+{% assign browsers = 'chrome,firefox,safari' | split: ',' %}
+<svg aria-hidden="true" height="0" width="0">
+	{% for browser in browsers %}
+		{% case browser %}
+			{% when 'chrome' %}
+				{% assign offset = 0.5 %}
+				{% assign radius = 0.5 %}
+			{% when 'firefox' %}
+				{% assign offset = 0.75 %}
+				{% assign radius = 0.25 %}
+			{% when 'safari' %}
+				{% assign offset = 0.55 %}
+				{% assign radius = 0.75 %}
+		{% endcase %}
+		<filter color-interpolation-filters="sRGB" height="200%" id="hairline--{{ browser }}" width="200%" x="-50%" y="-50%">
+			<feMorphology in="SourceAlpha" operator="dilate" radius="{{ radius }}" result="square" />
+			<feOffset dx="{{ offset }}" dy="0" in="square" result="right" />
+			<feOffset dx="-{{ offset }}" dy="0" in="square" result="left" />
+			<feOffset dx="0" dy="{{ offset }}" in="square" result="down" />
+			<feOffset dx="0" dy="-{{ offset }}" in="square" result="up" />
+			<feMerge result="grown">
+				<feMergeNode in="square" />
+				<feMergeNode in="right" />
+				<feMergeNode in="left" />
+				<feMergeNode in="down" />
+				<feMergeNode in="up" />
+			</feMerge>
+			<feFlood flood-color="black" />
+			<feComposite in2="grown" operator="in" result="hairline" />
+			<feMerge>
+				<feMergeNode in="hairline" />
+				<feMergeNode in="SourceGraphic" />
+			</feMerge>
+		</filter>
+	{% endfor %}
+</svg>
