@@ -35,9 +35,10 @@
 	--main--med: calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
 	--main--max: 32rem;
 
-	--border--width: var(--underline--serif);
-	--border:        var(--border--width) solid currentColor;
-	--outline:       0.045rem;
+	--border--width:  var(--underline--serif);
+	--border:         var(--border--width) solid currentColor;
+	--border--shadow: inset 0 0 0 var(--outline) var(--color);
+	--outline:        0.045rem;
 
 	/* Colors. */
 	--color:      black;

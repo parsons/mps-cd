@@ -34,23 +34,21 @@
 
 		/* Pages proper. */
 		> ul a {
-			--gap:       0.5cap;
+			--between:   0.5cap;
 			--indicator: 1ex;
-			--inset:     calc(var(--gap) + var(--indicator));
-			--border:    inset 0 0 0 var(--outline) var(--color);
+			--extra:     calc(var(--between) + var(--indicator));
 
 			align-items:         end;
-			column-gap:          var(--gap);
+			column-gap:          var(--between);
 			display:             flex;
 			margin-inline-start: calc(-1 * var(--shift));
-			position:            relative;
 
 			&::before {
 				aspect-ratio:     1;
 				background-color: var(--background);
 				block-size:       var(--indicator);
 				border-radius:    50%;
-				box-shadow:       var(--border); /* Because actual `border` rounds! */
+				box-shadow:       var(--border--shadow); /* Because actual `border` rounds! */
 				box-sizing:       content-box; /* For an overshoot. */
 				content:          '';
 				display:          var(--current, none);
@@ -65,7 +63,7 @@
 				&:hover {
 					--current: block;
 
-					@container style(--columns) { --shift: var(--inset) }
+					@container style(--columns) { --shift: var(--extra) }
 				}
 			}
 
@@ -74,7 +72,7 @@
 				--color:      initial;
 				--current:    block;
 
-				@container style(--columns) { --shift: var(--inset) }
+				@container style(--columns) { --shift: var(--extra) }
 
 				@media (hover: hover) {
 					&:hover {

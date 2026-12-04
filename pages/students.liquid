@@ -42,15 +42,19 @@ order: 3
 		> nav {
 			--size: var(--size--small);
 
-			container-type:     scroll-state;
-			inset-block-start:  0;
-			margin-block-start: calc(-1 * var(--above) + var(--spacing--line));
-			position:           sticky;
-			z-index:            1;
+			container-type:      scroll-state; /* For the “stuck”. */
+			inset-block-start:   0;
+			margin-block-start:  calc(-1 * var(--above) + var(--spacing--line));
+			position:            sticky;
+			scroll-target-group: auto; /* Links become scroll markers… */
+			z-index:             1;
 
 			> ul {
-				background-color:    var(--background);
+				--between:   0.5cap;
+				--indicator: 1ex;
+				--extra:     var(--between); /* Cheat to keep two lines on mobile. */
 
+				background-color:    var(--background);
 				border-block-end:    var(--border);
 				column-gap:          var(--gutter);
 				display:             flex;
@@ -60,6 +64,10 @@ order: 3
 				padding-block-start: var(--above);
 				padding-inline:      var(--bleed);
 				row-gap:             2cap;
+
+				> li { margin-inline-end: var(--extra)} /* Room for indicator. */
+
+				@container style(--columns) { --extra: calc(var(--between) + var(--indicator)) }
 
 				/* When the `nav` is stuck! */
 				@container scroll-state(stuck: top) {
@@ -80,6 +88,42 @@ order: 3
 						padding-block-start: calc(var(--above) - var(--border--width));
 					}
 				}
+
+				a {
+					align-items: center;
+					display:     flex;
+					position:    relative;
+
+					&::before {
+						aspect-ratio:       1;
+						background-color:   var(--background);
+						block-size:         var(--indicator);
+						border-radius:      50%;
+						box-shadow:         var(--border--shadow); /* Because actual `border` rounds! */
+						box-sizing:         content-box; /* For an overshoot. */
+						content:            '';
+						display:            var(--current, none);
+						inset-inline-start: calc(100% + var(--between));
+						margin:             calc(-1 * var(--outline) / 2);
+						padding:            calc(var(--outline) / 2);
+						position:           absolute;
+					}
+
+					@media (hover: hover) { &:hover { --current: block } }
+
+					&:target-current {
+						--background: currentColor;
+						--color:      initial;
+						--current:    block;
+
+						@media (hover: hover) {
+							&:hover {
+								--background: initial;
+								--color:      currentColor;
+							}
+						}
+					}
+				}
 			}
 
 			+ section {
@@ -87,7 +131,7 @@ order: 3
 				margin-block-start: calc(-1 * var(--line));
 
 				/* Don’t quite trigger `sticky` on first heading. */
-				[id] { scroll-margin-block-start: calc(var(--sticky) + 0.035em) }
+				[id] { scroll-margin-block-start: calc(var(--sticky) + 0.03em) }
 			}
 		}
 
@@ -101,7 +145,7 @@ order: 3
 	<ul>
 		{% for cohort in students %}
 			<li>
-				<a href="#{{ cohort.year }}">{{ cohort.year }}</a>
+				<a href="#{{ cohort.year }}"><span>{{ cohort.year }}</span></a>
 			</li>
 		{% endfor %}
 	</ul>
