@@ -27,8 +27,9 @@ order: 3
 		--above: var(--cap);
 		--below: var(--cap);
 
-		/* Base height of year nav. */
+		/* Base height of cohort nav. */
 		--sticky: calc(var(--above) + var(--cap) + var(--below));
+		--scroll: round(down, var(--sticky), 1px); /* Land in margin. */
 
 		/* Extra space above on short phones, to avoid “tap to top.” */
 		@container style(--squat) { --above: var(--gutter) }
@@ -36,22 +37,26 @@ order: 3
 		> nav {
 			--size: var(--size--small);
 
-			background-color:    var(--background);
-			border-block-end:    var(--border);
-			inset-block-start:   0;
-			margin-block-start:  calc(-1 * var(--above) + var(--spacing--line));
-			margin-inline:       calc(-1 * var(--gutter));
-			padding-block-end:   var(--below);
-			padding-block-start: var(--above);
-			padding-inline:      var(--gutter);
-			position:            sticky;
-			z-index:             1;
+			container-type:     scroll-state;
+			inset-block-start:  0;
+			margin-block-start: calc(-1 * var(--above) -1px + var(--spacing--line));
+			position:           sticky;
+			z-index:            1;
 
 			> ul {
-				column-gap: var(--gutter);
-				display:    flex;
-				flex-wrap:  wrap;
-				row-gap:    2cap;
+				background-color:    var(--background);
+				border-block-end: var(--border);
+				column-gap:          var(--gutter);
+				display:             flex;
+				flex-wrap:           wrap;
+				margin-inline:       calc(-1 * var(--bleed));
+				padding-block-end:   var(--below);
+				padding-block-start: var(--above);
+				padding-inline:      var(--bleed);
+				row-gap:             2cap;
+
+				/* When the `nav` is stuck! */
+				@container scroll-state(stuck: top) { --bleed: var(--gutter) }
 			}
 
 			/* Mobile Safari add border on top when stuck! */
@@ -59,32 +64,14 @@ order: 3
 			+ section {
 				border-block-start: initial;
 				margin-block-start: calc(-1 * var(--line));
+
+				/* Don’t trigger `sticky` on first heading. */
+				[id] { scroll-margin-block-start: calc(var(--scroll) + 0.035em) }
 			}
 		}
 
 		/* Headings below. */
-		[id] { scroll-margin-block-start: round(down, var(--sticky), 1px) }
-
-		/* Approximate “is stuck */
-		@supports (animation-timeline: view()) {
-			timeline-scope: --students-heading;
-
-			/* Scroll “sentinel” for when this is out of view. */
-			> h1 {
-				view-timeline:       --students-heading block;
-				view-timeline-inset: calc(var(--above) - var(--spacing)) 0;
-			}
-
-			> nav {
-				animation:          students-stuck auto step-end both;
-				animation-range:    exit;
-				animation-timeline: --students-heading;
-			}
-		}
-	}
-
-	@keyframes students-stuck {
-		to { box-shadow: inset 0 var(--border--width) currentColor }
+		section [id] { scroll-margin-block-start: var(--scroll) }
 	}
 </style>
 
