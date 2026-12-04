@@ -5,26 +5,25 @@ order: 3
 <script buildawesome:bucket="page">
 	const nav = document.querySelector('article > nav')
 	const years = nav.querySelector('ul')
-	let frame = null
 
-	const queueNavMeasure = () => {
-		frame ??= requestAnimationFrame(() => {
-			// Different row positions mean the years have wrapped.
-			if (years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop)
-				nav.parentElement.style.setProperty('--sticky', `${nav.getBoundingClientRect().height}px`)
-			else
-				nav.parentElement.style.removeProperty('--sticky')
+	// Different row positions mean the years have wrapped.
+	const measureNav = () => {
+		const wrapped = years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop
 
-			frame = null
-		})
+		nav.parentElement.style.setProperty('--sticky', wrapped
+			? `${nav.getBoundingClientRect().height}px`
+			: '')
+
+		frame = null
 	}
 
-	queueNavMeasure()
-	window.addEventListener('resize', queueNavMeasure)
+	let frame = requestAnimationFrame(measureNav)
+
+	window.addEventListener('resize', () => frame ??= requestAnimationFrame(measureNav))
 </script>
 <style buildawesome:bucket="page">
 	article {
-		/* Height of nav. */
+		/* Base height of year nav. */
 		--sticky: calc(var(--lines, 3) * (var(--size--small) * (1rcap / 1rem)));
 
 		> nav {
