@@ -7,9 +7,6 @@ html {
 	/* Snap scroll back to top. */
 	&:has(body > details:not([open])) { scroll-snap-type: block mandatory }
 
-	/* Space above anchors. */
-	[id] { scroll-margin-block: var(--alley) }
-
 	body {
 		background: linear-gradient(217deg, var(--aqua), var(--violet)) fixed;
 		display:    grid;
