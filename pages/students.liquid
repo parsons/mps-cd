@@ -30,8 +30,8 @@ order: 3
 		/* Base height of year nav. */
 		--sticky: calc(var(--above) + var(--cap) + var(--below));
 
-		/* Extra space above on phones, to avoid “tap to top.” */
-		@container style(--phone) { --above: var(--gutter) }
+		/* Extra space above on short phones, to avoid “tap to top.” */
+		@container style(--squat) { --above: var(--gutter) }
 
 		> nav {
 			--size: var(--size--small);
