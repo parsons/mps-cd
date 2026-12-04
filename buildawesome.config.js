@@ -40,6 +40,8 @@ export default (config) => {
 		transforms: [(content) => `@layer page {\n${content}\n}`],
 	})
 
+	// Small per-page JS.
+	config.addBundle('js', { bundleHtmlContentFromSelector: 'script[buildawesome:bucket="page"]' })
 	// Full rebuilds are needed for re-bundling.
 	config.addWatchTarget('**/*.css', { resetConfig: true })
 	config.addWatchTarget('**/*.js', { resetConfig: true })
