@@ -8,7 +8,7 @@ order: 4
 
 		align-items:      baseline;
 		background-color: var(--hover, var(--color));
-		box-shadow:       var(--hairline--shadow);
+		box-shadow:       var(--outline--shadow);
 		column-gap:       var(--alley);
 		display:          flex;
 		justify-content:  space-between;
@@ -23,7 +23,7 @@ order: 4
 
 		div {
 			display: flex;
-			filter:  var(--filter); /* SVG filters from `hairline.liquid` for a thin “outline” on `stroke`. Safari needs a wrapper to avoid scaling from `viewBox`. */
+			filter:  var(--filter); /* SVG filters from `outline.liquid` for a thin “outline” on `stroke`. Safari needs a wrapper to avoid scaling from `viewBox`. */
 
 			svg {
 				block-size:   1ex;
@@ -35,15 +35,15 @@ order: 4
 
 		@media (hover: hover) {
 			&:hover {
-				--filter: url('#hairline--chrome');
+				--filter: url('#outline--chrome');
 				--hover:  var(--background);
 
 				-webkit-text-fill-color:   var(--background);
 				-webkit-text-stroke-color: var(--color);
-				-webkit-text-stroke-width: var(--hairline);
+				-webkit-text-stroke-width: var(--outline);
 
-				@supports (font: -apple-system-body) { --filter: url('#hairline--safari')  }
-				@supports (-moz-appearance: none)    { --filter: url('#hairline--firefox') }
+				@supports (font: -apple-system-body) { --filter: url('#outline--safari')  }
+				@supports (-moz-appearance: none)    { --filter: url('#outline--firefox') }
 			}
 		}
 	}
@@ -55,4 +55,4 @@ order: 4
 	<div>{% inlineSvg 'assets/icons/arrow.svg' %}</div>
 </a>
 {{ text.apply.outro | markdown }}
-{% render 'hairline.liquid' %}
+{% render 'outline.liquid' %}
