@@ -50,6 +50,7 @@ order: 3
 
 			> ul {
 				background-color:    var(--background);
+
 				border-block-end:    var(--border);
 				column-gap:          var(--gutter);
 				display:             flex;
@@ -61,13 +62,25 @@ order: 3
 				row-gap:             2cap;
 
 				/* When the `nav` is stuck! */
-				@container scroll-state(stuck: top) { --bleed: var(--gutter) }
+				@container scroll-state(stuck: top) {
+					--bleed: var(--gutter);
+					--edge:  var(--color);
+				}
 
 				/* JS fallback! */
-				@container style(--stuck) { --bleed: var(--gutter) }
-			}
+				@container style(--stuck) {
+					--bleed: var(--gutter);
+					--edge:  var(--color);
+				}
 
-			/* Mobile Safari add border on top when stuck! */
+				/* Add a top edge in iOS Safari. 🤌 */
+				@supports (-webkit-touch-callout: none) {
+					@media (orientation: portrait) {
+						border-block-start:  var(--border--width) solid var(--edge, var(--background));
+						padding-block-start: calc(var(--above) - var(--border--width));
+					}
+				}
+			}
 
 			+ section {
 				border-block-start: initial;
