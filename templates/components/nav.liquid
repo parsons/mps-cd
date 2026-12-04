@@ -35,7 +35,7 @@
 		/* Pages proper. */
 		> ul a {
 			--between:   0.5cap;
-			--indicator: 1ex;
+			--indicator: 1cap;
 			--extra:     calc(var(--between) + var(--indicator));
 
 			align-items:         end;
@@ -47,14 +47,11 @@
 				background-color: var(--background);
 				block-size:       var(--indicator);
 				border-radius:    50%;
-				box-shadow:       var(--outline--shadow);
-				box-sizing:       content-box; /* For an overshoot. */
+				border:           var(--border);
 				content:          '';
 				display:          var(--current, none);
 				inline-size:      var(--indicator);
-				margin:           calc(-1 * var(--outline) / 2);
 				order:            var(--order, 1);
-				padding:          calc(var(--outline) / 2);
 			}
 
 			/* Make `:hover` continuous across text/indicator. */

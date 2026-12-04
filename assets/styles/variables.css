@@ -33,14 +33,13 @@
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
 	--main--min: 100vw - var(--gutter);
 	--main--med: calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
-	--main--max: 32rem;
+	--main--max: 33rem;
 
-	--border--width:    var(--underline--serif);
-	--border:           var(--border--width) solid currentColor;
+	--border--width: var(--underline--serif);
+	--border:        var(--border--width) solid currentColor;
 
-	/* `border` rounds to device pixels; using this on aliased text/`box-shadow` to approximate. */
-	--outline:         0.0513rem;
-	--outline--shadow: inset 0 0 0 var(--outline) var(--color);
+	/* `border` snaps to device pixels; using this on aliased text to approximate weight. */
+	--outline: 0.0513rem;
 
 	/* Colors. */
 	--color:      black;
