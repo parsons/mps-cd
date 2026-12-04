@@ -50,7 +50,7 @@ order: 3
 
 			> ul {
 				background-color:    var(--background);
-				border-block-end: var(--border);
+				border-block-end:    var(--border);
 				column-gap:          var(--gutter);
 				display:             flex;
 				flex-wrap:           wrap;
@@ -73,7 +73,7 @@ order: 3
 				border-block-start: initial;
 				margin-block-start: calc(-1 * var(--line));
 
-				/* Don’t trigger `sticky` on first heading. */
+				/* Don’t quite trigger `sticky` on first heading. */
 				[id] { scroll-margin-block-start: calc(var(--sticky) + 0.035em) }
 			}
 		}
