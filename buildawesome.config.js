@@ -27,6 +27,9 @@ export default (config) => {
 	// Set common base layout for everything.
 	config.addGlobalData('layout', 'base.liquid')
 
+	// Absolute URL for `og:image`; CI passes the Pages URL (no trailing slash), so a custom domain is picked up automatically.
+	config.addGlobalData('site', process.env.SITE_URL || 'http://localhost')
+
 	config.addPassthroughCopy({ 'assets/icons/favicon.svg': '/favicon.svg' })
 	config.addPassthroughCopy('assets/styles/reset.css')
 
