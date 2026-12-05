@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta content="initial-scale=1, width=device-width, viewport-fit=cover" name="viewport">
 		<title>{{ title }}{% if page.fileSlug %} – {{ text.programShort }}{% endif %}</title>
-		<meta content="{{- text.description -}}" name="description">
+		<meta content="{{- text[page.fileSlug].description | default: text.description -}}" name="description">
 		<link href="{{ '/favicon.svg' | url }}" rel="icon" type="image/svg+xml">
 		<link href="{{ links.license.site }}" rel="license">
 		{% include 'styles.liquid' %}
