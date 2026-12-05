@@ -1,1 +1,41 @@
-{% comment %} `meta` is the paginated page; its front matter/computed data is under `meta.data`. {% endcomment %}
+{% comment %} Layout for 600×315, exported @2x. {% endcomment %}
+<style buildawesome:bucket="page">
+	body {
+		block-size: 100vh;
+
+		header {
+			--size:    var(--size--extra);
+			--leading: var(--leading--tight);
+
+			align-content:     center;
+			align-items:       center;
+			background-color:  var(--background);
+			block-size:        inherit;
+			border-inline-end: var(--border);
+			display:           grid;
+			margin-inline-end: 3cap;
+			padding:           1cap;
+			row-gap:           1cap;
+
+			/* “Outlined” program name. */
+			em {
+				-webkit-text-fill-color:   var(--background);
+				-webkit-text-stroke-color: var(--color);
+				-webkit-text-stroke-width: var(--outline);
+			}
+
+			/* Shrink the program when there is a page title. */
+			p + p {
+				--size: var(--size--medium);
+
+				border-block-start:  var(--border);
+				padding-block-start: 1cap;
+				padding-inline-end:  5cap;
+			}
+		}
+	}
+</style>
+<header>
+	{% if meta.fileSlug %}<p>{{ meta.data.title }}</p>{% endif %}
+	<p>{{ text.schoolShort }} {{ text.program }} <em>{{ text.concentration }}</em></p>
+</header>
