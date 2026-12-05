@@ -9,6 +9,7 @@
 		<link href="{{ links.license.site }}" rel="license">
 		{% include 'styles.liquid' %}
 		{% unless buildawesomeExcludeFromCollections %}
+			<meta content="{{ site }}{{ page.url }}meta.png" property="og:image">
 			<script src="{% getBundleFileUrl 'scripts' %}" type="module"></script>
 		{% else %}
 			<meta content="noindex, nofollow" name="robots">
