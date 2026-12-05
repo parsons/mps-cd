@@ -10,6 +10,8 @@
 
 	@import url('{{ '/assets/styles/reset.css' | url }}') layer(reset);
 	@import url('{% getBundleFileUrl 'css', 'base' %}') layer(base);
-	@import url('{% getBundleFileUrl 'css' %}') layer(components);
+	{% unless buildawesomeExcludeFromCollections %}
+		@import url('{% getBundleFileUrl 'css' %}') layer(components);
+	{% endunless %}
 </style>
 <style>{% getBundle 'page' %}</style>

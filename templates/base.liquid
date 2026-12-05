@@ -8,11 +8,19 @@
 		<link href="/favicon.svg" rel="icon" type="image/svg+xml">
 		<link href="{{ links.license.site }}" rel="license">
 		{% include 'styles.liquid' %}
-		<script src="{% getBundleFileUrl 'scripts' %}" type="module"></script>
+		{% unless buildawesomeExcludeFromCollections %}
+			<script src="{% getBundleFileUrl 'scripts' %}" type="module"></script>
+		{% else %}
+			<meta content="noindex, nofollow" name="robots">
+		{% endunless %}
 		<script type="module">{% getBundle 'js' %}</script>
 	</head>
 	<body>
-		{% include 'main.liquid' %}
-		{% include 'explore.liquid' %}
+		{% unless buildawesomeExcludeFromCollections %}
+			{% include 'main.liquid' %}
+			{% include 'explore.liquid' %}
+		{% else %}
+			{{ content }}
+		{% endunless %}
 	</body>
 </html>

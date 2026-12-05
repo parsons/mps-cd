@@ -8,11 +8,11 @@ import markdownIt from 'markdown-it'
 import path from 'node:path'
 import pngToIco from 'png-to-ico'
 
-// Relative URL helper.
 const toRelative = (from, target) => {
-	const result = path.relative(from, target) || '.'
+	const directory = from.endsWith('/') ? from : path.dirname(from)
+	const relative = path.relative(directory, target) || '.'
 
-	return target.endsWith('/') ? `${result}/` : result
+	return target.endsWith('/') ? `${relative}/` : relative
 }
 
 // Cache for faster local serving.
@@ -140,6 +140,20 @@ export default (config) => {
 
 		return `<img alt="" decoding="async" height="${ height / 2 }" loading="lazy" src="${ toRelative(this.page.url, url) }" width="${ width / 2 }">`
 	})
+
+	// Meta sidecars for `og:image`.
+	config.addTemplate('templates/meta.liquid', fs.readFileSync('templates/meta.liquid', 'utf8'), {
+		buildawesomeComputed: { title: ({ meta }) => meta.data.title }, // Overrides the global, for `base.liquid`.
+		buildawesomeExcludeFromCollections: true,
+		pagination: {
+			alias: 'meta',
+			data: 'collections.all',
+			size: 1,
+		},
+		permalink: ({ meta }) => `${meta.url}meta.html`,
+	})
+
+	config.addWatchTarget('templates/meta.liquid', { resetConfig: true }) // Read once, above.
 
 	config.on('buildawesome.after', async ({ runMode, outputMode }) => {
 		// Copy cached images into the real output after each build.
