@@ -10,11 +10,12 @@
 	--size--large:  2rem;
 	--size--extra:  2.5rem;
 
+	--stroke:        0.085em; /* Roughly matching Helvetica Regular crossbars, on a Mac. */
+	--stroke--serif: 0.036em; /* Times. */
+
 	/* Links. */
-	--enlargement:      0.25rem;
-	--focus:            2px; /* Don’t scale with type. */
-	--underline:        round(0.085em, 0.5px);
-	--underline--serif: round(0.06rem, 0.5px);
+	--enlargement: 0.25rem;
+	--focus:       2px; /* Don’t scale with type. */
 
 	/* Layout. */
 	--leading:        3ex;
@@ -26,19 +27,19 @@
 	--gutter:        2rex;
 	--alley:         calc(2 * var(--gutter));
 	--spacing:       calc(2 * var(--alley));
-	--spacing--line: calc(var(--spacing) - (2rlh - 1rcap));
+	--spacing--line: calc(var(--spacing) - (2rlh - 1rcap)); /* `--spacing` total, in body copy. */
 
-	--bingo: clamp(1ex, 2vw, 1em); /* Avoid bingoing. */
+	--bumper: clamp(1ex, 2vw, 1em); /* Avoid bingoing. */
 
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
 	--main--min: 100vw - var(--gutter);
 	--main--med: calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
 	--main--max: 33rem;
 
-	--border--width: var(--underline--serif);
-	--border:        var(--border--width) solid currentColor;
+	--border:        0.07rem; /* 1.3̅px@3x; 1.5px@2x. */
+	--border--solid: var(--border) solid currentColor;
 
-	--outline: 0.0513rem; /* `border` snaps to device pixels; using this on aliased text to approximate weight. */
+	--outline: 0.05rem; /* `border` snaps to device pixels; using this on aliased text to approximate weight. */
 
 	--safe: calc(env(safe-area-inset-left) * 0.815); /* To Dynamic island edge (shore?). */
 

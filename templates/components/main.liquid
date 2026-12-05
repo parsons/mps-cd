@@ -13,7 +13,7 @@
 	body > details {
 		align-self:            stretch;
 		background-color:      var(--background);
-		border-inline-end:     var(--border);
+		border-inline-end:     var(--border--solid);
 		display:               grid;
 		grid-template-columns: auto 1fr;
 		inline-size:           fit-content;
@@ -65,7 +65,7 @@
 					svg {
 						block-size:          1cap;
 						margin-inline-start: 1ch;
-						stroke-width:        var(--underline);
+						stroke-width:        var(--stroke);
 					}
 				}
 
@@ -114,7 +114,7 @@
 		}
 
 		main {
-			border-inline-start: var(--divider, var(--border));
+			border-inline-start: var(--divider, var(--border--solid));
 			display:             grid;
 			overflow:            clip;
 			padding:             var(--gutter);

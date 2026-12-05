@@ -17,7 +17,7 @@
 		h2 { --size: var(--size--large) }
 
 		> h2 {
-			border-block-start:  var(--border);
+			border-block-start:  var(--border--solid);
 			margin-block-start:  var(--spacing--line);
 			padding-block-start: 1cap;
 		}
@@ -27,8 +27,8 @@
 			row-gap: inherit;
 
 			&:has(h2:first-child) {
+				border-block-start: var(--border--solid);
 				margin-block-start: var(--spacing--line);
-				border-block-start: var(--border);
 
 				h2 { padding-block-start: 1cap }
 			}
@@ -40,9 +40,9 @@
 		> p,
 		> section > p  {
 			--family:    serif;
-			--underline: var(--underline--serif);
+			--stroke: var(--stroke--serif);
 
-			margin-inline-end: var(--bingo);
+			margin-inline-end: var(--bumper);
 		}
 	}
 </style>

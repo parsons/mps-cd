@@ -52,6 +52,6 @@ summary {
 	padding:                   var(--enlargement);
 	text-decoration-color:     var(--color);
 	text-decoration-line:      underline;
-	text-decoration-thickness: var(--underline);
-	text-underline-offset:     calc(1cap - 1ex - var(--underline));
+	text-decoration-thickness: var(--stroke);
+	text-underline-offset:     calc(1cap - 1ex - var(--stroke));
 }

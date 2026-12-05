@@ -50,7 +50,7 @@ order: 3
 
 			> ul {
 				background-color:    var(--background);
-				border-block-end:    var(--border);
+				border-block-end:    var(--border--solid);
 				column-gap:          var(--gutter);
 				display:             flex;
 				flex-wrap:           wrap;
@@ -75,8 +75,8 @@ order: 3
 				/* Add a top edge in iOS Safari. 🤌 */
 				@supports (-webkit-touch-callout: none) {
 					@media (orientation: portrait) {
-						border-block-start:  var(--border--width) solid var(--edge, var(--background));
-						padding-block-start: calc(var(--above) - var(--border--width));
+						border-block-start:  var(--border) solid var(--edge, var(--background));
+						padding-block-start: calc(var(--above) - var(--border));
 					}
 				}
 			}
