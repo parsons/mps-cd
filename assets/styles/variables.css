@@ -38,8 +38,9 @@
 	--border--width: var(--underline--serif);
 	--border:        var(--border--width) solid currentColor;
 
-	/* `border` snaps to device pixels; using this on aliased text to approximate weight. */
-	--outline: 0.0513rem;
+	--outline: 0.0513rem; /* `border` snaps to device pixels; using this on aliased text to approximate weight. */
+
+	--safe: calc(env(safe-area-inset-left) * 0.815); /* To Dynamic island edge (shore?). */
 
 	/* Colors. */
 	--color:      black;

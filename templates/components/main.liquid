@@ -1,3 +1,14 @@
+<script buildawesome:bucket="components">
+	// For per-direction safe areas.
+	const updateRotation = () => {
+		for (const [property, angle] of [['--clockwise', 270], ['--counter-clockwise', 90]])
+			document.documentElement.style.setProperty(property, screen.orientation?.angle === angle ? 'true' : '')
+	}
+
+	updateRotation()
+
+	screen.orientation?.addEventListener('change', updateRotation)
+</script>
 <style buildawesome:bucket="components">
 	body > details {
 		align-self:            stretch;
@@ -24,12 +35,19 @@
 		> summary {
 			--size: var(--size--small);
 
-			block-size:        100vh;
-			display:           grid;
-			inline-size:       var(--sidebar, fit-content);
-			inset-block-start: 0;
-			overflow:          clip;
-			position:          sticky;
+			block-size:           100vh;
+			display:              grid;
+			inline-size:          var(--sidebar, fit-content);
+			inset-block-start:    0;
+			overflow:             clip;
+			padding-inline-start: var(--safe); /* Default `env()`. */
+			position:             sticky;
+
+			/* From JS, above. */
+			@container style(--clockwise) {
+				--inset: 3cap;
+				--safe:  initial; /* Clear with island on right. */ */
+			}
 
 			/* Labels. */
 			p {
@@ -40,8 +58,9 @@
 
 				/* When closed. */
 				&:first-child {
-					align-self: start;
-					visibility: var(--info, visible);
+					align-self:        start;
+					margin-inline-end: var(--inset);
+					visibility:        var(--info, visible);
 
 					svg {
 						block-size:          1cap;
