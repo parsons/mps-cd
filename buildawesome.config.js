@@ -160,7 +160,23 @@ export default (config) => {
 
 	config.addWatchTarget('templates/meta.liquid', { resetConfig: true }) // Read once, above.
 
+	// Generate `robots.txt` and `sitemap.xml` on build.
 	if (process.env.BUILDAWESOME_RUN_MODE === 'build') {
+
+		config.addTemplate('robots.11ty.js', ({ site }) => [
+			'User-agent: *',
+			'Content-Signal: ai-train=no, search=yes, ai-input=yes',
+			'Disallow: /*meta.html', // HTML sources for `og:image`.
+			'',
+			`Sitemap: ${site.replace(/\/$/, '')}/sitemap.xml`,
+			'',
+		].join('\n'), {
+			buildawesomeExcludeFromCollections: true,
+			dynamicPermalink: false,
+			layout: false,
+			permalink: '/robots.txt',
+		})
+
 		config.addTemplate('sitemap.11ty.js', ({ collections, site }) => [
 			'<?xml version="1.0" encoding="utf-8"?>',
 			'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
