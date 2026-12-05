@@ -171,8 +171,8 @@ export default (config) => {
 
 			fs.writeFileSync(path.join(config.directories.output, 'favicon.ico'), await pngToIco([buffer]))
 
-			// Screenshot each `meta.html` sidecar to a `meta.png` beside it, 1200×630 for `og:image`.
-			await using browser = await puppeteer.launch({ defaultViewport: { deviceScaleFactor: 2, height: 315, width: 600 } }) // Closes at the end of this block.
+			// Screenshot each `meta.html` sidecar to a `meta.png` beside it, 1800×945 for `og:image`.
+			await using browser = await puppeteer.launch({ defaultViewport: { deviceScaleFactor: 3, height: 315, width: 600 } }) // Closes at the end of this block.
 
 			await Promise.all(results
 				.filter(({ outputPath }) => outputPath?.endsWith('meta.html'))
