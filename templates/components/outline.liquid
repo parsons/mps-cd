@@ -4,13 +4,13 @@
 	{% for browser in browsers %}
 		{% case browser %}
 			{% when 'chrome' %}
-				{% assign offset = 0.5 %}
+				{% assign offset = 1 %}
 				{% assign radius = 0.5 %}
 			{% when 'firefox' %}
-				{% assign offset = 0.75 %}
+				{% assign offset = 1.25 %}
 				{% assign radius = 0.25 %}
 			{% when 'safari' %}
-				{% assign offset = 0.55 %}
+				{% assign offset = 1 %}
 				{% assign radius = 0.75 %}
 		{% endcase %}
 		<filter color-interpolation-filters="sRGB" height="200%" id="outline--{{ browser }}" width="200%" x="-50%" y="-50%">
@@ -26,8 +26,10 @@
 				<feMergeNode in="down" />
 				<feMergeNode in="up" />
 			</feMerge>
+			{% comment %}At 2x, the shaft has a 0.5px core. Blend in 5/6 of the next 1px for a 1.333px outline.{% endcomment %}
+			<feComposite in="grown" in2="square" k2="0.833333" k3="0.166667" operator="arithmetic" result="weighted" />
 			<feFlood flood-color="black" />
-			<feComposite in2="grown" operator="in" result="outline" />
+			<feComposite in2="weighted" operator="in" result="outline" />
 			<feMerge>
 				<feMergeNode in="outline" />
 				<feMergeNode in="SourceGraphic" />
