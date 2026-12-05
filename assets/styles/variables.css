@@ -29,8 +29,6 @@
 	--spacing:       calc(2 * var(--alley));
 	--spacing--line: calc(var(--spacing) - (2rlh - 1rcap)); /* `--spacing` total, in body copy. */
 
-	--bumper: clamp(1ex, 2vw, 1em); /* Avoid bingoing. */
-
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
 	--main--min: 100vw - var(--gutter);
 	--main--med: calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
@@ -52,6 +50,9 @@
 
 	/* Scale down south of `375px`. */
 	@media (width <= 23.375em) { --size--base: calc(22 * 100vw / 23.375em) }
+
+	/* Avoid bingoing. */
+	@media (width > 27em) { --bumper: clamp(1ex, 2vw, 1em) }
 
 	/* “Not a phone.” */
 	@media (width >= 44em) and (height >= 39em) {
