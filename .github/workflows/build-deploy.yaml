@@ -16,7 +16,7 @@ concurrency:
 jobs:
   github-pages:
     name:    GitHub Pages
-    runs-on: ubuntu-latest
+    runs-on: macos-latest # For Helvetica `sans-serif` in generated images.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
