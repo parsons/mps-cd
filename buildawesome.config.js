@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { imageDimensionsFromStream } from 'image-dimensions'
 import { load } from 'js-yaml'
 import { pathToFileURL } from 'node:url'
@@ -168,14 +167,12 @@ export default (config) => {
 			...collections.all
 				.filter(({ url }) => url)
 				.toSorted((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
-				.flatMap(({ inputPath, url }) => {
+				.flatMap(({ url }) => {
 					const location = new URL(`${site.replace(/\/$/, '')}${url}`).href
-					const lastCommit = execFileSync('git', ['log', '-1', '--format=%cs', '--', inputPath], { encoding: 'utf8' }).trim()
 
 					return [
 						'\t<url>',
 						`\t\t<loc>${markdown.utils.escapeHtml(location)}</loc>`,
-						`\t\t<lastmod>${lastCommit || new Date().toISOString().slice(0, 10)}</lastmod>`,
 						'\t</url>',
 					]
 				}),
