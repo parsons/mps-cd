@@ -40,7 +40,14 @@ export default (config) => {
 		transforms: [(content) => `@layer page {\n${content}\n}`],
 	})
 
-	// Small per-page JS.
+	// Component JS, as a file.
+	config.addBundle('scripts', {
+		bundleHtmlContentFromSelector: 'script[buildawesome:bucket="components"]',
+		outputFileExtension: 'js',
+		toFileDirectory: 'assets/scripts',
+	})
+
+	// Small per-page JS, inline.
 	config.addBundle('js', { bundleHtmlContentFromSelector: 'script[buildawesome:bucket="page"]' })
 	// Full rebuilds are needed for re-bundling.
 	config.addWatchTarget('**/*.css', { resetConfig: true })
@@ -71,6 +78,16 @@ export default (config) => {
 	config.addFilter('url', function (target) {
 		return toRelative(this.page.url, target)
 	})
+
+	// CSS and JS bundle placeholders resolve to `/assets/...`; `/.` gets the root prefix without a trailing slash.
+	config.addShortcode('getBundleFileUrl', (() => {
+		const url = config.getFilter('url')
+		const getBundleFileUrl = config.getShortcode('getBundleFileUrl')
+
+		return function (...args) {
+			return url.call(this, '/.') + getBundleFileUrl.call(this, ...args)
+		}
+	})())
 
 	// Per-build shuffling for some base randomness.
 	config.addFilter('shuffle', (items) => {
