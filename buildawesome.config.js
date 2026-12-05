@@ -1,5 +1,6 @@
 import { imageDimensionsFromStream } from 'image-dimensions'
 import { load } from 'js-yaml'
+import { pathToFileURL } from 'node:url'
 import { randomInt } from 'node:crypto'
 import { RenderPlugin } from '@awesome.me/buildawesome'
 import fs from 'node:fs'
@@ -7,6 +8,7 @@ import Image from '@11ty/eleventy-img'
 import markdownIt from 'markdown-it'
 import path from 'node:path'
 import pngToIco from 'png-to-ico'
+import puppeteer from 'puppeteer'
 
 const toRelative = (from, target) => {
 	const directory = from.endsWith('/') ? from : path.dirname(from)
@@ -155,11 +157,11 @@ export default (config) => {
 
 	config.addWatchTarget('templates/meta.liquid', { resetConfig: true }) // Read once, above.
 
-	config.on('buildawesome.after', async ({ runMode, outputMode }) => {
+	config.on('buildawesome.after', async ({ runMode, outputMode, results }) => {
 		// Copy cached images into the real output after each build.
 		fs.cpSync(outputDir, path.join(config.directories.output, 'assets/images'), { recursive: true })
 
-		// Generate legacy `favicon.ico` on build.
+		// Generate legacy `favicon.ico` and `og:image` screenshots on build.
 		if (runMode === 'build' && outputMode === 'fs') {
 			const { png: [{ buffer }] } = await Image('assets/icons/favicon.svg', {
 				dryRun: true,
@@ -168,6 +170,18 @@ export default (config) => {
 			})
 
 			fs.writeFileSync(path.join(config.directories.output, 'favicon.ico'), await pngToIco([buffer]))
+
+			// Screenshot each `meta.html` sidecar to a `meta.png` beside it, 1200×630 for `og:image`.
+			await using browser = await puppeteer.launch({ defaultViewport: { deviceScaleFactor: 2, height: 315, width: 600 } }) // Closes at the end of this block.
+
+			await Promise.all(results
+				.filter(({ outputPath }) => outputPath?.endsWith('meta.html'))
+				.map(async ({ outputPath }) => {
+					const page = await browser.newPage()
+
+					await page.goto(pathToFileURL(outputPath).href) // Relative URLs (see `url` filter) mean no server is needed.
+					await page.screenshot({ path: outputPath.replace(/html$/, 'png') })
+				}))
 		}
 	})
 
