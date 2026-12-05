@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { imageDimensionsFromStream } from 'image-dimensions'
 import { load } from 'js-yaml'
 import { pathToFileURL } from 'node:url'
@@ -27,7 +28,7 @@ export default (config) => {
 	// Set common base layout for everything.
 	config.addGlobalData('layout', 'base.liquid')
 
-	// Absolute URL for `og:image`; CI passes the Pages URL (no trailing slash), so a custom domain is picked up automatically.
+	// Base URL for `og:image` and the sitemap; CI passes the Pages URL, including any custom domain.
 	config.addGlobalData('site', process.env.SITE_URL || 'http://localhost')
 
 	config.addPassthroughCopy({ 'assets/icons/favicon.svg': '/favicon.svg' })
@@ -159,6 +160,34 @@ export default (config) => {
 	})
 
 	config.addWatchTarget('templates/meta.liquid', { resetConfig: true }) // Read once, above.
+
+	if (process.env.BUILDAWESOME_RUN_MODE === 'build') {
+		config.addTemplate('sitemap.11ty.js', ({ collections, site }) => [
+			'<?xml version="1.0" encoding="utf-8"?>',
+			'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+			...collections.all
+				.filter(({ url }) => url)
+				.toSorted((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+				.flatMap(({ inputPath, url }) => {
+					const location = new URL(`${site.replace(/\/$/, '')}${url}`).href
+					const lastCommit = execFileSync('git', ['log', '-1', '--format=%cs', '--', inputPath], { encoding: 'utf8' }).trim()
+
+					return [
+						'\t<url>',
+						`\t\t<loc>${markdown.utils.escapeHtml(location)}</loc>`,
+						`\t\t<lastmod>${lastCommit || new Date().toISOString().slice(0, 10)}</lastmod>`,
+						'\t</url>',
+					]
+				}),
+			'</urlset>',
+			'',
+		].join('\n'), {
+			buildawesomeExcludeFromCollections: true,
+			dynamicPermalink: false,
+			layout: false,
+			permalink: '/sitemap.xml',
+		})
+	}
 
 	config.on('buildawesome.after', async ({ runMode, outputMode, results }) => {
 		// Copy cached images into the real output after each build.
