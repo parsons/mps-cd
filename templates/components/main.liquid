@@ -7,6 +7,7 @@
 		grid-template-columns: auto 1fr;
 		inline-size:           fit-content;
 		max-inline-size:       var(--main);
+		padding-inline-start:  var(--safe--left);
 		scroll-snap-align:     start; /* When closed! */
 
 		/* State. */
@@ -23,34 +24,27 @@
 		/* The sidebar. */
 		> summary {
 			--size:  var(--size--small);
-			--inset: var(--safe); /* Default to `env()`. */
 
-			block-size:           100vh;
-			display:              grid;
-			inline-size:          var(--sidebar, calc(3cap + var(--inset, 0em)));
-			inset-block-start:    0;
-			overflow:             clip;
-			padding-inline-start: var(--inset);
-			position:             sticky;
-
-			/* From JS, above. */
-			@container style(--clockwise) {
-				--corner: calc(var(--safe) / 2);
-				--inset:  initial; /* Clear with island on right. */ */
-			}
+			block-size:          100dvh;
+			display:             grid;
+			inline-size:         var(--sidebar);
+			inset-block-start:   0;
+			justify-items:       center;
+			overflow:            clip;
+			padding-block:       calc(1cap + var(--corner--left, 0em));
+			position:            sticky;
+			transition:          block-size 200ms ease-in-out;
 
 			/* Labels. */
 			p {
 				grid-area:    1 / 1;
-				padding:      1cap;
 				white-space:  nowrap;
 				writing-mode: sideways-lr;
 
 				/* When closed. */
 				&:first-child {
-					align-self:        start;
-					margin-inline-end: var(--corner);
-					visibility:        var(--info, visible);
+					align-self: start;
+					visibility: var(--info, visible);
 
 					svg {
 						block-size:          1cap;

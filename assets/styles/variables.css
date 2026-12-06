@@ -29,6 +29,8 @@
 	--spacing:       calc(2 * var(--alley));
 	--spacing--line: calc(var(--spacing) - (2rlh - 1rcap)); /* `--spacing` total, in body copy. */
 
+	--sidebar: calc(3 * var(--size--small) * (1rcap / 1rem));
+
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
 	--main--min: 100vw - var(--gutter);
 	--main--med: calc((100vw + 16rem) / 2 - var(--gutter)); /* Leave one gutter at `16rem`; grow half as fast as the viewport. */
@@ -39,7 +41,9 @@
 
 	--outline: 0.05rem; /* `border` snaps to device pixels; using this on aliased text to approximate weight. */
 
-	--safe: calc(env(safe-area-inset-left) * 0.815); /* To Dynamic island edge (shore?). */
+	--island:       0.815; /* To Dynamic island edge (shore?). */
+	--safe--left:   calc(env(safe-area-inset-left)  * var(--island)); /* Default to `env()`. */
+	--safe--right:  calc(env(safe-area-inset-right) * var(--island));
 
 	/* Colors. */
 	--color:      black;
@@ -72,7 +76,7 @@
 	@media
 		(width >= 53em) and (height < 39em),
 		(width >= 70em) {
-			--columns: 2
+			--columns: 2;
 		}
 
 	/* Duo “boolean” for some squat-screen tweaks. */
@@ -81,4 +85,17 @@
 		(orientation: landscape) and (width < 41.6875em) {
 			--squat: true;
 		}
+
+	/* From `base.js` orientation detection. */
+	> * {
+		@container style(--clockwise) {
+			--corner--left: calc(var(--safe--right) / 2); /* Avoid radius. */
+			--safe--left:   initial; /* Clear with island on right. */
+		}
+
+		@container style(--counter-clockwise) {
+			--corner--right: calc(var(--safe--left) / 2);
+			--safe--right:   initial;
+		}
+	}
 }
