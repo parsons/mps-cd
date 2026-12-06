@@ -13,6 +13,8 @@ html {
 
 		/* Prevent collapsing iOS. */
 		@supports (-webkit-touch-callout: none) { min-block-size: calc(100vh + 60px) }
+
+		> * { grid-area: 1 / 1 } /* Stacked in same place. */
 	}
 }
 

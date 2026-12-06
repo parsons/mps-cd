@@ -1,10 +1,11 @@
 <style buildawesome:bucket="components">
 	body > aside {
-		display: none /* For now! */
+		margin-inline-start: var(--sidebar);
+		padding:             var(--gutter);
 	}
 </style>
 <aside>
-	<h2>{{ text.explore.heading }}</h2>
+	{% comment %}
 	<ul>
 		{% for cohort in projects %}
 			<li>
@@ -45,5 +46,7 @@
 			</li>
 		{% endfor %}
 	</ul>
+	<h2>{{ text.explore.heading }}</h2>
 	{{ text.explore.license | markdown }}
+	{% endcomment %}
 </aside>
