@@ -33,20 +33,21 @@
 
 		/* The sidebar. */
 		> summary {
-			--size: var(--size--small);
+			--size:  var(--size--small);
+			--inset: var(--safe); /* Default to `env()`. */
 
 			block-size:           100vh;
 			display:              grid;
-			inline-size:          var(--sidebar, fit-content);
+			inline-size:          var(--sidebar, calc(3cap + var(--inset, 0em)));
 			inset-block-start:    0;
 			overflow:             clip;
-			padding-inline-start: var(--safe); /* Default `env()`. */
+			padding-inline-start: var(--inset);
 			position:             sticky;
 
 			/* From JS, above. */
 			@container style(--clockwise) {
-				--inset: 3cap;
-				--safe:  initial; /* Clear with island on right. */ */
+				--corner: calc(var(--safe) / 2);
+				--inset:  initial; /* Clear with island on right. */ */
 			}
 
 			/* Labels. */
@@ -59,7 +60,7 @@
 				/* When closed. */
 				&:first-child {
 					align-self:        start;
-					margin-inline-end: var(--inset);
+					margin-inline-end: var(--corner);
 					visibility:        var(--info, visible);
 
 					svg {
