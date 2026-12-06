@@ -50,7 +50,7 @@ summary {
 	line-height:               inherit;
 	margin:                    calc(-1 * var(--enlargement));
 	padding:                   var(--enlargement);
-	text-decoration-color:     var(--color);
+	text-decoration-color:     var(--color--alias);
 	text-decoration-line:      underline;
 	text-decoration-thickness: var(--stroke);
 	text-underline-offset:     calc(1cap - 1ex - var(--stroke));

@@ -45,6 +45,8 @@
 	--color:      black;
 	--background: white;
 
+	--color--alias: color-mix(in srgb, var(--color), transparent 10%); /* Lighten to match aliasing. */
+
 	--aqua:   #b8f8f0;
 	--violet: #8e93f7;
 
