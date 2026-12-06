@@ -10,6 +10,8 @@
 		{% include 'styles.liquid' %}
 		{% unless buildawesomeExcludeFromCollections %}
 			<meta content="{{ site }}{{ page.url }}meta.png" property="og:image">
+			{% comment %} Bundle `base.js` with any `components` scripts. {% endcomment %}
+			{% scripts %}{% renderFile './assets/scripts/base.js' %}{% endscripts %}
 			<script src="{% getBundleFileUrl 'scripts' %}" type="module"></script>
 		{% else %}
 			<meta content="noindex, nofollow" name="robots">

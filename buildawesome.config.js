@@ -59,8 +59,8 @@ export default (config) => {
 	config.addWatchTarget('**/*.js', { resetConfig: true })
 	config.addWatchTarget('**/*.svg', { resetConfig: true })
 
-	config.addPlugin(RenderPlugin) // To render out bundled CSS.
-	config.addExtension('css', { compile: (content) => () => content }) // Read CSS as-is with `renderFile`.
+	config.addPlugin(RenderPlugin) // To render out bundled CSS/JS.
+	config.addExtension(['css', 'js'], { compile: (content) => () => content }) // Read CSS/JS as-is with `renderFile`.
 
 	// More ergonomic data.
 	config.addDataExtension('yaml', (contents) => load(contents))
