@@ -58,7 +58,7 @@
 	@media (width < 25.125em) { --size--base: calc(22 * 100vw / 25.125em) }
 
 	/* Avoid bingoing. */
-	@media (width > 27em) { --bumper: clamp(1ex, 2vw, 1em) }
+	@media (width > 28em) { --bumper: clamp(1ex, 2vw, 1em) }
 
 	/* “Not a phone.” */
 	@media (width >= 44em) and (height >= 39em) {
