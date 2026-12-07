@@ -4,27 +4,24 @@
 		position:            var(--position, initial);
 
 		/* Park this when the `main.liquid` is open. */
-		details[open] + & { --position: fixed }
-
-		/* Just for semantics. */
-		> ul,
-		> ul > li,
-		> ul > li > details {
-			display: contents;
+		details[open] + & {
+			--position: fixed;
 		}
 
 		details {
 			> summary {
+				--size:    var(--size--small);
 				--leading: var(--leading--tight);
+				--inset:   clamp(1cap, 3vw, var(--gutter));
 
 				anchor-name:       --year; /* These will “chain” up to the previous one in the DOM! */
 				background-color:  gold;
 				background-color:  var(--color--back, var(--background));
 				border-radius:     2cap;
-				display:           var(--years, var(--year, none));
-				inset-block-start: calc(anchor(end, calc(var(--gutter) - var(--lead))) + var(--lead));
-				inset-inline-end:  var(--gutter);
-				padding:           1ex;
+				box-shadow:        var(--border--shadow);
+				inset-block-start: calc(anchor(end, calc(var(--inset) - var(--lead))) + var(--lead));
+				inset-inline-end:  var(--inset);
+				padding:           1cap;
 				position-anchor:   --year;
 				position:          fixed;
 				z-index:           1;
@@ -42,12 +39,8 @@
 			&[open] {
 				--color--fore: var(--background);
 				--color--back: var(--color);
-				--year:       block;
 			}
 		}
-
-		/* None open, show all the years. */
-		&:not(:has(details[open])) { --years: block }
 	}
 </style>
 <aside>
