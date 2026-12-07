@@ -84,4 +84,4 @@ footer:
 explore:
   heading: Explore
   license: |
-    The student work here is shown under the [CC BY-NC-ND 4.0]({{ links.license.student }}) license, and all their respective rights are reserved.
+    The student work here is shown under the [<nobr>CC BY-NC-ND 4.0</nobr>]({{ links.license.student }}) license, and all their respective rights are reserved.
