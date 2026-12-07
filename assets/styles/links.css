@@ -2,6 +2,7 @@
 
 /* Focus. */
 a:where([href]),
+button,
 summary {
 	cursor: pointer;
 
@@ -14,6 +15,7 @@ summary {
 
 /* Block. */
 a:where([href]:not(p a)),
+button,
 summary {
 	display:        block;
 	outline-offset: var(--enlargement);
