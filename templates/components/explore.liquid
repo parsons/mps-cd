@@ -121,6 +121,7 @@
 		/* CC notice. */
 		> aside {
 			--wrap: balance;
+			--color--tint: color-mix(in srgb, var(--color), transparent);
 
 			align-items: start;
 			column-gap:  var(--gutter);
@@ -136,7 +137,18 @@
 				column-gap:        0.25cap;
 				inset-block-start: -0.125em;
 
-				> svg { block-size: 1cap }
+				> svg {
+					block-size: 1cap;
+					fill:       var(--color--tint);
+				}
+			}
+
+			> p {
+				--color--alias: var(--color--tint);
+
+				color: var(--color--tint);
+
+				* { color: inherit }
 			}
 		}
 	}
