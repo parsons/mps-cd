@@ -11,6 +11,10 @@
 
 		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top })) // `instant`: `html` is `scroll-behavior: smooth`.
 	})
+
+	// Keep one `open` by blocking closes.
+	info.nextElementSibling.addEventListener('click', event =>
+		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
 </script>
 <style buildawesome:bucket="components">
 	body > aside {
