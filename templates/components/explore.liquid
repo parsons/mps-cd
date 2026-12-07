@@ -1,8 +1,22 @@
+<script buildawesome:bucket="components">
+	// Park “Explore” when the `main.liquid` “Info” is open.
+	const info = document.querySelector('body > details')
+
+	// `click`, not `toggle`: it runs before `open` flips, so the `aside` is never painted unshifted.
+	info.querySelector(':scope > summary').addEventListener('click', () => {
+		const explore = info.nextElementSibling
+		const { top } = explore.getBoundingClientRect()
+
+		explore.style.setProperty('--parked', `${top}px`) // Same value when closing; harmless.
+
+		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top })) // `instant`: `html` is `scroll-behavior: smooth`.
+	})
+</script>
 <style buildawesome:bucket="components">
 	body > aside {
 		filter:              blur(var(--blur));
-		inset-block-start:   var(--parked, auto); /* Set by `base.js`; offsets this to where it was scrolled. */
-		inset-inline:        0; /* Keep the same width (not shrink-to-fit) when parked. */
+		inset-block-start:   var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
+		inset-inline:        0;
 		margin-inline-start: var(--sidebar);
 		position:            var(--position, initial);
 		transition:          filter 150ms ease-in-out;
