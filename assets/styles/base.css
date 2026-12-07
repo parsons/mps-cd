@@ -5,7 +5,10 @@ html {
 	@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth }
 
 	body {
-		background: linear-gradient(60deg, var(--violet), var(--aqua)) fixed;
+		/* TODO Randomize the gradients! Motion? */
+		background:
+			linear-gradient(155deg, var(--bright), transparent min(75vh, 75vw)) fixed,
+			linear-gradient(25deg, var(--purplish), var(--turqoisey)) fixed;
 		display:    grid;
 
 		/* Prevent collapsing iOS. */

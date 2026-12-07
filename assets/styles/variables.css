@@ -54,8 +54,9 @@
 
 	--color--alias: color-mix(in srgb, var(--color), transparent 10%); /* Lighten to match aliasing. */
 
-	--aqua:   #b8f8f0;
-	--violet: #8e93f7;
+	--bright:    lightcyan;
+	--purplish:  mediumslateblue;
+	--turqoisey: aquamarine;
 
 	/* Scale down south of `402px` (iPhones 17). */
 	@media (width < 25.125em) { --size--base: calc(22 * 100vw / 25.125em) }
