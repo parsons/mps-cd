@@ -1,6 +1,6 @@
 <ul>
-	{% assign sorted = cohort.projects | sort_natural: 'title' %}
-	{% for project in sorted %}
+	{% assign shuffledProjects = cohort.projects | shuffle %}
+	{% for project in shuffledProjects %}
 		<li>
 			<hgroup>
 				<h4>
