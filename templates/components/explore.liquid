@@ -1,15 +1,16 @@
 <script buildawesome:bucket="components">
 	// Park “Explore” when the `main.liquid` “Info” is open.
-	const info = document.querySelector('body > details')
+	const info = document.querySelector('body > details:first-of-type')
+	const explore = document.querySelector('body > details:last-of-type > ul')
 
-	// `click`, not `toggle`: it runs before `open` flips, so the `aside` is never painted unshifted.
+	// Use `click`, not `toggle`; it runs before `open` flips.
 	info.querySelector(':scope > summary').addEventListener('click', () => {
-		const explore = info.nextElementSibling
 		const { top } = explore.getBoundingClientRect()
 
 		explore.style.setProperty('--parked', `${top}px`) // Same value when closing; harmless.
 
-		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top })) // `instant`: `html` is `scroll-behavior: smooth`.
+		// Reset to top; `instant` as `html` is `scroll-behavior: smooth`.
+		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top }))
 	})
 
 	// Keep one `open` by blocking closes.
@@ -17,19 +18,14 @@
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
 </script>
 <style buildawesome:bucket="components">
-	body > aside {
-		--blur: 0.5rem;
+	body > details:last-of-type {
+		--blur:  0.5rem;
+		--inset: clamp(1cap, 3vw, var(--gutter));
+		--size:  var(--size--small);
 
-		filter:              blur(var(--filter));
-		inset-block-start:   var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
-		inset-inline:        0;
-		margin-inline-start: var(--sidebar);
-		mask-image:          var(--mask);
-		position:            var(--position);
-		transition:          filter 150ms ease-in-out;
-
-		/* Park this when the `main.liquid` is open. */
-		details[open] + & {
+		/* Park this when the `main.liquid` is `open`. */
+		details[open]:first-of-type + & {
+			--cta:      visible;
 			--filter:   var(--blur);
 			--position: fixed;
 			--years:    hidden;
@@ -49,43 +45,72 @@
 			details[open]:has(summary:hover) + & { --blur: 0.333rem }
 		}
 
-		details {
-			> summary {
-				--size:    var(--size--small);
-				--leading: var(--leading--tight);
-				--inset:   clamp(1cap, 3vw, var(--gutter));
+		/* “Explore” CTA. */
+		> summary {
+			aspect-ratio:     1;
+			background-color: var(--color);
+			border-radius:    100%;
+			display:          grid;
+			inline-size:      fit-content;
+			inset-block-end:  var(--inset);
+			inset-inline-end: var(--inset);
+			padding:          1cap;
+			place-items:      center;
+			position:         fixed;
+			visibility:       var(--cta, hidden);
+			z-index:          2;
 
-				anchor-name:       --year; /* These will “chain” up to the previous one in the DOM! */
-				background-color:  gold;
-				background-color:  var(--color--back, var(--background));
-				border-radius:     2cap;
-				box-shadow:        var(--border--shadow);
-				inset-block-start: calc(anchor(end, calc(var(--inset) - 1ex)) + 1ex);
-				inset-inline-end:  calc(var(--inset) + var(--safe--right, 0em));
-				padding:           1cap;
-				position-anchor:   --year;
-				position:          fixed;
-				visibility:        var(--years, visible);
-				z-index:           1;
+			h2 { --color: var(--background) }
+		}
 
-				h3 { --color: var(--color--fore) }
+		/* Always show through. */
+		&::details-content { content-visibility: visible }
 
-				@media (hover: hover) {
-					&:hover {
-						--color--fore: var(--background);
-						--color--back: var(--color);
+		/* Projects by year. */
+		> ul {
+			filter:              blur(var(--filter));
+			inset-block-start:   var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
+			inset-inline:        0;
+			margin-inline-start: var(--sidebar);
+			mask-image:          var(--mask);
+			position:            var(--position);
+			transition:          filter 150ms ease-in-out;
+
+			details {
+				&[open] {
+					--color--back: var(--color);
+					--color--fore: var(--background);
+				}
+
+				> summary {
+					anchor-name:       --year; /* These will “chain” up to the previous one in the DOM! */
+					background-color:  gold;
+					background-color:  var(--color--back, var(--background));
+					border-radius:     2cap;
+					box-shadow:        var(--border--shadow);
+					inset-block-start: calc(anchor(end, calc(var(--inset) - 1ex)) + 1ex);
+					inset-inline-end:  calc(var(--inset) + var(--safe--right, 0em));
+					padding:           1cap;
+					position-anchor:   --year;
+					position:          fixed;
+					visibility:        var(--years, visible);
+					z-index:           1;
+
+					h3 { --color: var(--color--fore) }
+
+					@media (hover: hover) {
+						&:hover {
+							--color--fore: var(--background);
+							--color--back: var(--color);
+						}
 					}
 				}
-			}
-
-			&[open] {
-				--color--fore: var(--background);
-				--color--back: var(--color);
 			}
 		}
 	}
 </style>
-<aside>
+<details name="main">
+	<summary><h2>{{ text.explore.heading }}</h2></summary>
 	<ul>
 		{% for cohort in projects %}
 			<li>
@@ -99,7 +124,6 @@
 		{% endfor %}
 	</ul>
 	{% comment %}
-	<h2>{{ text.explore.heading }}</h2>
 	{{ text.explore.license | markdown }}
 	{% endcomment %}
-</aside>
+</details>
