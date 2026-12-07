@@ -24,6 +24,7 @@
 		inset-block-start:   var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
 		inset-inline:        0;
 		margin-inline-start: var(--sidebar);
+		mask-image:          var(--mask);
 		position:            var(--position);
 		transition:          filter 150ms ease-in-out;
 
@@ -32,6 +33,14 @@
 			--filter:   var(--blur);
 			--position: fixed;
 			--years:    hidden;
+
+			/* Fade behind address bar in iOS Safari. 🤌 */
+			@supports (-webkit-touch-callout: none) {
+				--fade: linear-gradient(black calc(100dvh - var(--alley)), transparent 100dvh);
+
+				@media (orientation: portrait) { --mask: var(--fade) }
+				@container style(--squat)      { --mask: var(--fade) }
+			}
 		}
 
 		@media (hover: hover) {
