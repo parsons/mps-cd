@@ -1,14 +1,21 @@
 <style buildawesome:bucket="components">
 	body > aside {
+		filter:              blur(var(--blur));
+		inset-block-start:   var(--parked, auto); /* Set by `base.js`; offsets this to where it was scrolled. */
+		inset-inline:        0; /* Keep the same width (not shrink-to-fit) when parked. */
 		margin-inline-start: var(--sidebar);
 		position:            var(--position, initial);
-		filter:              blur(var(--blur));
+		transition:          filter 150ms ease-in-out;
 
 		/* Park this when the `main.liquid` is open. */
 		details[open] + & {
+			--blur:     0.75rem;
 			--position: fixed;
 			--years:    hidden;
-			--blur:     0.75rem;
+		}
+
+		@media (hover: hover) {
+			details[open]:has(summary:hover) + & { --blur: 0.25rem }
 		}
 
 		details {
