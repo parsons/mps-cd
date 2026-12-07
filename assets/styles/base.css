@@ -4,9 +4,6 @@ html {
 
 	@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth }
 
-	/* Snap scroll back to top. */
-	&:has(body > details:not([open])) { scroll-snap-type: block mandatory }
-
 	body {
 		background: linear-gradient(60deg, var(--violet), var(--aqua)) fixed;
 		display:    grid;
