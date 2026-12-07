@@ -45,6 +45,8 @@
 	--safe--left:  calc(env(safe-area-inset-left)  * var(--island)); /* Default to `env()`. */
 	--safe--right: calc(env(safe-area-inset-right) * var(--island));
 
+	--random: random(1, sibling-count(), 1); /* Change (visual) order on load, when possible. */
+
 	/* Colors. */
 	--color:      black;
 	--background: white;
