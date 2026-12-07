@@ -3,7 +3,7 @@
 	body {
 		block-size: 100vh;
 
-		header {
+		> header {
 			--size:    var(--size--extra);
 			--leading: var(--leading--tight);
 
@@ -16,6 +16,7 @@
 			margin-inline-end: 3cap;
 			padding:           1cap;
 			row-gap:           1cap;
+			z-index:           1;
 
 			/* “Outlined” program name. */
 			em {
@@ -33,9 +34,18 @@
 				padding-inline-end:  5cap;
 			}
 		}
+
+		> aside {
+			--blur:     0.5rem;
+			--position: fixed;
+			--years:    hidden;
+
+			details[name="explore"] ul { translate: 0 calc(-1 * var(--gap) - var(--gutter)) }
+		}
 	}
 </style>
 <header>
 	{% if meta.fileSlug %}<p>{{ meta.data.title }}</p>{% endif %}
 	<p>{{ text.schoolShort }} {{ text.program }} <em>{{ text.concentration }}</em></p>
 </header>
+{% include 'explore.liquid' %}
