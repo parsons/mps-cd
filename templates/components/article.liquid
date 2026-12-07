@@ -1,12 +1,9 @@
 <style buildawesome:bucket="components">
 	article {
 		display: grid;
-		row-gap: var(--line);
+		row-gap: var(--line--serif);
 
-		h1, h2 {
-			--leading: var(--leading--tight);
-			--wrap:    balance;
-		}
+		h1, h2 { --wrap: balance }
 
 		h1 {
 			--size: var(--size--extra);
@@ -39,8 +36,9 @@
 		/* “Body copy.” */
 		> p,
 		> section > p  {
-			--family:    serif;
-			--stroke: var(--stroke--serif);
+			--family:  serif;
+			--leading: var(--leading--serif);
+			--stroke:  var(--stroke--serif);
 
 			margin-inline-end: var(--bumper);
 			hyphens:           auto;

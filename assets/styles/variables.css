@@ -18,16 +18,18 @@
 	--focus:       2px; /* Don’t scale with type. */
 
 	/* Layout. */
-	--leading:        3ex;
-	--leading--tight: 2ex;
+	--leading:        2ex;
+	--leading--serif: 3ex;
 
 	--lead: calc(1lh - 1cap);
-	--line: calc(1lh + var(--lead));
+
+	--line:        calc(1lh + var(--lead));
+	--line--serif: calc(3rlh - 1rcap); /* Root-relative for exception. */
 
 	--gutter:        2rex;
 	--alley:         calc(2 * var(--gutter));
 	--spacing:       calc(2 * var(--alley));
-	--spacing--line: calc(var(--spacing) - (2rlh - 1rcap)); /* `--spacing` total, in body copy. */
+	--spacing--line: calc(var(--spacing) - var(--line--serif)); /* `--spacing` total, in body copy. */
 
 	--sidebar: calc(3 * var(--size--small) * (1rcap / 1rem) + var(--safe--left, 0em));
 
