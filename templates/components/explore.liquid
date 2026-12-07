@@ -1,11 +1,55 @@
 <style buildawesome:bucket="components">
 	body > aside {
 		margin-inline-start: var(--sidebar);
-		padding:             var(--gutter);
+		position:            var(--position, initial);
+
+		/* Park this when the `main.liquid` is open. */
+		details[open] + & { --position: fixed }
+
+		/* Just for semantics. */
+		> ul,
+		> ul > li,
+		> ul > li > details {
+			display: contents;
+		}
+
+		details {
+			> summary {
+				--leading: var(--leading--tight);
+
+				anchor-name:       --year; /* These will “chain” up to the previous one in the DOM! */
+				background-color:  gold;
+				background-color:  var(--color--back, var(--background));
+				border-radius:     2cap;
+				display:           var(--years, var(--year, none));
+				inset-block-start: calc(anchor(end, calc(var(--gutter) - var(--lead))) + var(--lead));
+				inset-inline-end:  var(--gutter);
+				padding:           1ex;
+				position-anchor:   --year;
+				position:          fixed;
+
+				h3 { --color: var(--color--fore) }
+
+				@media (hover: hover) {
+					&:hover {
+						--color--fore: var(--background);
+						--color--back: var(--color);
+					}
+				}
+			}
+
+			&[open] {
+				--color--fore: var(--background);
+				--color--back: var(--color);
+				--year:       block;
+			}
+		}
+
+		/* None open, show all the years. */
+		&:not(:has(details[open])) { --years: block }
 	}
 </style>
 <aside>
-	{% comment %}
 	<ul>
 		{% for cohort in projects %}
 			<li>
@@ -13,6 +57,7 @@
 					<summary>
 						<h3>{{ cohort.year }}</h3>
 					</summary>
+					{% comment %}
 					<ul>
 						{% assign sorted = cohort.projects | sort_natural: 'title' %}
 						{% for project in sorted %}
@@ -42,10 +87,12 @@
 							</li>
 						{% endfor %}
 					</ul>
+					{% endcomment %}
 				</details>
 			</li>
 		{% endfor %}
 	</ul>
+	{% comment %}
 	<h2>{{ text.explore.heading }}</h2>
 	{{ text.explore.license | markdown }}
 	{% endcomment %}
