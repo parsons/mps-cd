@@ -27,6 +27,7 @@
 				padding:           1ex;
 				position-anchor:   --year;
 				position:          fixed;
+				z-index:           1;
 
 				h3 { --color: var(--color--fore) }
 
@@ -57,37 +58,7 @@
 					<summary>
 						<h3>{{ cohort.year }}</h3>
 					</summary>
-					{% comment %}
-					<ul>
-						{% assign sorted = cohort.projects | sort_natural: 'title' %}
-						{% for project in sorted %}
-							<li>
-								<hgroup>
-									<h4>
-										<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
-											{{- project.title -}}
-										</a>
-									</h4>
-									<address>
-										<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
-											{{- project.student.first }} {{ project.student.last -}}
-										</a>
-									</address>
-								</hgroup>
-								{% if project.description %}
-									<section>
-										{{ project.description | markdown }}
-									</section>
-								{% endif %}
-								<figure>
-									{% for image in project.images %}
-										{% resizedImg image 120 %}
-									{% endfor %}
-								</figure>
-							</li>
-						{% endfor %}
-					</ul>
-					{% endcomment %}
+					{% include 'projects.liquid' %}
 				</details>
 			</li>
 		{% endfor %}
