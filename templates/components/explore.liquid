@@ -14,7 +14,7 @@
 	})
 
 	// Keep one `open` by blocking closes.
-	info.nextElementSibling.addEventListener('click', event =>
+	explore.addEventListener('click', event =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
 </script>
 <style buildawesome:bucket="components">
