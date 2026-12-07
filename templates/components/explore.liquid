@@ -2,11 +2,13 @@
 	body > aside {
 		margin-inline-start: var(--sidebar);
 		position:            var(--position, initial);
+		filter:              blur(var(--blur));
 
 		/* Park this when the `main.liquid` is open. */
 		details[open] + & {
 			--position: fixed;
 			--years:    hidden;
+			--blur:     0.75rem;
 		}
 
 		details {
@@ -20,7 +22,7 @@
 				background-color:  var(--color--back, var(--background));
 				border-radius:     2cap;
 				box-shadow:        var(--border--shadow);
-				inset-block-start: calc(anchor(end, calc(var(--inset) - var(--lead))) + var(--lead));
+				inset-block-start: calc(anchor(end, calc(var(--inset) - 1ex)) + 1ex);
 				inset-inline-end:  var(--inset);
 				padding:           1cap;
 				position-anchor:   --year;
