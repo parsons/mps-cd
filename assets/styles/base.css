@@ -8,7 +8,7 @@ html {
 	&:has(body > details:not([open])) { scroll-snap-type: block mandatory }
 
 	body {
-		background: linear-gradient(217deg, var(--aqua), var(--violet)) fixed;
+		background: linear-gradient(60deg, var(--violet), var(--aqua)) fixed;
 		display:    grid;
 
 		/* Prevent collapsing iOS. */
