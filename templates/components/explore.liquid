@@ -19,9 +19,10 @@
 </script>
 <style buildawesome:bucket="components">
 	body > details:last-of-type {
-		--blur:  0.5rem;
-		--inset: clamp(1cap, 3vw, var(--gutter));
-		--size:  var(--size--small);
+		--blur:    0.5rem;
+		--inset:   clamp(1cap, 3vw, var(--gutter));
+		--leading: var(--leading--tight);
+		--size:    var(--size--small);
 
 		margin-inline-start: var(--sidebar);
 
@@ -122,9 +123,22 @@
 		> aside {
 			--wrap: balance;
 
-			opacity:    50%;
-			padding:    var(--gutter);
-			visibility: var(--controls, visible);
+			display:         flex;
+			column-gap:      var(--gutter);
+			opacity:         50%;
+			padding:         var(--gutter);
+			visibility:      var(--controls, visible);
+
+			/* License badges. */
+			> a {
+				--size: initial;
+
+				inline-size:      fit-content;
+				display:          flex;
+				block-size:       1cap;
+				column-gap:       0.25cap;
+				inset-block-start: -0.125em;
+			}
 		}
 	}
 </style>
@@ -143,6 +157,12 @@
 		{% endfor %}
 	</ul>
 	<aside>
+		<a aria-label="Creative Commons license" href="{{ links.license.student }}" tabindex="-1">
+			{% inlineSvg 'assets/icons/cc.svg' %}
+			{% inlineSvg 'assets/icons/cc--by.svg' %}
+			{% inlineSvg 'assets/icons/cc--nc.svg' %}
+			{% inlineSvg 'assets/icons/cc--nd.svg' %}
+		</a>
 		{{ text.explore.license | markdown }}
 	</aside>
 </details>
