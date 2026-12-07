@@ -122,21 +122,21 @@
 		> aside {
 			--wrap: balance;
 
-			display:         flex;
-			column-gap:      var(--gutter);
-			opacity:         50%;
-			padding:         var(--gutter);
-			visibility:      var(--controls, visible);
+			align-items: start;
+			column-gap:  var(--gutter);
+			display:     flex;
+			padding:     var(--gutter);
+			visibility:  var(--controls, visible);
 
 			/* License badges. */
 			> a {
 				--size: initial;
 
-				inline-size:      fit-content;
-				display:          flex;
-				block-size:       1cap;
-				column-gap:       0.25cap;
+				display:           flex;
+				column-gap:        0.25cap;
 				inset-block-start: -0.125em;
+
+				> svg { block-size: 1cap }
 			}
 		}
 	}

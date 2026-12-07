@@ -1,12 +1,13 @@
 <style buildawesome:bucket="components">
 	/* “Featured” ones with the arrow. */
-	a:where([href]):has(> p + svg) {
+	article a:where([href]):has(> p + svg) {
+		background-color: gold;
 		align-items:     baseline;
 		column-gap:      var(--gutter);
 		display:         flex;
 		justify-content: space-between;
 
-		> svg {
+		> p + svg {
 			block-size:   1ex;
 			rotate:       var(--rotate);
 			stroke-width: var(--stroke);
