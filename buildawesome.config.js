@@ -204,7 +204,8 @@ export default (config) => {
 
 	config.on('buildawesome.after', async ({ runMode, outputMode, results }) => {
 		// Copy cached images into the real output after each build.
-		fs.cpSync(outputDir, path.join(config.directories.output, 'assets/images'), { recursive: true })
+		if (fs.existsSync(outputDir))
+			fs.cpSync(outputDir, path.join(config.directories.output, 'assets/images'), { recursive: true })
 
 		// Generate legacy `favicon.ico` and `og:image` screenshots on build.
 		if (runMode === 'build' && outputMode === 'fs') {
