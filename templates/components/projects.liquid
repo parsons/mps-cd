@@ -13,13 +13,16 @@
 		place-items:           center;
 
 		> li {
-			aspect-ratio:     1;
+			container-type:   inline-size;
 			display:          grid;
+			inline-size:      100%;
 			order:            var(--random); /* Visually, each load! */
 			place-items:      center;
 
 			button {
 				display: grid;
+
+				img { max-block-size: 100cqi }
 			}
 		}
 	}
