@@ -23,7 +23,7 @@
 		--inset: clamp(1cap, 3vw, var(--gutter));
 		--size:  var(--size--small);
 
-		/* Park this when the `main.liquid` is `open`. */
+		/* Park when the `main.liquid` is `open`. */
 		details[open]:first-of-type + & {
 			--cta:      visible;
 			--filter:   var(--blur);
@@ -42,7 +42,7 @@
 		@media (hover: hover) {
 			--blur: 0.75rem;
 
-			details[open]:has(summary:hover) + & { --blur: 0.333rem }
+			&:has(summary:hover) { --blur: 0.333rem }
 		}
 
 		/* “Explore” CTA. */
@@ -61,6 +61,15 @@
 			z-index:          2;
 
 			h2 { --color: var(--background) }
+
+			/* Click “cover” over examples. */
+			&::after {
+				content:          '';
+				inline-size:      calc(100vw - var(--main));
+				inset-block:      0;
+				inset-inline-end: 0;
+				position:         fixed;
+			}
 		}
 
 		/* Always show through. */
