@@ -26,6 +26,21 @@
 				inset-inline-start: calc(var(--sidebar) + var(--gutter));
 				pointer-events:     none;
 				z-index:            1;
+
+				span {
+					--edge: 0.25ex;
+
+					backdrop-filter: var(--blur--slight) opacity(80%);
+					margin:          calc(-1 * var(--edge));
+					mask-composite:  intersect;
+					padding:         var(--edge);
+
+					mask-image:
+						linear-gradient(0deg, transparent, black var(--edge)),
+						linear-gradient(90deg, transparent, black var(--edge)),
+						linear-gradient(180deg, transparent, black var(--edge)),
+						linear-gradient(270deg, transparent, black var(--edge));
+				}
 			}
 
 			> *:not(hgroup) { display: none }
@@ -55,12 +70,12 @@
 	<hgroup>
 		<h4>
 			<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
-				{{- project.title -}}
+				{{- project.title | wordSpans -}}
 			</a>
 		</h4>
 		<address>
 			<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
-				{{- project.student.first }} {{ project.student.last -}}
+				{{- project.student.first | wordsNobr | wordSpans }} {{ project.student.last | wordsNobr | wordSpans -}}
 			</a>
 		</address>
 	</hgroup>
