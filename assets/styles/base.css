@@ -20,3 +20,13 @@ html {
 
 /* `stroke-width` in CSS units. */
 svg * { vector-effect: non-scaling-stroke }
+
+/* Fade images in when they load. */
+@media (scripting: enabled) {
+	img {
+		opacity:    var(--opacity, 1);
+		transition: opacity var(--timing) ease-in-out;
+
+		&.loading { --opacity: 0 }
+	}
+}

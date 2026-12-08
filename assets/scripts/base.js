@@ -7,3 +7,11 @@ const updateRotation = () => {
 updateRotation()
 
 screen.orientation?.addEventListener('change', updateRotation)
+
+// Fade images in when they load.
+document.querySelectorAll('img.loading').forEach((img) =>
+	img
+		.decode()
+		.catch(() => {})
+		.finally(() => img.classList.remove('loading')),
+)
