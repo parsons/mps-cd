@@ -24,7 +24,7 @@
 	}
 </style>
 <a {%- if url %} href="{{ url }}"{% endif %}>
-	{% if featured %}
+	{% if featured and url %}
 		<p>{{- title | wordSpans -}}</p>
 		{% inlineSvg 'assets/icons/arrow.svg' %}
 	{% else %}
