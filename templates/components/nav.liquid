@@ -16,7 +16,7 @@
 			margin-inline-end: var(--gutter); /* Avoid bingoing. */
 
 			/* “Outlined” program name. */
-			em {
+			strong {
 				-webkit-text-fill-color:   var(--background);
 				-webkit-text-stroke-color: var(--color);
 				-webkit-text-stroke-width: var(--outline);
@@ -92,7 +92,7 @@
 <nav aria-labelledby="nav">
 	<h2 id="nav">
 		<a aria-label="Go to homepage" {%- if page.url == '/' %} aria-current="page"{% endif %} href="{{ '/' | url }}">
-			{{- text.schoolShort | wordSpans }} {{ text.program | wordSpans }} <em>{{ text.concentration | wordSpans }}</em>
+			{{- text.schoolShort | wordSpans }} {{ text.program | wordSpans }} <strong>{{ text.concentration | wordSpans }}</strong>
 		</a>
 	</h2>
 	{% include 'pages.liquid' %}

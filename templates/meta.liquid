@@ -18,7 +18,7 @@
 			z-index:           1;
 
 			/* “Outlined” program name. */
-			em {
+			strong {
 				-webkit-text-fill-color:   var(--background);
 				-webkit-text-stroke-color: var(--color);
 				-webkit-text-stroke-width: var(--outline);
@@ -50,6 +50,6 @@
 </style>
 <header>
 	{% if meta.fileSlug %}<p>{{ meta.data.title }}</p>{% endif %}
-	<p>{{ text.schoolShort }} {{ text.program }} <em>{{ text.concentration }}</em></p>
+	<p>{{ text.schoolShort }} {{ text.program }} <strong>{{ text.concentration }}</strong></p>
 </header>
 {% include 'explore.liquid' %}
