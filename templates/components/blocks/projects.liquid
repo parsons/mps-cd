@@ -48,13 +48,6 @@
 				{% resizedImg project.images[0] 440 %}
 			</button>
 			{% include 'blocks/dialog.liquid' %}
-			{% comment %}
-			<figure>
-				{% for image in project.images %}
-					{% resizedImg image 120 %}
-				{% endfor %}
-			</figure>
-			{% endcomment %}
 		</li>
 	{% endfor %}
 </ul>
