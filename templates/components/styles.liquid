@@ -11,5 +11,7 @@
 	@import url('{{ '/assets/styles/reset.css' | url }}') layer(reset);
 	@import url('{% getBundleFileUrl 'css', 'base' %}') layer(base);
 	@import url('{% getBundleFileUrl 'css' %}') layer(components);
+
+	@view-transition { navigation: auto }
 </style>
 <style>{% getBundle 'page' %}</style>

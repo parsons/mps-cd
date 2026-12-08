@@ -52,8 +52,6 @@
 
 	--blur: 0.5rem;
 
-	--timing: 200ms;
-
 	/* Colors. */
 	--color:      black;
 	--background: white;
@@ -64,6 +62,12 @@
 	--bright:    lightcyan;
 	--purplish:  mediumslateblue;
 	--turqoisey: aquamarine;
+
+	@media (prefers-reduced-motion: no-preference) {
+		--scroll: smooth;
+
+		--timing: 200ms;
+	}
 
 	/* Scale down south of `402px` (iPhones 17). */
 	@media (width < 25.125em) { --size--base: calc(22 * 100vw / 25.125em) }
