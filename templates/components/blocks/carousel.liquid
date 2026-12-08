@@ -1,14 +1,17 @@
 <style buildawesome:bucket="components">
 	@scope (figure) {
 		:scope {
-			align-items:     center;
-			container-type:  size;
-			display:         flex;
-			flex-direction:  var(--direction);
-			gap:             var(--gutter);
-			overflow:        var(--overflow, auto clip);
-			padding:         var(--alley);
-			scrollbar-width: none;
+			align-items:      center;
+			container-type:   size;
+			display:          flex;
+			flex-direction:   var(--direction);
+			gap:              var(--gutter);
+			overflow:         var(--overflow, auto clip);
+			padding:          var(--alley);
+			scroll-snap-type: both mandatory;
+			scrollbar-width:  none;
+
+			&:has(img:only-child) { justify-content: center }
 
 			/* From `dialog.liquid` media query. */
 			@container style(--rotated) {
@@ -18,8 +21,10 @@
 
 			/* “Contain” within whatever rectangle the container is. */
 			img {
-				block-size:  min(100cqb, 100cqi / var(--ratio));
-				inline-size: min(100cqi, 100cqb * var(--ratio));
+				block-size:        min(100cqb, 100cqi / var(--ratio));
+				inline-size:       min(100cqi, 100cqb * var(--ratio));
+				scroll-snap-align: center;
+				scroll-snap-stop:  always;
 			}
 		}
 	}
