@@ -1,16 +1,20 @@
 <style buildawesome:bucket="components">
 	/* “Featured” ones with the arrow. */
-	@scope (:is(article, dialog) a:where([href]):has(> p + svg)) {
+	@scope (a:where([href]):has(> p + div > svg)) {
 		:scope {
 			align-items:     end; /* Arrow at the end for wrapping names. */
 			column-gap:      var(--gutter);
 			display:         flex;
 			justify-content: space-between;
 
-			> p + svg {
-				block-size:   1ex;
-				rotate:       var(--rotate);
-				stroke-width: var(--stroke);
+			> p + div {
+				display: flex;
+
+				> svg {
+					block-size:   1ex;
+					rotate:       var(--rotate);
+					stroke-width: var(--stroke);
+				}
 			}
 
 			@media (hover: hover) {
@@ -28,7 +32,7 @@
 <a {%- if url %} href="{{ url }}"{% endif %}>
 	{% if featured and url %}
 		<p>{{- title | wordSpans -}}</p>
-		{% inlineSvg 'assets/icons/arrow.svg' %}
+		<div>{% inlineSvg 'assets/icons/arrow.svg' %}</div>
 	{% else %}
 		{{- title | wordSpans -}}
 	{% endif %}

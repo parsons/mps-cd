@@ -4,45 +4,34 @@ order: 4
 
 <style>
 	@scope {
-		/* The big ’ol Apply “button.” */
+		/* The big ’ol Apply “button” overrides. */
 		> a {
 			--size: var(--size--extra);
 
-			align-items:      baseline;
 			background-color: var(--hover, var(--color));
 			border:           var(--border--solid);
-			column-gap:       var(--alley);
-			display:          flex;
-			justify-content:  space-between;
 			padding:          1ex;
+			pointer-events:   auto; /* Whole link, here. */
 
-			p {
+			> p {
 				--color: var(--background);
 
-				margin-inline-start: -0.15em; /* Optically adjust. */
 				text-box-edge:       ex alphabetic; /* To the x-height, here. */
+				margin-inline-start: -0.125em; /* Optically adjust for the “A.” */
 			}
 
-			div {
-				display: flex;
-				filter:  var(--filter); /* SVG filters from `outline.liquid` for a thin “outline” on `stroke`. Safari needs a wrapper to avoid scaling from `viewBox`. */
+			> div {
+				/* SVG filters from `outline.liquid` for a thin “outline” on `stroke`. */
+				/* Safari needs the wrapper to avoid scaling from `viewBox`! */
+				filter:  var(--filter);
 
-				> svg {
-					block-size:   1ex;
-					stroke-width: var(--stroke);
-
-					* { stroke: var(--background) }
-				}
+				> svg * { stroke: var(--background) }
 			}
 
 			@media (hover: hover) {
 				&:hover {
 					--filter: url('#outline--chrome');
 					--hover:  var(--background);
-
-					-webkit-text-fill-color:   var(--background);
-					-webkit-text-stroke-color: var(--color);
-					-webkit-text-stroke-width: var(--outline);
 
 					@supports (font: -apple-system-body) { --filter: url('#outline--safari')  }
 					@supports (-moz-appearance: none)    { --filter: url('#outline--firefox') }
@@ -53,9 +42,6 @@ order: 4
 </style>
 
 {{ text.apply.intro | markdown }}
-<a href="{{ links.apply }}">
-	<p>Apply</p>
-	<div>{% inlineSvg 'assets/icons/arrow.svg' %}</div>
-</a>
+{% render 'blocks/link.liquid', title: 'Apply', url: links.apply, featured: true %}
 {{ text.apply.outro | markdown }}
 {% render 'outline.liquid' %}

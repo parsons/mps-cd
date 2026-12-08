@@ -1,5 +1,5 @@
 <style buildawesome:bucket="components">
-	/* Needs the container for `column-count`. */
+	/* Needs the container for `column-count`! */
 	@scope (div:has(ul > li > address)) {
 		:scope {
 			> ul {
@@ -12,7 +12,7 @@
 				> li { order: var(--random) } /* Visually, each load! */
 
 				/* “Regular” ones. */
-				&:not(:has(a > svg)) {
+				&:not(:has(a > div > svg)) {
 					justify-items: start;
 
 					li { margin-inline-end: var(--bumper) }
@@ -20,7 +20,7 @@
 			}
 
 			@container style(--columns) {
-				&:not(:has(a > svg)) {
+				&:not(:has(a > div > svg)) {
 					/* This wraps the `grid` grandchildren, who knew?  */
 					column-count: 2;
 					column-gap:   var(--alley);
