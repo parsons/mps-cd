@@ -21,10 +21,10 @@
 				--rows:  max(var(--block--min), 66.666vh) min-content;
 
 				@media (orientation: landscape) and (width > 35em) {
-					--areas:    'description images';
-					--columns:  minmax(var(--inline--min), 1fr) 2fr;
-					--rows:     initial;
-					--vertical: center;
+					--areas:   'description images';
+					--columns: minmax(var(--inline--min), 1fr) 2fr;
+					--rotated: center;
+					--rows:    initial;
 				}
 
 				backdrop-filter:       var(--blur--more);
@@ -80,8 +80,8 @@
 						--size:    initial;
 						--stroke:  var(--stroke--serif);
 
-						align-content:         var(--vertical, start);
-						align-self:            var(--vertical, start);
+						align-content:         var(--rotated, start);
+						align-self:            var(--rotated, start);
 						display:               grid;
 						hyphenate-limit-chars: 5 5 5;
 						hyphens:               auto;
