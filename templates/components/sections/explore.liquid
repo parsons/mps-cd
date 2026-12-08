@@ -13,6 +13,31 @@
 		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top }))
 	})
 
+	// Watch for changes in `dialog` to pass to `body`.
+	const dialogSize = new ResizeObserver(([{ target }]) => {
+		const dialog = target.closest('dialog')
+
+		document.documentElement.style.setProperty('--dialog', `${dialog.getBoundingClientRect().top + scrollY + dialog.scrollHeight}px`)
+	})
+
+	// Park before a dialog opens; restore the same position after it closes.
+	explore.addEventListener('beforetoggle', (event) => {
+		if (!(event.target instanceof HTMLDialogElement)) return
+
+		const { top } = explore.getBoundingClientRect()
+
+		if (event.newState === 'open') {
+			explore.style.setProperty('--parked', `${top}px`)
+			dialogSize.observe(event.target)
+			dialogSize.observe(event.target.firstElementChild)
+		} else {
+			dialogSize.disconnect()
+			document.documentElement.style.removeProperty('--dialog')
+		}
+
+		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: event.newState === 'open' ? 0 : -top }))
+	}, true)
+
 	// Keep one `open` by blocking closes.
 	explore.addEventListener('click', event =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
@@ -46,8 +71,11 @@
 				}
 			}
 
-			/* Overlay open. */
-			&:has(dialog:modal) { --controls: hidden }
+			/* “Overlay” `dialog.liquid` is open. */
+			&:has(dialog[open]) {
+				--controls: hidden;
+				--position: fixed;
+			}
 
 			/* “Explore” CTA. */
 			> summary {

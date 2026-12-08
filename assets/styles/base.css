@@ -1,20 +1,21 @@
 html {
 	background-color: black; /* Behind everything, for Safari tinting. */
-	scroll-behavior:  var(--scroll);
 	scrollbar-width:  none;
-
-	&:has(dialog:modal) { overflow: hidden }
+	scroll-behavior:  var(--scrolling);
 
 	&::view-transition-group(*) { animation-duration: calc(var(--timing) * 2) }
+
+	/* Prevent background poking into overscroll area.  */
+	&:has(dialog[open]) { overscroll-behavior: none }
 
 	body {
 		background: var(--fades);
 		display:    grid;
 
-		/* Prevent collapsing iOS. */
-		@supports (-webkit-touch-callout: none) { min-block-size: calc(100vh + 60px) }
-
 		> * { grid-area: 1 / 1 } /* Stacked in same place. */
+
+		/* From `explore.liquid` JS measurement. */
+		@container style(--dialog) { min-block-size: var(--dialog) }
 	}
 }
 

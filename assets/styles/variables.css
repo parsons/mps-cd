@@ -71,7 +71,7 @@
 		;
 
 	@media (prefers-reduced-motion: no-preference) {
-		--scroll: smooth;
+		--scrolling: smooth;
 
 		--timing: 200ms;
 	}

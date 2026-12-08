@@ -1,39 +1,44 @@
 <style buildawesome:bucket="components">
 	@scope (dialog) {
 		:scope {
-			&::backdrop {
-				backdrop-filter:  var(--blur--more);
-				background-color: var(--background--wash);
-			}
+			position: absolute; /* Not `fixed` to avoid iOS Safari viewport/tinting/scrolling shenanigans. */
+			inset:    0;
 
 			/* Container. */
 			> div {
 				--size: var(--size--medium);
 
-				/* Text minimums. */
-				--block:  11.666rem;
-				--inline: 15rem;
+				/* Text limits. */
+				--block--min:  11.666rem;
+				--inline--min: 15rem;
+				--inline--max: 30rem;
 
 				--areas: 'images' 'description';
-				--rows:  2fr minmax(var(--block), 1fr);
+				--rows:  max(var(--block--min), 66.666vh) min-content;
 
 				@media (orientation: landscape) and (width > 35em) {
 					--areas:    'description images';
-					--columns:  minmax(var(--inline), 1fr) 2fr;
+					--columns:  minmax(var(--inline--min), 1fr) 2fr;
 					--rows:     initial;
-					--tuck:     none;
 					--vertical: center;
 				}
 
+				backdrop-filter:       var(--blur--more);
+				background-color:      var(--background--wash);
 				display:               grid;
 				grid-template-areas:   var(--areas);
 				grid-template-columns: var(--columns);
 				grid-template-rows:    var(--rows);
-				inset:                 0;
-				position:              fixed;
+				min-block-size:        100vh;
 
 				> figure {
-					display:     grid;
+					display:           grid;
+					grid-area:         images;
+					inset-block-start: 0;
+					max-block-size:    100vh;
+					position:          sticky;
+
+					/* TODO Carousel! */
 					opacity:     50%;
 					place-items: center;
 
@@ -43,18 +48,19 @@
 
 				/* Title/links and description. */
 				> section {
+					/* Make for vertically-centered short ones. */
 					--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--gutter));
 
-					display:            grid;
-					grid-area:          description;
-					grid-template-rows: min-content 1fr;
-					mask-image:         var(--tuck, linear-gradient(transparent, black var(--gutter)));
-					max-inline-size:    32rem;
-					overflow-y:         auto;
-					padding:            var(--gutter);
-					padding-block-end:  var(--spacer);
-					row-gap:            var(--line--serif);
-					scrollbar-width:    none;
+					display:             grid;
+					grid-area:           description;
+					grid-template-rows:  min-content 1fr;
+					inline-size:         100%;
+					justify-self:        center;
+					max-inline-size:     var(--inline--max);
+					padding-block-end:   var(--spacer);
+					padding-block-start: var(--gutter);
+					padding-inline:      var(--gutter);
+					row-gap:             var(--line--serif);
 
 					> hgroup {
 						--wrap: balance;
@@ -82,9 +88,13 @@
 
 				/* Close ✕. */
 				> button {
+					align-self:        start;
+					grid-area:         images;
 					inset-block-start: var(--gutter);
 					inset-inline-end:  var(--gutter);
-					position:          fixed;
+					justify-self:      end;
+					position:          sticky;
+					z-index:           1;
 
 					> svg {
 						block-size:   1cap;
