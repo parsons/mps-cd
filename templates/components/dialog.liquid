@@ -14,11 +14,11 @@
 			--inline: 15rem;
 
 			--areas: 'images' 'description';
-			--rows:  minmax(0, 100vw) minmax(var(--block), 1fr);
+			--rows:  2fr minmax(var(--block), 1fr);
 
 			@media (orientation: landscape) and (width > 35em) {
 				--areas:    'description images';
-				--columns:  minmax(var(--inline), 1fr) minmax(0, 133.333vh);
+				--columns:  minmax(var(--inline), 1fr) 2fr;
 				--rows:     initial;
 				--tuck:     none;
 				--vertical: center;
@@ -48,9 +48,10 @@
 				grid-area:          description;
 				grid-template-rows: min-content 1fr;
 				mask-image:         var(--tuck, linear-gradient(transparent, black var(--gutter)));
+				max-inline-size:    32rem;
 				overflow-y:         auto;
-				padding-block-end:  var(--spacer);
 				padding:            var(--gutter);
+				padding-block-end:  var(--spacer);
 				row-gap:            var(--line--serif);
 				scrollbar-width:    none;
 
@@ -72,7 +73,6 @@
 					hyphenate-limit-chars: 5 5 5;
 					hyphens:               auto;
 					margin-inline-end:     var(--bumper);
-					max-inline-size:       32rem;
 					row-gap:               var(--line--serif);
 				}
 			}
