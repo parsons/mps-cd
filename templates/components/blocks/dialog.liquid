@@ -14,7 +14,7 @@
 
 				/* Text limits. */
 				--block--min:  11.666rem;
-				--inline--min: 15rem;
+				--inline--min: 14rem;
 				--inline--max: 30rem;
 
 				--areas: 'images' 'description';
@@ -35,18 +35,13 @@
 				grid-template-rows:    var(--rows);
 				min-block-size:        100vh;
 
+				/* From `carousel.liquid`. */
 				> figure {
-					display:           grid;
 					grid-area:         images;
 					inset-block-start: 0;
 					max-block-size:    100vh;
 					position:          sticky;
-
-					/* TODO Carousel! */
-					opacity:     50%;
-					place-items: center;
-
-					&::before { content: 'TKTKTK' }
+					z-index:           1;
 				}
 
 				/* Title/links and description. */
@@ -98,7 +93,7 @@
 					inset-inline-end:  var(--gutter);
 					justify-self:      end;
 					position:          sticky;
-					z-index:           1;
+					z-index:           2;
 
 					> svg {
 						block-size:   1cap;

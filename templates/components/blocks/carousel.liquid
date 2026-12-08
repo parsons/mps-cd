@@ -1,3 +1,29 @@
+<style buildawesome:bucket="components">
+	@scope (figure) {
+		:scope {
+			align-items:     center;
+			container-type:  inline-size;
+			display:         flex;
+			flex-direction:  var(--direction);
+			gap:             var(--gutter);
+			overflow:        var(--overflow, auto clip);
+			padding:         var(--alley);
+			scrollbar-width: none;
+
+			/* From `dialog.liquid` media query. */
+			@container style(--rotated) {
+				--direction: column;
+				--overflow:  clip auto;
+			}
+
+			img {
+				block-size:  min(100cqi, 100cqi / var(--ratio));
+				inline-size: min(100cqi, 100cqi * var(--ratio));
+			}
+		}
+	}
+</style>
+
 <figure>
 	{% for image in project.images %}
 		{% resizedImg image 2000 %}
