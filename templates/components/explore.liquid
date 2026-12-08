@@ -40,9 +40,9 @@
 			}
 
 			@media (hover: hover) {
-				--filter: calc(var(--blur) * 4 / 3);
+				--filter: var(--blur--more);
 
-				&:has(summary:hover) { --filter: calc(var(--blur) * 2 / 3) }
+				&:has(summary:hover) { --filter: var(--blur--less) }
 			}
 		}
 
@@ -78,7 +78,7 @@
 
 		/* Projects by year. */
 		> ul {
-			filter:            blur(var(--filter));
+			filter:            var(--filter);
 			inset-block-start: var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
 			inset-inline:      0;
 			mask-image:        var(--mask);
