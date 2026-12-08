@@ -16,6 +16,17 @@
 				display:            grid;
 				row-gap:            var(--lead);
 			}
+
+			> button {
+				inset-block-start: var(--gutter);
+				inset-inline-end:  var(--gutter);
+				position:          fixed;
+
+				> svg {
+					block-size:   1cap;
+					stroke-width: var(--stroke);
+				}
+			}
 		}
 </style>
 <dialog closedby="any" id="{{ projectId }}">
@@ -31,4 +42,7 @@
 			</a>
 		</address>
 	</hgroup>
+	<button aria-label="Close" command="close" commandfor="{{ projectId }}">
+		{% inlineSvg 'assets/icons/x.svg' %}
+	</button>
 </dialog>
