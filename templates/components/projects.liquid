@@ -24,7 +24,10 @@
 			button {
 				display: grid;
 
-				img { max-block-size: 100cqi }
+				img {
+					block-size:   min(100cqi, 100cqi / var(--ratio));
+					inline-size:  min(100cqi, 100cqi * var(--ratio));
+				}
 			}
 		}
 	}
