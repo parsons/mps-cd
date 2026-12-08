@@ -50,10 +50,15 @@
 
 	--random: random(1, sibling-count(), 1); /* Change (visual) order on load, when possible. */
 
+	--blur: 0.5rem;
+
+	--timing: 200ms;
+
 	/* Colors. */
 	--color:      black;
 	--background: white;
 
+	--color--tint:  color-mix(in srgb, var(--color), transparent );
 	--color--alias: color-mix(in srgb, var(--color), transparent 10%); /* Lighten to match aliasing. */
 
 	--bright:    lightcyan;
