@@ -1,33 +1,33 @@
 <style buildawesome:bucket="components">
-		dialog {
-			--size: var(--size--medium);
+	dialog {
+		--size: var(--size--medium);
 
-			overscroll-behavior: contain;
+		overscroll-behavior: contain;
 
-			&::backdrop {
-				backdrop-filter:  var(--blur);
-				background-color: var(--background--wash);
-			}
+		&::backdrop {
+			backdrop-filter:  var(--blur);
+			background-color: var(--background--wash);
+		}
 
-			> hgroup {
-				inset-block-end:    var(--gutter);
-				inset-inline-start: var(--gutter);
-				position:           fixed;
-				display:            grid;
-				row-gap:            var(--lead);
-			}
+		> hgroup {
+			inset-block-end:    var(--gutter);
+			inset-inline-start: var(--gutter);
+			position:           fixed;
+			display:            grid;
+			row-gap:            var(--lead);
+		}
 
-			> button {
-				inset-block-start: var(--gutter);
-				inset-inline-end:  var(--gutter);
-				position:          fixed;
+		> button {
+			inset-block-start: var(--gutter);
+			inset-inline-end:  var(--gutter);
+			position:          fixed;
 
-				> svg {
-					block-size:   1cap;
-					stroke-width: var(--stroke);
-				}
+			> svg {
+				block-size:   1cap;
+				stroke-width: var(--stroke);
 			}
 		}
+	}
 </style>
 <dialog closedby="any" id="{{ projectId }}">
 	<hgroup>
