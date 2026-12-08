@@ -19,10 +19,12 @@
 				--overflow:  clip auto;
 			}
 
-			/* “Contain” within whatever rectangle the container is. */
+			/* Contain within the largest square that fits the container. */
 			img {
-				block-size:        min(100cqb, 100cqi / var(--ratio));
-				inline-size:       min(100cqi, 100cqb * var(--ratio));
+				--limit: min(100cqi, 100cqb); /* Square limit. */
+
+				block-size:        min(var(--limit), var(--limit) / var(--ratio));
+				inline-size:       min(var(--limit), var(--limit) * var(--ratio));
 				scroll-snap-align: center;
 				scroll-snap-stop:  always;
 			}
