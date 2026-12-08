@@ -12,14 +12,16 @@
 
 				> svg {
 					block-size:   1ex;
-					rotate:       var(--rotate);
+					rotate:       var(--rotate, -45deg);
 					stroke-width: var(--stroke);
 				}
 			}
 
 			@media (hover: hover) {
+				--rotate: 0deg;
+
 				&:hover {
-					--rotate: -45deg;
+					--rotate: initial;
 
 					-webkit-text-fill-color:   var(--background);
 					-webkit-text-stroke-color: var(--color);
