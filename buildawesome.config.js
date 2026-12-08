@@ -143,7 +143,9 @@ export default (config) => {
 			urlPath,
 		})).webp[0]
 
-		return `<img alt="" decoding="async" height="${ height / 2 }" loading="lazy" src="${ toRelative(this.page.url, url) }" width="${ width / 2 }">`
+		const [displayWidth, displayHeight] = [width, height].map((pixels) => Math.round(pixels / 2)) // Back to 1×.
+
+		return `<img alt="" decoding="async" height="${ displayHeight }" loading="lazy" src="${ toRelative(this.page.url, url) }" style="--ratio: ${ (displayWidth / displayHeight).toFixed(3) }" width="${ displayWidth }">`
 	})
 
 	// Meta sidecars for `og:image`.
