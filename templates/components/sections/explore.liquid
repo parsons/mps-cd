@@ -12,7 +12,6 @@
 		// Reset to top; `instant` as `html` is `scroll-behavior: smooth`.
 		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top }))
 	})
-	// TODO `main` often way taller, breaks open/closing.
 
 	// Keep one `open` by blocking closes.
 	explore.addEventListener('click', event =>
