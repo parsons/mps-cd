@@ -1,70 +1,118 @@
 <style buildawesome:bucket="components">
 	dialog {
-		--size: var(--size--medium);
-
-		overscroll-behavior: contain;
-
 		&::backdrop {
 			backdrop-filter:  var(--blur);
 			background-color: var(--background--wash);
 		}
 
-		/* Titles showing through on `button:hover`. */
+		/* Container. */
+		> div {
+			--size: var(--size--medium);
+
+			display:            grid;
+			grid-template-rows: 2fr 1fr;
+			inset:              0;
+			position:           fixed;
+
+			grid-template-areas:
+				'images'
+				'description';
+
+			@media (orientation: landscape) and (width > 39em) {
+				grid-template-columns: 1fr 2fr;
+				grid-template-rows:    initial;
+
+				grid-template-areas:
+					'description images';
+			}
+
+			> figure {
+				opacity:     50%;
+				display:     grid;
+				place-items: center;
+
+				&::before { content: 'TKTKTK' }
+			}
+
+			> section {
+				display:            grid;
+				grid-area:          description;
+				grid-template-rows: min-content 1fr;
+				overflow-y:         auto;
+				padding:            var(--gutter);
+				row-gap:            var(--line);
+				scrollbar-width:    none;
+
+				> hgroup {
+					display: grid;
+					row-gap: var(--lead);
+				}
+			}
+
+			> button {
+				inset-block-start: var(--gutter);
+				inset-inline-end:  var(--gutter);
+				position:          fixed;
+
+				> svg {
+					block-size:   1cap;
+					stroke-width: var(--stroke);
+				}
+			}
+		}
+
+		/* Titles showing “through” on `button:hover`. */
 		&:not([open]) {
 			display: var(--title, none);
 
-			> hgroup {
-				--size: var(--size--large);
+			> div {
+				display: inherit;
 
-				-webkit-text-fill-color:   var(--background);
-				-webkit-text-stroke-color: var(--color);
-				-webkit-text-stroke-width: var(--outline);
+				> section {
+					display: inherit;
 
-				display:            grid;
-				inset-block-end:    var(--gutter);
-				inset-block-start:  initial;
-				inset-inline-start: calc(var(--sidebar) + var(--gutter));
-				pointer-events:     none;
-				z-index:            1;
-			}
+					> hgroup {
+						--size: var(--size--large);
 
-			> *:not(hgroup) { display: none }
-		}
+						-webkit-text-fill-color:   var(--background);
+						-webkit-text-stroke-color: var(--color);
+						-webkit-text-stroke-width: var(--outline);
 
-		> hgroup {
-			inset-block-start:  var(--gutter);
-			inset-inline-start: var(--gutter);
-			position:           fixed;
-			display:            grid;
-			row-gap:            var(--lead);
-		}
+						display:            grid;
+						inset-block-end:    var(--gutter);
+						inset-inline-start: calc(var(--sidebar) + var(--gutter));
+						pointer-events:     none;
+						position:           fixed;
+						z-index:            1;
+					}
 
-		> button {
-			inset-block-start: var(--gutter);
-			inset-inline-end:  var(--gutter);
-			position:          fixed;
+					> *:not(hgroup) { display: none }
+				}
 
-			> svg {
-				block-size:   1cap;
-				stroke-width: var(--stroke);
+				> *:not(section) { display: none }
 			}
 		}
 	}
 </style>
 <dialog closedby="any" id="{{ projectId }}">
-	<hgroup>
-		<h4>
-			<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
-				{{- project.title | wordSpans -}}
-			</a>
-		</h4>
-		<address>
-			<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
-				{{- project.student.first | wordsNobr | wordSpans }} {{ project.student.last | wordsNobr | wordSpans -}}
-			</a>
-		</address>
-	</hgroup>
-	<button aria-label="Close" command="close" commandfor="{{ projectId }}">
-		{% inlineSvg 'assets/icons/x.svg' %}
-	</button>
+	<div>
+		<figure></figure>
+		<section>
+			<hgroup>
+				<h4>
+					<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
+						{{- project.title | wordSpans -}}
+					</a>
+				</h4>
+				<address>
+					<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
+						{{- project.student.first | wordsNobr | wordSpans }} {{ project.student.last | wordsNobr | wordSpans -}}
+					</a>
+				</address>
+			</hgroup>
+		</section>
+		<button aria-label="Close" command="close" commandfor="{{ projectId }}">
+			{% inlineSvg 'assets/icons/x.svg' %}
+		</button>
+	</div>
 </dialog>
