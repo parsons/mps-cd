@@ -56,8 +56,11 @@
 				scrollbar-width:    none;
 
 				> hgroup {
-					display: grid;
-					row-gap: var(--lead);
+					--wrap: balance;
+
+					display:     grid;
+					row-gap:     var(--lead);
+					text-indent: var(--gutter) hanging;
 				}
 
 				/* Description mimicking `article > p`. */

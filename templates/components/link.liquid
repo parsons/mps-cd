@@ -1,7 +1,7 @@
 <style buildawesome:bucket="components">
 	/* “Featured” ones with the arrow. */
-	article a:where([href]):has(> p + svg) {
-		align-items:     baseline;
+	:is(article, dialog) a:where([href]):has(> p + svg) {
+		align-items:     end; /* Arrow at the end for wrapping names. */
 		column-gap:      var(--gutter);
 		display:         flex;
 		justify-content: space-between;
