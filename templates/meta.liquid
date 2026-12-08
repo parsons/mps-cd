@@ -34,14 +34,17 @@
 			}
 		}
 
+		/* Overrides! */
 		> details {
 			--filter:   var(--blur);
 			--position: fixed;
-			--years:    hidden;
+			--controls: hidden;
 
 			details[name="explore"] ul { translate: 0 calc(-1 * var(--gap) - var(--gutter)) }
 
 			aside { display: none }
+
+			.loading { --opacity: 1 }
 		}
 	}
 </style>
