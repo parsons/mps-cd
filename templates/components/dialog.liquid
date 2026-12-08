@@ -136,7 +136,7 @@
 			<hgroup>
 				<h4>
 					{% capture title %}
-						<em>{{- project.title -}}</em>
+						{{- project.title -}}
 					{% endcapture %}
 					{% render 'link.liquid', title: title, url: project.url, featured: true %}
 				</h4>
