@@ -8,9 +8,7 @@ html {
 	&::view-transition-group(*) { animation-duration: calc(var(--timing) * 2) }
 
 	body {
-		background:
-			linear-gradient(155deg, var(--bright), transparent min(75vh, 75vw)) fixed,
-			linear-gradient(25deg, var(--purplish), var(--turqoisey)) fixed;
+		background: var(--fades);
 		display:    grid;
 
 		/* Prevent collapsing iOS. */

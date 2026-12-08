@@ -59,9 +59,10 @@
 	--color--tint:  color-mix(in srgb, var(--color), transparent );
 	--color--alias: color-mix(in srgb, var(--color), transparent 10%); /* Lighten to match aliasing. */
 
-	--bright:    lightcyan;
-	--purplish:  mediumslateblue;
-	--turqoisey: aquamarine;
+	--fades:
+			linear-gradient(155deg, lightcyan, transparent min(75vh, 75vw)) fixed,
+			linear-gradient(25deg, mediumslateblue, aquamarine) fixed
+		;
 
 	@media (prefers-reduced-motion: no-preference) {
 		--scroll: smooth;
