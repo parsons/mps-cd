@@ -2,7 +2,7 @@
 	@scope (figure) {
 		:scope {
 			align-items:     center;
-			container-type:  inline-size;
+			container-type:  size;
 			display:         flex;
 			flex-direction:  var(--direction);
 			gap:             var(--gutter);
@@ -16,9 +16,10 @@
 				--overflow:  clip auto;
 			}
 
+			/* “Contain” within whatever rectangle the container is. */
 			img {
-				block-size:  min(100cqi, 100cqi / var(--ratio));
-				inline-size: min(100cqi, 100cqi * var(--ratio));
+				block-size:  min(100cqb, 100cqi / var(--ratio));
+				inline-size: min(100cqi, 100cqb * var(--ratio));
 			}
 		}
 	}
