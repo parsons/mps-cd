@@ -145,7 +145,7 @@ export default (config) => {
 
 		const [displayWidth, displayHeight] = [width, height].map((pixels) => Math.round(pixels / 2)) // Back to 1×.
 
-		return `<img alt="" decoding="async" height="${ displayHeight }" loading="lazy" src="${ toRelative(this.page.url, url) }" style="--ratio: ${ (displayWidth / displayHeight).toFixed(3) }" width="${ displayWidth }">`
+		return `<img alt="" class="loading" decoding="async" height="${ displayHeight }" loading="lazy" src="${ toRelative(this.page.url, url) }" style="--ratio: ${ (displayWidth / displayHeight).toFixed(3) }" width="${ displayWidth }">`
 	})
 
 	// Meta sidecars for `og:image`.

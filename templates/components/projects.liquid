@@ -1,3 +1,11 @@
+<script buildawesome:bucket="components">
+	document.querySelectorAll('img.loading').forEach((img) =>
+		img
+			.decode()
+			.catch(() => {})
+			.finally(() => img.classList.remove('loading'))
+	)
+</script>
 <style buildawesome:bucket="components">
 	details[name="explore"] > ul {
 		--half:  calc((100% - var(--gap)) / 2); /* Never less than two columns. */
@@ -27,6 +35,13 @@
 				img {
 					block-size:   min(100cqi, 100cqi / var(--ratio));
 					inline-size:  min(100cqi, 100cqi * var(--ratio));
+
+					@media (scripting: enabled) {
+						opacity:    var(--opacity, 1);
+						transition: opacity var(--timing) ease-in-out;
+
+						&.loading { --opacity: 0 }
+					}
 				}
 			}
 		}
