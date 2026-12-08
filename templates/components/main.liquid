@@ -1,100 +1,102 @@
 <style buildawesome:bucket="components">
-	body > details:first-of-type {
-		align-self:            stretch;
-		background-color:      var(--background);
-		border-inline-end:     var(--border--solid);
-		display:               grid;
-		grid-template-columns: auto 1fr;
-		inline-size:           fit-content;
-		max-inline-size:       var(--main);
-		scroll-snap-align:     start; /* When closed! */
-		z-index:               1; /* In front of “Explore” `details`.
+	@scope (body > details:first-of-type) {
+		:scope {
+			align-self:            stretch;
+			background-color:      var(--background);
+			border-inline-end:     var(--border--solid);
+			display:               grid;
+			grid-template-columns: auto 1fr;
+			inline-size:           fit-content;
+			max-inline-size:       var(--main);
+			scroll-snap-align:     start; /* When closed! */
+			z-index:               1; /* In front of “Explore” `details`.
 
-		/* State. */
-		&[open] {
-			--cover: visible;
-			--info:  hidden;
+			/* State. */
+			&[open] {
+				--cover: visible;
+				--info:  hidden;
 
-			@media (width < 28em) {
-				--divider: none;
-				--sidebar: 0;
-			}
-		}
-
-		/* The sidebar. */
-		> summary {
-			--size:  var(--size--small);
-
-			align-items:       center;
-			block-size:        100vh;
-			display:           grid;
-			inline-size:       var(--sidebar);
-			inset-block-start: 0;
-			justify-items:     end;
-			overflow:          clip;
-			padding-block:     var(--corners--left);
-			position:          sticky;
-
-			/* Labels. */
-			p {
-				grid-area:    1 / 1;
-				padding:      1cap;
-				white-space:  nowrap;
-				writing-mode: sideways-lr;
-
-				/* When closed. */
-				&:first-child {
-					align-self: start;
-					visibility: var(--info, visible);
-
-					> svg {
-						block-size:          1cap;
-						margin-inline-start: 1ch;
-						stroke-width:        var(--stroke);
-					}
+				@media (width < 28em) {
+					--divider: none;
+					--sidebar: 0;
 				}
+			}
 
-				/* Program label. */
-				&:has(span) {
-					align-self: center;
+			/* The sidebar. */
+			> summary {
+				--size:  var(--size--small);
 
-					span { white-space: inherit }
+				align-items:       center;
+				block-size:        100vh;
+				display:           grid;
+				inline-size:       var(--sidebar);
+				inset-block-start: 0;
+				justify-items:     end;
+				overflow:          clip;
+				padding-block:     var(--corners--left);
+				position:          sticky;
 
-					span:nth-child(1) { display: var(--short) }
-					span:nth-child(2) { display: var(--medium) }
-					span:nth-child(3) { display: var(--long) }
-					span:nth-child(4) { display: var(--full) }
+				/* Labels. */
+				p {
+					grid-area:    1 / 1;
+					padding:      1cap;
+					white-space:  nowrap;
+					writing-mode: sideways-lr;
 
-					--short:  inline;
-					--medium: none;
-					--long:   none;
-					--full:   none;
+					/* When closed. */
+					&:first-child {
+						align-self: start;
+						visibility: var(--info, visible);
 
-					@media (height >= 26em) {
-						--short:  none;
-						--medium: inline;
+						> svg {
+							block-size:          1cap;
+							margin-inline-start: 1ch;
+							stroke-width:        var(--stroke);
+						}
 					}
 
-					@media (height >= 36em) {
+					/* Program label. */
+					&:has(span) {
+						align-self: center;
+
+						span { white-space: inherit }
+
+						span:nth-child(1) { display: var(--short) }
+						span:nth-child(2) { display: var(--medium) }
+						span:nth-child(3) { display: var(--long) }
+						span:nth-child(4) { display: var(--full) }
+
+						--short:  inline;
 						--medium: none;
-						--long:   inline;
-					}
-
-					@media (height >= 46em) {
 						--long:   none;
-						--full:   inline;
+						--full:   none;
+
+						@media (height >= 26em) {
+							--short:  none;
+							--medium: inline;
+						}
+
+						@media (height >= 36em) {
+							--medium: none;
+							--long:   inline;
+						}
+
+						@media (height >= 46em) {
+							--long:   none;
+							--full:   inline;
+						}
 					}
 				}
 			}
-		}
 
-		main {
-			border-inline-start: var(--divider, var(--border--solid));
-			display:             grid;
-			overflow:            clip;
-			padding:             var(--gutter);
-			padding-block-end:   var(--spacing);
-			row-gap:             var(--spacing);
+			main {
+				border-inline-start: var(--divider, var(--border--solid));
+				display:             grid;
+				overflow:            clip;
+				padding:             var(--gutter);
+				padding-block-end:   var(--spacing);
+				row-gap:             var(--spacing);
+			}
 		}
 	}
 </style>

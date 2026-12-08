@@ -1,88 +1,90 @@
 <style buildawesome:bucket="components">
-	main > nav {
-		--size: var(--size--medium);
+	@scope (main > nav) {
+		:scope {
+			--size: var(--size--medium);
 
-		column-gap:            var(--alley);
-		display:               grid;
-		grid-template-columns: var(--columns);
-		row-gap:               var(--line);
+			column-gap:            var(--alley);
+			display:               grid;
+			grid-template-columns: var(--columns);
+			row-gap:               var(--line);
 
-		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
+			@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 
-		/* Title. */
-		> h2 {
-			--wrap: balance;
+			/* Title. */
+			> h2 {
+				--wrap: balance;
 
-			margin-inline-end: var(--gutter); /* Avoid bingoing. */
+				margin-inline-end: var(--gutter); /* Avoid bingoing. */
 
-			/* “Outlined” program name. */
-			strong {
-				-webkit-text-fill-color:   var(--background);
-				-webkit-text-stroke-color: var(--color);
-				-webkit-text-stroke-width: var(--outline);
-			}
-
-			@media (hover: hover) {
-				&:hover {
+				/* “Outlined” program name. */
+				strong {
 					-webkit-text-fill-color:   var(--background);
 					-webkit-text-stroke-color: var(--color);
 					-webkit-text-stroke-width: var(--outline);
 				}
-			}
-		}
-
-		/* Pages proper. */
-		> ul a {
-			--between:   0.5cap;
-			--indicator: 1ex;
-			--extra:     calc(var(--between) + var(--indicator));
-
-			align-items:         end;
-			column-gap:          var(--between);
-			display:             flex;
-			margin-inline-start: calc(-1 * var(--shift));
-
-			&::before {
-				background-color: var(--background);
-				block-size:       var(--indicator);
-				border-radius:    50%;
-				box-shadow:       var(--border--shadow);
-				box-sizing:       var(--sizing, content-box);
-				content:          '';
-				display:          var(--current, none);
-				inline-size:      var(--indicator);
-				margin:           calc(-1 * var(--border) / 2);
-				order:            var(--order, 1);
-				padding:          calc(var(--border) / 2);
-			}
-
-			/* Make `:hover` continuous across text/indicator. */
-			span {
-				margin-inline: calc(-1 * var(--between));
-				padding-inline: var(--between);
-			}
-
-			@container style(--columns) { --order: 0 }
-
-			@media (hover: hover) {
-				&:hover {
-					--current: block;
-
-					@container style(--columns) { --shift: var(--extra) }
-				}
-			}
-
-			&[aria-current="page"] {
-				--background: currentColor;
-				--color:      initial;
-				--current:    block;
-
-				@container style(--columns) { --shift: var(--extra) }
 
 				@media (hover: hover) {
 					&:hover {
-						--background: initial;
-						--color:      currentColor;
+						-webkit-text-fill-color:   var(--background);
+						-webkit-text-stroke-color: var(--color);
+						-webkit-text-stroke-width: var(--outline);
+					}
+				}
+			}
+
+			/* Pages proper. */
+			> ul a {
+				--between:   0.5cap;
+				--indicator: 1ex;
+				--extra:     calc(var(--between) + var(--indicator));
+
+				align-items:         end;
+				column-gap:          var(--between);
+				display:             flex;
+				margin-inline-start: calc(-1 * var(--shift));
+
+				&::before {
+					background-color: var(--background);
+					block-size:       var(--indicator);
+					border-radius:    50%;
+					box-shadow:       var(--border--shadow);
+					box-sizing:       var(--sizing, content-box);
+					content:          '';
+					display:          var(--current, none);
+					inline-size:      var(--indicator);
+					margin:           calc(-1 * var(--border) / 2);
+					order:            var(--order, 1);
+					padding:          calc(var(--border) / 2);
+				}
+
+				/* Make `:hover` continuous across text/indicator. */
+				span {
+					margin-inline: calc(-1 * var(--between));
+					padding-inline: var(--between);
+				}
+
+				@container style(--columns) { --order: 0 }
+
+				@media (hover: hover) {
+					&:hover {
+						--current: block;
+
+						@container style(--columns) { --shift: var(--extra) }
+					}
+				}
+
+				&[aria-current="page"] {
+					--background: currentColor;
+					--color:      initial;
+					--current:    block;
+
+					@container style(--columns) { --shift: var(--extra) }
+
+					@media (hover: hover) {
+						&:hover {
+							--background: initial;
+							--color:      currentColor;
+						}
 					}
 				}
 			}

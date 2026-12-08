@@ -1,24 +1,26 @@
 <style buildawesome:bucket="components">
 	/* “Featured” ones with the arrow. */
-	:is(article, dialog) a:where([href]):has(> p + svg) {
-		align-items:     end; /* Arrow at the end for wrapping names. */
-		column-gap:      var(--gutter);
-		display:         flex;
-		justify-content: space-between;
+	@scope (:is(article, dialog) a:where([href]):has(> p + svg)) {
+		:scope {
+			align-items:     end; /* Arrow at the end for wrapping names. */
+			column-gap:      var(--gutter);
+			display:         flex;
+			justify-content: space-between;
 
-		> p + svg {
-			block-size:   1ex;
-			rotate:       var(--rotate);
-			stroke-width: var(--stroke);
-		}
+			> p + svg {
+				block-size:   1ex;
+				rotate:       var(--rotate);
+				stroke-width: var(--stroke);
+			}
 
-		@media (hover: hover) {
-			&:hover {
-				--rotate: -45deg;
+			@media (hover: hover) {
+				&:hover {
+					--rotate: -45deg;
 
-				-webkit-text-fill-color:   var(--background);
-				-webkit-text-stroke-color: var(--color);
-				-webkit-text-stroke-width: var(--outline);
+					-webkit-text-fill-color:   var(--background);
+					-webkit-text-stroke-color: var(--color);
+					-webkit-text-stroke-width: var(--outline);
+				}
 			}
 		}
 	}

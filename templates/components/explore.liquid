@@ -12,143 +12,146 @@
 		// Reset to top; `instant` as `html` is `scroll-behavior: smooth`.
 		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top }))
 	})
+	// TODO `main` often way taller, breaks open/closing.
 
 	// Keep one `open` by blocking closes.
 	explore.addEventListener('click', event =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
 </script>
 <style buildawesome:bucket="components">
-	body > details:last-of-type {
-		--inset: clamp(1cap, 3vw, var(--gutter));
-		--size:  var(--size--small);
+	@scope(body > details:last-of-type) {
+		:scope {
+			--inset: clamp(1cap, 3vw, var(--gutter));
+			--size:  var(--size--small);
 
-		margin-inline-start: var(--sidebar);
+			margin-inline-start: var(--sidebar);
 
-		/* Park when the `main.liquid` is `open`. */
-		details[open]:first-of-type + & {
-			--controls: hidden;
-			--cta:      visible;
-			--filter:   var(--blur);
-			--position: fixed;
+			/* Park when the `main.liquid` is `open`. */
+			details[open]:first-of-type + & {
+				--controls: hidden;
+				--cta:      visible;
+				--filter:   var(--blur);
+				--position: fixed;
 
-			/* Fade behind address bar in iOS Safari. 🤌 */
-			@supports (-webkit-touch-callout: none) {
-				--fade: linear-gradient(black calc(100dvh - var(--alley)), transparent 100dvh);
+				/* Fade behind address bar in iOS Safari. 🤌 */
+				@supports (-webkit-touch-callout: none) {
+					--fade: linear-gradient(black calc(100dvh - var(--alley)), transparent 100dvh);
 
-				@media (orientation: portrait) { --mask: var(--fade) }
-				@container style(--squat)      { --mask: var(--fade) }
-			}
-
-			@media (hover: hover) {
-				--filter: var(--blur--more);
-
-				&:has(summary:hover) { --filter: var(--blur--less) }
-			}
-		}
-
-		/* Overlay open. */
-		&:has(dialog:modal) { --controls: hidden }
-
-		/* “Explore” CTA. */
-		> summary {
-			aspect-ratio:      1;
-			background-color:  var(--color);
-			border-radius:     100%;
-			display:           grid;
-			inline-size:       fit-content;
-			inset-block-start: var(--inset);
-			inset-inline-end:  var(--inset);
-			padding:           1cap;
-			place-items:       center;
-			position:          fixed;
-			visibility:        var(--cta, hidden);
-			z-index:           2;
-
-			h2 { --color: var(--background) }
-
-			/* Click “cover” over examples. */
-			&::after {
-				content:          '';
-				inline-size:      calc(100vw - var(--main));
-				inset-block:      0;
-				inset-inline-end: 0;
-				position:         fixed;
-			}
-		}
-
-		/* Always show through. */
-		&::details-content { content-visibility: visible }
-
-		/* Projects by year. */
-		> ul {
-			filter:            var(--filter);
-			inset-block-start: var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
-			inset-inline:      0;
-			mask-image:        var(--mask);
-			position:          var(--position);
-			transition:        filter var(--timing) ease-in-out;
-
-			details {
-				&[open] {
-					--color--back: var(--color);
-					--color--fore: var(--background);
+					@media (orientation: portrait) { --mask: var(--fade) }
+					@container style(--squat)      { --mask: var(--fade) }
 				}
 
-				> summary {
-					anchor-name:       --year; /* These will “chain” up to the previous one in the DOM! */
-					background-color:  var(--color--back, var(--background));
-					border-radius:     2cap;
-					box-shadow:        var(--border--shadow);
-					inset-block-start: calc(anchor(end, calc(var(--inset) - 1ex)) + 1ex);
-					inset-inline-end:  calc(var(--inset) + var(--safe--right, 0em));
-					padding:           1cap;
-					position-anchor:   --year;
-					position:          fixed;
-					visibility:        var(--controls, visible);
-					z-index:           1;
+				@media (hover: hover) {
+					--filter: var(--blur--more);
 
-					h3 { --color: var(--color--fore) }
+					&:has(summary:hover) { --filter: var(--blur--less) }
+				}
+			}
 
-					@media (hover: hover) {
-						&:hover {
-							--color--fore: var(--background);
-							--color--back: var(--color);
+			/* Overlay open. */
+			&:has(dialog:modal) { --controls: hidden }
+
+			/* “Explore” CTA. */
+			> summary {
+				aspect-ratio:      1;
+				background-color:  var(--color);
+				border-radius:     100%;
+				display:           grid;
+				inline-size:       fit-content;
+				inset-block-start: var(--inset);
+				inset-inline-end:  var(--inset);
+				padding:           1cap;
+				place-items:       center;
+				position:          fixed;
+				visibility:        var(--cta, hidden);
+				z-index:           2;
+
+				h2 { --color: var(--background) }
+
+				/* Click “cover” over examples. */
+				&::after {
+					content:          '';
+					inline-size:      calc(100vw - var(--main));
+					inset-block:      0;
+					inset-inline-end: 0;
+					position:         fixed;
+				}
+			}
+
+			/* Always show through. */
+			&::details-content { content-visibility: visible }
+
+			/* Projects by year. */
+			> ul {
+				filter:            var(--filter);
+				inset-block-start: var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
+				inset-inline:      0;
+				mask-image:        var(--mask);
+				position:          var(--position);
+				transition:        filter var(--timing) ease-in-out;
+
+				details {
+					&[open] {
+						--color--back: var(--color);
+						--color--fore: var(--background);
+					}
+
+					> summary {
+						anchor-name:       --year; /* These will “chain” up to the previous one in the DOM! */
+						background-color:  var(--color--back, var(--background));
+						border-radius:     2cap;
+						box-shadow:        var(--border--shadow);
+						inset-block-start: calc(anchor(end, calc(var(--inset) - 1ex)) + 1ex);
+						inset-inline-end:  calc(var(--inset) + var(--safe--right, 0em));
+						padding:           1cap;
+						position-anchor:   --year;
+						position:          fixed;
+						visibility:        var(--controls, visible);
+						z-index:           1;
+
+						h3 { --color: var(--color--fore) }
+
+						@media (hover: hover) {
+							&:hover {
+								--color--fore: var(--background);
+								--color--back: var(--color);
+							}
 						}
 					}
 				}
 			}
-		}
 
-		/* CC notice. */
-		> aside {
-			--wrap: balance;
+			/* CC notice. */
+			> aside {
+				--wrap: balance;
 
-			align-items: start;
-			column-gap:  var(--gutter);
-			display:     flex;
-			padding:     var(--gutter);
-			visibility:  var(--controls, visible);
+				align-items: start;
+				column-gap:  var(--gutter);
+				display:     flex;
+				padding:     var(--gutter);
+				visibility:  var(--controls, visible);
 
-			/* License badges. */
-			> a {
-				--size: initial;
+				/* License badges. */
+				> a {
+					--size: initial;
 
-				display:      flex;
-				column-gap:   0.25cap;
-				margin-block: -0.125em;
+					display:      flex;
+					column-gap:   0.25cap;
+					margin-block: -0.125em;
 
-				> svg {
-					block-size: 1cap;
-					fill:       var(--color--tint);
+					> svg {
+						block-size: 1cap;
+						fill:       var(--color--tint);
+					}
 				}
-			}
 
-			> p {
-				--color--alias: var(--color--tint);
+				> p {
+					--color--alias: var(--color--tint);
 
-				color: var(--color--tint);
+					color: var(--color--tint);
 
-				* { color: inherit }
+					* { color: inherit }
+				}
 			}
 		}
 	}

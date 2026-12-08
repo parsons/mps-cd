@@ -7,45 +7,47 @@
 	)
 </script>
 <style buildawesome:bucket="components">
-	details[name="explore"] > ul {
-		--half:  calc((100% - var(--gap)) / 2); /* Never less than two columns. */
-		--track: clamp(6rem, hypot(100vw, 100vh) / 7, 18rem);
-		--gap:   clamp(var(--gutter), 5vw, var(--alley));
+	@scope (details[name="explore"] > ul) {
+		:scope {
+			--half:  calc((100% - var(--gap)) / 2); /* Never less than two columns. */
+			--track: clamp(6rem, hypot(100vw, 100vh) / 7, 18rem);
+			--gap:   clamp(var(--gutter), 5vw, var(--alley));
 
-		display:               grid;
-		gap:                   var(--gap);
-		grid-template-columns: repeat(auto-fit, minmax(min(var(--half), var(--track)), 1fr));
-		min-height:            100dvh;
-		padding:               var(--gap);
-		place-content:         center;
-		place-items:           center;
+			display:               grid;
+			gap:                   var(--gap);
+			grid-template-columns: repeat(auto-fit, minmax(min(var(--half), var(--track)), 1fr));
+			min-height:            100dvh;
+			padding:               var(--gap);
+			place-content:         center;
+			place-items:           center;
 
-		@supports (display: grid-lanes) { display: grid-lanes }
+			@supports (display: grid-lanes) { display: grid-lanes }
 
-		> li {
-			container-type:   inline-size;
-			display:          grid;
-			inline-size:      100%;
-			order:            var(--random); /* Visually, each load! */
-			place-items:      center;
+			> li {
+				container-type:   inline-size;
+				display:          grid;
+				inline-size:      100%;
+				order:            var(--random); /* Visually, each load! */
+				place-items:      center;
 
-			> button {
-				display: grid;
+				> button {
+					display: grid;
 
-				img {
-					block-size:   min(100cqi, 100cqi / var(--ratio));
-					inline-size:  min(100cqi, 100cqi * var(--ratio));
+					img {
+						block-size:   min(100cqi, 100cqi / var(--ratio));
+						inline-size:  min(100cqi, 100cqi * var(--ratio));
 
-					@media (scripting: enabled) {
-						opacity:    var(--opacity, 1);
-						transition: opacity var(--timing) ease-in-out;
+						@media (scripting: enabled) {
+							opacity:    var(--opacity, 1);
+							transition: opacity var(--timing) ease-in-out;
 
-						&.loading { --opacity: 0 }
+							&.loading { --opacity: 0 }
+						}
 					}
-				}
 
-				@media (hover: hover) {
-					&:hover + dialog { --title: contents } /* Show titles through. */
+					@media (hover: hover) {
+						&:hover + dialog { --title: contents } /* Show titles through. */
+					}
 				}
 			}
 		}

@@ -1,130 +1,132 @@
 <style buildawesome:bucket="components">
-	dialog {
-		&::backdrop {
-			backdrop-filter:  var(--blur--more);
-			background-color: var(--background--wash);
-		}
-
-		/* Container. */
-		> div {
-			--size: var(--size--medium);
-
-			/* Text minimums. */
-			--block:  11.666rem;
-			--inline: 15rem;
-
-			--areas: 'images' 'description';
-			--rows:  2fr minmax(var(--block), 1fr);
-
-			@media (orientation: landscape) and (width > 35em) {
-				--areas:    'description images';
-				--columns:  minmax(var(--inline), 1fr) 2fr;
-				--rows:     initial;
-				--tuck:     none;
-				--vertical: center;
+	@scope (dialog) {
+		:scope {
+			&::backdrop {
+				backdrop-filter:  var(--blur--more);
+				background-color: var(--background--wash);
 			}
 
-			display:               grid;
-			grid-template-areas:   var(--areas);
-			grid-template-columns: var(--columns);
-			grid-template-rows:    var(--rows);
-			inset:                 0;
-			position:              fixed;
-
-			> figure {
-				display:     grid;
-				opacity:     50%;
-				place-items: center;
-
-				/* TODO Carousel! */
-				&::before { content: 'TKTKTK' }
-			}
-
-			/* Title/links and description. */
-			> section {
-				--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--gutter));
-
-				display:            grid;
-				grid-area:          description;
-				grid-template-rows: min-content 1fr;
-				mask-image:         var(--tuck, linear-gradient(transparent, black var(--gutter)));
-				max-inline-size:    32rem;
-				overflow-y:         auto;
-				padding:            var(--gutter);
-				padding-block-end:  var(--spacer);
-				row-gap:            var(--line--serif);
-				scrollbar-width:    none;
-
-				> hgroup {
-					--wrap: balance;
-
-					display:     grid;
-					row-gap:     var(--lead);
-					text-indent: var(--gutter) hanging;
-				}
-
-				/* Description mimicking `article > p`. */
-				> div {
-					--family:  serif;
-					--leading: var(--leading--serif);
-					--size:    initial;
-					--stroke:  var(--stroke--serif);
-
-					align-content:         var(--vertical, start);
-					align-self:            var(--vertical, start);
-					display:               grid;
-					hyphenate-limit-chars: 5 5 5;
-					hyphens:               auto;
-					row-gap:               var(--line--serif);
-				}
-			}
-
-			/* Close ✕. */
-			> button {
-				inset-block-start: var(--gutter);
-				inset-inline-end:  var(--gutter);
-				position:          fixed;
-
-				> svg {
-					block-size:   1cap;
-					stroke-width: var(--stroke);
-				}
-			}
-		}
-
-		/* Titles “showing through” on `button:hover`. */
-		&:not([open]) {
-			display: var(--title, none);
-
+			/* Container. */
 			> div {
-				display: inherit;
+				--size: var(--size--medium);
 
+				/* Text minimums. */
+				--block:  11.666rem;
+				--inline: 15rem;
+
+				--areas: 'images' 'description';
+				--rows:  2fr minmax(var(--block), 1fr);
+
+				@media (orientation: landscape) and (width > 35em) {
+					--areas:    'description images';
+					--columns:  minmax(var(--inline), 1fr) 2fr;
+					--rows:     initial;
+					--tuck:     none;
+					--vertical: center;
+				}
+
+				display:               grid;
+				grid-template-areas:   var(--areas);
+				grid-template-columns: var(--columns);
+				grid-template-rows:    var(--rows);
+				inset:                 0;
+				position:              fixed;
+
+				> figure {
+					display:     grid;
+					opacity:     50%;
+					place-items: center;
+
+					/* TODO Carousel! */
+					&::before { content: 'TKTKTK' }
+				}
+
+				/* Title/links and description. */
 				> section {
-					display: inherit;
+					--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--gutter));
+
+					display:            grid;
+					grid-area:          description;
+					grid-template-rows: min-content 1fr;
+					mask-image:         var(--tuck, linear-gradient(transparent, black var(--gutter)));
+					max-inline-size:    32rem;
+					overflow-y:         auto;
+					padding:            var(--gutter);
+					padding-block-end:  var(--spacer);
+					row-gap:            var(--line--serif);
+					scrollbar-width:    none;
 
 					> hgroup {
-						--size: var(--size--large);
+						--wrap: balance;
 
-						-webkit-text-fill-color:   var(--background);
-						-webkit-text-stroke-color: var(--color);
-						-webkit-text-stroke-width: var(--outline);
-
-						display:            grid;
-						inset-block-end:    var(--gutter);
-						inset-inline-start: calc(var(--sidebar) + var(--gutter));
-						pointer-events:     none;
-						position:           fixed;
-						z-index:            1;
-
-						* { pointer-events: none }
-
-						svg { display: none }
+						display:     grid;
+						row-gap:     var(--lead);
+						text-indent: var(--gutter) hanging;
 					}
 
-					> *:not(hgroup) { display: none }
+					/* Description mimicking `article > p`. */
+					> div {
+						--family:  serif;
+						--leading: var(--leading--serif);
+						--size:    initial;
+						--stroke:  var(--stroke--serif);
+
+						align-content:         var(--vertical, start);
+						align-self:            var(--vertical, start);
+						display:               grid;
+						hyphenate-limit-chars: 5 5 5;
+						hyphens:               auto;
+						row-gap:               var(--line--serif);
+					}
 				}
 
-				> *:not(section) { display: none }
+				/* Close ✕. */
+				> button {
+					inset-block-start: var(--gutter);
+					inset-inline-end:  var(--gutter);
+					position:          fixed;
+
+					> svg {
+						block-size:   1cap;
+						stroke-width: var(--stroke);
+					}
+				}
+			}
+
+			/* Titles “showing through” on `button:hover`. */
+			&:not([open]) {
+				display: var(--title, none);
+
+				> div {
+					display: inherit;
+
+					> section {
+						display: inherit;
+
+						> hgroup {
+							--size: var(--size--large);
+
+							-webkit-text-fill-color:   var(--background);
+							-webkit-text-stroke-color: var(--color);
+							-webkit-text-stroke-width: var(--outline);
+
+							display:            grid;
+							inset-block-end:    var(--gutter);
+							inset-inline-start: calc(var(--sidebar) + var(--gutter));
+							pointer-events:     none;
+							position:           fixed;
+							z-index:            1;
+
+							* { pointer-events: none }
+
+							svg { display: none }
+						}
+
+						> *:not(hgroup) { display: none }
+					}
+
+					> *:not(section) { display: none }
+				}
 			}
 		}
 	}

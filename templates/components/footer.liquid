@@ -1,67 +1,69 @@
 <style buildawesome:bucket="components">
-	footer {
-		align-items:           start;
-		border-block-start:    var(--border--solid);
-		column-gap:            var(--alley);
-		display:               grid;
-		grid-template-columns: var(--columns);
-		padding-block-start:   var(--alley);
-		row-gap:               var(--alley);
+	@scope (footer) {
+		:scope {
+			align-items:           start;
+			border-block-start:    var(--border--solid);
+			column-gap:            var(--alley);
+			display:               grid;
+			grid-template-columns: var(--columns);
+			padding-block-start:   var(--alley);
+			row-gap:               var(--alley);
 
-		@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
+			@container style(--columns) { --columns: repeat(2, minmax(0, 1fr)) }
 
-		/* Repeated nav. */
-		> nav {
-			--size: var(--size--large);
+			/* Repeated nav. */
+			> nav {
+				--size: var(--size--large);
 
-			grid-column:      1 / -1;
-			margin-block-end: var(--alley);
+				grid-column:      1 / -1;
+				margin-block-end: var(--alley);
 
-			@media (hover: hover) {
-				a:hover {
-					-webkit-text-fill-color:   var(--background);
-					-webkit-text-stroke-color: var(--color);
-					-webkit-text-stroke-width: var(--outline);
+				@media (hover: hover) {
+					a:hover {
+						-webkit-text-fill-color:   var(--background);
+						-webkit-text-stroke-color: var(--color);
+						-webkit-text-stroke-width: var(--outline);
+					}
 				}
 			}
-		}
 
-		/* Blocks. */
-		> :is(aside, section) {
-			--size: var(--size--small);
-			--wrap: balance;
+			/* Blocks. */
+			> :is(aside, section) {
+				--size: var(--size--small);
+				--wrap: balance;
 
-			display: grid;
-			row-gap: var(--line);
+				display: grid;
+				row-gap: var(--line);
 
-			> h2 { --size: initial }
+				> h2 { --size: initial }
 
-			/* License badges. */
+				/* License badges. */
+				> a {
+					--size: initial;
+
+					display:     flex;
+					column-gap:  0.25cap;
+
+					> svg { block-size: 1cap }
+				}
+			}
+
+			> :is(a, aside, section) { margin-inline-end: var(--gutter) } /* Prevent bingoing. */
+
+			/* Logo link. */
 			> a {
-				--size: initial;
-
 				display:     flex;
-				column-gap:  0.25cap;
+				inline-size: fit-content;
 
-				> svg { block-size: 1cap }
+				> svg {
+					inline-size:    100%;
+					max-block-size: 4cap;
+				}
 			}
+
+			/* More space around the logo and colophon. */
+			> :is(a, aside) { margin-block-start:  var(--alley) }
 		}
-
-		> :is(a, aside, section) { margin-inline-end: var(--gutter) } /* Prevent bingoing. */
-
-		/* Logo link. */
-		> a {
-			display:     flex;
-			inline-size: fit-content;
-
-			> svg {
-				inline-size:    100%;
-				max-block-size: 4cap;
-			}
-		}
-
-		/* More space around the logo and colophon. */
-		> :is(a, aside) { margin-block-start:  var(--alley) }
 	}
 </style>
 <footer>
