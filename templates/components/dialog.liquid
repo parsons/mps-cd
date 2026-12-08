@@ -9,8 +9,39 @@
 			background-color: var(--background--wash);
 		}
 
+		/* Titles showing through on `button:hover`. */
+		&:not([open]) {
+			display: var(--dialog, none);
+
+			> hgroup {
+				--size: var(--size--large);
+
+				-webkit-text-fill-color:   var(--background);
+				-webkit-text-stroke-color: var(--color);
+				-webkit-text-stroke-width: var(--outline);
+
+				backdrop-filter:         var(--blur--slight);
+				border-start-end-radius: var(--alley);
+				display:                 grid;
+				inset-block-end:         var(--gutter);
+				inset-block-start:       initial;
+				inset-inline-start:      calc(var(--sidebar) + var(--gutter));
+				margin:                  calc(-1 * var(--alley));
+				mask-composite:          intersect;
+				padding:                 var(--alley);
+				pointer-events:          none;
+				z-index:                 1;
+
+				mask-image:
+					linear-gradient(transparent, black var(--alley)),
+					linear-gradient(to left, transparent, black var(--alley));
+			}
+
+			> *:not(hgroup) { display: none }
+		}
+
 		> hgroup {
-			inset-block-end:    var(--gutter);
+			inset-block-start:  var(--gutter);
 			inset-inline-start: var(--gutter);
 			position:           fixed;
 			display:            grid;

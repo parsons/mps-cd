@@ -29,7 +29,7 @@
 			order:            var(--random); /* Visually, each load! */
 			place-items:      center;
 
-			button {
+			> button {
 				display: grid;
 
 				img {
@@ -42,6 +42,10 @@
 
 						&.loading { --opacity: 0 }
 					}
+				}
+
+				@media (hover: hover) {
+					&:hover + dialog { --dialog: contents } /* Show titles through. */
 				}
 			}
 		}

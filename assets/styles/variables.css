@@ -50,9 +50,11 @@
 
 	--random: random(1, sibling-count(), 1); /* Change (visual) order on load, when possible. */
 
-	--blur:       blur(0.5rem);
-	--blur--less: blur(0.333rem);
-	--blur--more: blur(0.666rem);
+	--blur: blur(0.5rem);
+
+	--blur--slight: blur(0.125rem);
+	--blur--less:   blur(0.333rem);
+	--blur--more:   blur(0.666rem);
 
 	/* Colors. */
 	--color:      black;
