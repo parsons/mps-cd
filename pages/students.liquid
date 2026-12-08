@@ -83,7 +83,7 @@ order: 3
 {% for cohort in students %}
 	<section>
 		<h2 id="{{ cohort.year }}">{{ cohort.year }}</h2>
-		{% render 'people.liquid', people: cohort.students %}
+		{% render 'blocks/people.liquid', people: cohort.students %}
 	</section>
 {% endfor %}
 

@@ -51,7 +51,7 @@
 					{% capture name %}
 						{{- person.first | wordsNobr }} {{ person.last | wordsNobr -}}
 					{% endcapture %}
-					{% render 'link.liquid', title: name, url: person.url, featured: featured %}
+					{% render 'blocks/link.liquid', title: name, url: person.url, featured: featured %}
 				</address>
 			</li>
 		{% endfor %}

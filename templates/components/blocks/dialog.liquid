@@ -140,13 +140,13 @@
 					{% capture title %}
 						{{- project.title -}}
 					{% endcapture %}
-					{% render 'link.liquid', title: title, url: project.url, featured: true %}
+					{% render 'blocks/link.liquid', title: title, url: project.url, featured: true %}
 				</h4>
 				<address>
 					{% capture name %}
 						{{- project.student.first | wordsNobr }} {{ project.student.last | wordsNobr -}}
 					{% endcapture %}
-					{% render 'link.liquid', title: name, url: project.student.url, featured: true %}
+					{% render 'blocks/link.liquid', title: name, url: project.student.url, featured: true %}
 				</address>
 			</hgroup>
 			{% if project.description %}

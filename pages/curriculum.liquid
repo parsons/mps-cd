@@ -71,7 +71,7 @@ order: 1
 						</td>
 						<td>
 							{% assign catalogUrl = links.catalog | append: course.number | remove: ' ' %}
-							{% render 'link.liquid', title: course.title, url: catalogUrl, featured: true %}
+							{% render 'blocks/link.liquid', title: course.title, url: catalogUrl, featured: true %}
 						</td>
 					</tr>
 				{% endfor %}

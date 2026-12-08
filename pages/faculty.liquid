@@ -52,14 +52,14 @@ order: 2
 {{ text.faculty.intro | markdown }}
 <section>
 	{% assign currentFaculty = faculty | where: 'current' %}
-	{% render 'people.liquid', people: currentFaculty, featured: true %}
+	{% render 'blocks/people.liquid', people: currentFaculty, featured: true %}
 	<details>
 		<summary><span>Previous {{ title }}</span>{% inlineSvg 'assets/icons/plus.svg' %}</summary>
 		{% assign previousFaculty = faculty | reject: 'current' %}
-		{% render 'people.liquid', people: previousFaculty %}
+		{% render 'blocks/people.liquid', people: previousFaculty %}
 	</details>
 </section>
 <section>
 	{{ text.faculty.visiting | markdown }}
-	{% render 'people.liquid', people: guests %}
+	{% render 'blocks/people.liquid', people: guests %}
 </section>

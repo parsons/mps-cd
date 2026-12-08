@@ -19,8 +19,8 @@
 	</head>
 	<body>
 		{% unless buildawesomeExcludeFromCollections %}
-			{% include 'info.liquid' %}
-			{% include 'explore.liquid' %}
+			{% include 'sections/info.liquid' %}
+			{% include 'sections/explore.liquid' %}
 		{% else %}
 			{{ content }}
 		{% endunless %}
