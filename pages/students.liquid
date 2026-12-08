@@ -2,33 +2,8 @@
 order: 3
 ---
 
-<script buildawesome:bucket="page">
-	const nav = document.querySelector('article > nav')
-	const years = nav.querySelector('ul')
-
-	// Different row positions mean the years have wrapped, adjust the `sticky` height.
-	const measureNav = () => {
-		const wrapped = years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop
-
-		nav.parentElement.style.setProperty('--sticky', wrapped
-			? `${Math.floor(nav.getBoundingClientRect().height)}px`
-			: '')
-	}
-
-	new ResizeObserver(measureNav).observe(nav)
-
-	// “Polyfill” for `scroll-state(stuck: top)`, below.
-	if (!CSS.supports('container-type: scroll-state')) {
-		const markStuck = () => nav.style.setProperty('--stuck', nav.getBoundingClientRect().top <= 0 ? 'true' : '')
-
-		window.addEventListener('scroll', markStuck, { passive: true })
-		window.addEventListener('resize', markStuck)
-
-		markStuck()
-	}
-</script>
-<style buildawesome:bucket="page">
-	article {
+<style>
+	@scope {
 		--cap:   calc(var(--size--small) * (1rcap / 1rem));
 		--above: var(--cap);
 		--below: var(--cap);
@@ -111,3 +86,29 @@ order: 3
 		{% render 'people.liquid', people: cohort.students %}
 	</section>
 {% endfor %}
+
+<script>
+	const nav = document.currentScript.parentElement.querySelector(':scope > nav')
+	const years = nav.querySelector('ul')
+
+	// Different row positions mean the years have wrapped, adjust the `sticky` height.
+	const measureNav = () => {
+		const wrapped = years.firstElementChild?.offsetTop !== years.lastElementChild?.offsetTop
+
+		nav.parentElement.style.setProperty('--sticky', wrapped
+			? `${Math.floor(nav.getBoundingClientRect().height)}px`
+			: '')
+	}
+
+	new ResizeObserver(measureNav).observe(nav)
+
+	// “Polyfill” for `scroll-state(stuck: top)`.
+	if (!CSS.supports('container-type: scroll-state')) {
+		const markStuck = () => nav.style.setProperty('--stuck', nav.getBoundingClientRect().top <= 0 ? 'true' : '')
+
+		window.addEventListener('scroll', markStuck, { passive: true })
+		window.addEventListener('resize', markStuck)
+
+		markStuck()
+	}
+</script>

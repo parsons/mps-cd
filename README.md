@@ -17,7 +17,7 @@ Our content is fully abstracted and separated into the [`data` folder](data/), o
 
 Pulling from this, our [pages](pages/) are strung together with some [components](templates/components/) using 11ty’s default `.liquid` [template engine](https://www.11ty.dev/docs/languages/liquid/) to generate good, old-fashioned HTML.
 
-Our CSS is all native, too! We pull in a [reset](assets/reset.css), [bundling](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid). We have bundles for styles in the [components](templates/components/) and [pages](pages/) themselves, too. Page styles are inlined only when present; the other bundles use newly-hashed filenames each build. These all use [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). (More to come, here!)
+Our CSS is all native, too! We pull in a [reset](assets/reset.css), using BA to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files. These use [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) with newly-hashed filenames each build. Page-specific styles/overrides are included inline and unlayered on top of these, via [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope).
 
 You will need `pnpm` [on your machine](https://pnpm.io/installation). Then run `pnpm install` once to grab our handful of [build dependencies](package.json).
 

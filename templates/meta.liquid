@@ -1,53 +1,57 @@
 {% comment %} Layout for 600×315, exported @2x. {% endcomment %}
-<style buildawesome:bucket="page">
-	body {
-		block-size: 100vh;
 
-		> header {
-			--size: var(--size--extra);
+<style>
+	@scope {
+		:scope {
+			block-size: 100vh;
 
-			align-content:     center;
-			align-items:       center;
-			background-color:  var(--background);
-			block-size:        inherit;
-			border-inline-end: var(--border--solid);
-			display:           grid;
-			margin-inline-end: 3cap;
-			padding:           1cap;
-			row-gap:           1cap;
-			z-index:           1;
+			> header {
+				--size: var(--size--extra);
 
-			/* “Outlined” program name. */
-			strong {
-				-webkit-text-fill-color:   var(--background);
-				-webkit-text-stroke-color: var(--color);
-				-webkit-text-stroke-width: var(--outline);
+				align-content:     center;
+				align-items:       center;
+				background-color:  var(--background);
+				block-size:        inherit;
+				border-inline-end: var(--border--solid);
+				display:           grid;
+				margin-inline-end: 3cap;
+				padding:           1cap;
+				row-gap:           1cap;
+				z-index:           1;
+
+				/* “Outlined” program name. */
+				strong {
+					-webkit-text-fill-color:   var(--background);
+					-webkit-text-stroke-color: var(--color);
+					-webkit-text-stroke-width: var(--outline);
+				}
+
+				/* Shrink the program when there is a page title. */
+				p + p {
+					--size: var(--size--medium);
+
+					border-block-start:  var(--border--solid);
+					padding-block-start: 1cap;
+					padding-inline-end:  5cap;
+				}
 			}
 
-			/* Shrink the program when there is a page title. */
-			p + p {
-				--size: var(--size--medium);
+			/* Overrides! */
+			> details {
+				--filter:   var(--blur);
+				--position: fixed;
+				--controls: hidden;
 
-				border-block-start:  var(--border--solid);
-				padding-block-start: 1cap;
-				padding-inline-end:  5cap;
+				details[name="explore"] ul { translate: 0 calc(-1 * var(--gap) - var(--gutter)) }
+
+				aside { display: none }
+
+				.loading { --opacity: 1 }
 			}
-		}
-
-		/* Overrides! */
-		> details {
-			--filter:   var(--blur);
-			--position: fixed;
-			--controls: hidden;
-
-			details[name="explore"] ul { translate: 0 calc(-1 * var(--gap) - var(--gutter)) }
-
-			aside { display: none }
-
-			.loading { --opacity: 1 }
 		}
 	}
 </style>
+
 <header>
 	{% if meta.fileSlug %}<p>{{ meta.data.title }}</p>{% endif %}
 	<p>{{ text.schoolShort }} {{ text.program }} <strong>{{ text.concentration }}</strong></p>

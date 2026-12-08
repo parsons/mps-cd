@@ -6,7 +6,7 @@
 	{% renderFile './assets/styles/base.css' %}
 {% endcss %}
 <style>
-	@layer reset, base, components, page;
+	@layer reset, base, components;
 
 	@import url('{{ '/assets/styles/reset.css' | url }}') layer(reset);
 	@import url('{% getBundleFileUrl 'css', 'base' %}') layer(base);
@@ -14,4 +14,3 @@
 
 	@view-transition { navigation: auto }
 </style>
-<style>{% getBundle 'page' %}</style>

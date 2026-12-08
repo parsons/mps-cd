@@ -1,8 +1,9 @@
 ---
 order: 2
 ---
-<style buildawesome:bucket="page">
-	article {
+
+<style>
+	@scope {
 		/* Current. */
 		section:first-of-type {
 			--size: var(--size--medium);
@@ -47,6 +48,7 @@ order: 2
 		}
 	}
 </style>
+
 {{ text.faculty.intro | markdown }}
 <section>
 	{% assign currentFaculty = faculty | where: 'current' %}

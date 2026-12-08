@@ -2,53 +2,55 @@
 order: 1
 ---
 
-<style buildawesome:bucket="page">
-	article table {
-		--display: grid; /* Stacked to start. */
+<style>
+	@scope {
+		table {
+			--display: grid; /* Stacked to start. */
 
-		margin-block-start: var(--spacing--line);
+			margin-block-start: var(--spacing--line);
 
-		tbody {
-			display: var(--display, table-row-group);
-			gap:     var(--line);
+			tbody {
+				display: var(--display, table-row-group);
+				gap:     var(--line);
 
-			tr {
-				--size: var(--size--medium);
+				tr {
+					--size: var(--size--medium);
 
-				display: var(--display, table-row);
-				gap:     var(--lead);
+					display: var(--display, table-row);
+					gap:     var(--lead);
 
-				&:not(:first-of-type) { border-block-start: var(--row) solid transparent }
+					&:not(:first-of-type) { border-block-start: var(--row) solid transparent }
 
-				/* CRN / credits. */
-				td:first-child {
-					--size: var(--size--small);
+					/* CRN / credits. */
+					td:first-child {
+						--size: var(--size--small);
 
-					display:        flex;
-					flex-direction: var(--stack, row);
-					row-gap:        var(--lead);
+						display:        flex;
+						flex-direction: var(--stack, row);
+						row-gap:        var(--lead);
 
-					/* Separator when side-by-side. */
-					p:nth-child(2)::before {
-						content:       var(--separator, '/');
-						margin-inline: 1ex;
+						/* Separator when side-by-side. */
+						p:nth-child(2)::before {
+							content:       var(--separator, '/');
+							margin-inline: 1ex;
+						}
+					}
+
+					/* Course title. */
+					td:last-child {
+						border-inline-start: var(--column) solid transparent;
+						vertical-align:      bottom;
 					}
 				}
-
-				/* Course title. */
-				td:last-child {
-					border-inline-start: var(--column) solid transparent;
-					vertical-align:      bottom;
-				}
 			}
-		}
 
-		@container style(--columns) {
-			--column:    var(--alley);
-			--display:   initial; /* Back to table. */
-			--row:       1cap;
-			--separator: none;
-			--stack:     column;
+			@container style(--columns) {
+				--column:    var(--alley);
+				--display:   initial; /* Back to table. */
+				--row:       1cap;
+				--separator: none;
+				--stack:     column;
+			}
 		}
 	}
 </style>

@@ -40,11 +40,6 @@ export default (config) => {
 		toFileDirectory: 'assets/styles',
 	})
 
-	config.addBundle('page', {
-		bundleHtmlContentFromSelector: 'style[buildawesome:bucket="page"]',
-		transforms: [(content) => `@layer page {\n${content}\n}`],
-	})
-
 	// Component JS, as a file.
 	config.addBundle('scripts', {
 		bundleHtmlContentFromSelector: 'script[buildawesome:bucket="components"]',
@@ -52,8 +47,6 @@ export default (config) => {
 		toFileDirectory: 'assets/scripts',
 	})
 
-	// Small per-page JS, inline.
-	config.addBundle('js', { bundleHtmlContentFromSelector: 'script[buildawesome:bucket="page"]' })
 	// Full rebuilds are needed for re-bundling.
 	config.addWatchTarget('**/*.css', { resetConfig: true })
 	config.addWatchTarget('**/*.js', { resetConfig: true })
