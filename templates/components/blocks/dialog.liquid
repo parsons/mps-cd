@@ -1,3 +1,20 @@
+<script buildawesome:bucket="components">
+	// Safari needs pointer events to scroll the `figure`, but still dismiss clicks on its empty space.
+	if (CSS.supports('font', '-apple-system-body'))
+		document.addEventListener('click', ({ target }) =>
+			target.matches('dialog[closedby="any"]:modal > div > figure') && target.closest('dialog').requestClose())
+
+	// Safari/fallback for “light dismiss;” background pointer events pass through the dialog.
+	if (!('closedBy' in HTMLDialogElement.prototype)) {
+		document.addEventListener('click', (event) => {
+			const dialog = document.querySelector('dialog[closedby="any"]:modal')
+
+			if (dialog
+				&& (event.target === dialog || !dialog.contains(event.target))) dialog.requestClose()
+		})
+	}
+</script>
+
 <style buildawesome:bucket="components">
 	@scope (dialog) {
 		:scope {
@@ -7,6 +24,8 @@
 			&, * { pointer-events: none } /* Click “through” the background to close. */
 
 			a:not(:has(span)), a :is(span, div), button, p, img { pointer-events: auto } /* Only these. */
+
+			@supports (font: -apple-system-body) { figure { pointer-events: auto } } /* Safari needs this for scrolling! */
 
 			/* Container. */
 			> div {
