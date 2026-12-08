@@ -1,5 +1,5 @@
 <script buildawesome:bucket="components">
-	// Park “Explore” when the `main.liquid` “Info” is open.
+	// Park “Explore” when the `info.liquid` “Info” is open.
 	const info = document.querySelector('body > details:first-of-type')
 	const explore = document.querySelector('body > details:last-of-type > ul')
 
@@ -26,7 +26,7 @@
 
 			margin-inline-start: var(--sidebar);
 
-			/* Park when the `main.liquid` is `open`. */
+			/* Park when the `info.liquid` is `open`. */
 			details[open]:first-of-type + & {
 				--controls: hidden;
 				--cta:      visible;
