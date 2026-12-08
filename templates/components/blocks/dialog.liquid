@@ -143,6 +143,9 @@
 
 <dialog closedby="any" id="{{ projectId }}">
 	<div>
+		<button aria-label="Close" command="close" commandfor="{{ projectId }}">
+			{% inlineSvg 'assets/icons/x.svg' %}
+		</button>
 		<figure></figure>
 		<section>
 			<hgroup>
@@ -165,8 +168,5 @@
 				</div>
 			{% endif %}
 		</section>
-		<button aria-label="Close" command="close" commandfor="{{ projectId }}">
-			{% inlineSvg 'assets/icons/x.svg' %}
-		</button>
 	</div>
 </dialog>
