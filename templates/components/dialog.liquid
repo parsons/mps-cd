@@ -72,7 +72,6 @@
 					display:               grid;
 					hyphenate-limit-chars: 5 5 5;
 					hyphens:               auto;
-					margin-inline-end:     var(--bumper);
 					row-gap:               var(--line--serif);
 				}
 			}
@@ -129,14 +128,16 @@
 		<section>
 			<hgroup>
 				<h4>
-					<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
-						{{- project.title | wordSpans -}}
-					</a>
+					{% capture title %}
+						<em>{{- project.title -}}</em>
+					{% endcapture %}
+					{% render 'link.liquid', title: title, url: project.url, featured: true %}
 				</h4>
 				<address>
-					<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
-						{{- project.student.first | wordsNobr | wordSpans }} {{ project.student.last | wordsNobr | wordSpans -}}
-					</a>
+					{% capture name %}
+						{{- project.student.first | wordsNobr }} {{ project.student.last | wordsNobr -}}
+					{% endcapture %}
+					{% render 'link.liquid', title: name, url: project.student.url, featured: true %}
 				</address>
 			</hgroup>
 			{% if project.description %}
