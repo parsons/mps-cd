@@ -61,11 +61,6 @@
 			</button>
 			{% include 'dialog.liquid' %}
 			{% comment %}
-			{% if project.description %}
-				<section>
-					{{ project.description | markdown }}
-				</section>
-			{% endif %}
 			<figure>
 				{% for image in project.images %}
 					{% resizedImg image 120 %}

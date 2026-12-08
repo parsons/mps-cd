@@ -1,7 +1,7 @@
 <style buildawesome:bucket="components">
 	dialog {
 		&::backdrop {
-			backdrop-filter:  var(--blur);
+			backdrop-filter:  var(--blur--more);
 			background-color: var(--background--wash);
 		}
 
@@ -9,46 +9,75 @@
 		> div {
 			--size: var(--size--medium);
 
-			display:            grid;
-			grid-template-rows: 2fr 1fr;
-			inset:              0;
-			position:           fixed;
+			/* Text minimums. */
+			--block:  11.666rem;
+			--inline: 15rem;
 
-			grid-template-areas:
-				'images'
-				'description';
+			--areas: 'images' 'description';
+			--rows:  minmax(0, 100vw) minmax(var(--block), 1fr);
 
-			@media (orientation: landscape) and (width > 39em) {
-				grid-template-columns: 1fr 2fr;
-				grid-template-rows:    initial;
-
-				grid-template-areas:
-					'description images';
+			@media (orientation: landscape) and (width > 35em) {
+				--areas:    'description images';
+				--columns:  minmax(var(--inline), 1fr) minmax(0, 133.333vh);
+				--rows:     initial;
+				--tuck:     none;
+				--vertical: center;
 			}
 
+			display:               grid;
+			grid-template-areas:   var(--areas);
+			grid-template-columns: var(--columns);
+			grid-template-rows:    var(--rows);
+			inset:                 0;
+			position:              fixed;
+
 			> figure {
-				opacity:     50%;
 				display:     grid;
+				opacity:     50%;
 				place-items: center;
 
+				/* TODO Carousel! */
 				&::before { content: 'TKTKTK' }
 			}
 
+			/* Title/links and description. */
 			> section {
+				--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--gutter));
+
 				display:            grid;
 				grid-area:          description;
 				grid-template-rows: min-content 1fr;
+				mask-image:         var(--tuck, linear-gradient(transparent, black var(--gutter)));
 				overflow-y:         auto;
+				padding-block-end:  var(--spacer);
 				padding:            var(--gutter);
-				row-gap:            var(--line);
+				row-gap:            var(--line--serif);
 				scrollbar-width:    none;
 
 				> hgroup {
 					display: grid;
 					row-gap: var(--lead);
 				}
+
+				/* Description mimicking `article > p`. */
+				> div {
+					--family:  serif;
+					--leading: var(--leading--serif);
+					--size:    initial;
+					--stroke:  var(--stroke--serif);
+
+					align-content:         var(--vertical, start);
+					align-self:            var(--vertical, start);
+					display:               grid;
+					hyphenate-limit-chars: 5 5 5;
+					hyphens:               auto;
+					margin-inline-end:     var(--bumper);
+					max-inline-size:       32rem;
+					row-gap:               var(--line--serif);
+				}
 			}
 
+			/* Close ✕. */
 			> button {
 				inset-block-start: var(--gutter);
 				inset-inline-end:  var(--gutter);
@@ -61,7 +90,7 @@
 			}
 		}
 
-		/* Titles showing “through” on `button:hover`. */
+		/* Titles “showing through” on `button:hover`. */
 		&:not([open]) {
 			display: var(--title, none);
 
@@ -110,6 +139,11 @@
 					</a>
 				</address>
 			</hgroup>
+			{% if project.description %}
+				<div>
+					{{ project.description | markdown }}
+				</div>
+			{% endif %}
 		</section>
 		<button aria-label="Close" command="close" commandfor="{{ projectId }}">
 			{% inlineSvg 'assets/icons/x.svg' %}
