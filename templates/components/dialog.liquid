@@ -1,0 +1,34 @@
+<style buildawesome:bucket="components">
+		dialog {
+			--size: var(--size--medium);
+
+			overscroll-behavior: contain;
+
+			&::backdrop {
+				backdrop-filter:  var(--blur);
+				background-color: var(--background--wash);
+			}
+
+			> hgroup {
+				inset-block-end:    var(--gutter);
+				inset-inline-start: var(--gutter);
+				position:           fixed;
+				display:            grid;
+				row-gap:            var(--lead);
+			}
+		}
+</style>
+<dialog closedby="any" id="{{ projectId }}">
+	<hgroup>
+		<h4>
+			<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
+				{{- project.title -}}
+			</a>
+		</h4>
+		<address>
+			<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
+				{{- project.student.first }} {{ project.student.last -}}
+			</a>
+		</address>
+	</hgroup>
+</dialog>

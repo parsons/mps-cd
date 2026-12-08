@@ -51,22 +51,12 @@
 	{% assign shuffledProjects = cohort.projects | shuffle %}
 	{% for project in shuffledProjects %}
 		<li>
-			<button>
+			{%- assign projectId = cohort.year | append: ' ' | append: project.student.first | append: ' ' | append: project.title | slugify -%}
+			<button command="show-modal" commandfor="{{ projectId }}">
 				{% resizedImg project.images[0] 440 %}
 			</button>
+			{% include 'dialog.liquid' %}
 			{% comment %}
-			<hgroup>
-				<h4>
-					<a {%- if project.url %} href="{{ project.url }}"{% endif %}>
-						{{- project.title -}}
-					</a>
-				</h4>
-				<address>
-					<a {%- if project.student.url %} href="{{ project.student.url }}"{% endif %}>
-						{{- project.student.first }} {{ project.student.last -}}
-					</a>
-				</address>
-			</hgroup>
 			{% if project.description %}
 				<section>
 					{{ project.description | markdown }}

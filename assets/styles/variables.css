@@ -61,6 +61,8 @@
 	--color--tint:  color-mix(in srgb, var(--color), transparent );
 	--color--alias: color-mix(in srgb, var(--color), transparent 10%); /* Lighten to match aliasing. */
 
+	--background--wash: color-mix(in srgb, var(--background) 33%, transparent);
+
 	--fades:
 			linear-gradient(155deg, lightcyan, transparent min(75vh, 75vw)) fixed,
 			linear-gradient(25deg, mediumslateblue, aquamarine) fixed
