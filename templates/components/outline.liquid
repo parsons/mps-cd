@@ -1,6 +1,7 @@
 {% comment %} Using an SVG filter for “outlined” `stroke`. Browsers each render this differently! {% endcomment %}
 
 {% assign browsers = 'chrome,firefox,safari' | split: ',' %}
+
 <svg aria-hidden="true" height="0" width="0">
 	{% for browser in browsers %}
 		{% case browser %}
