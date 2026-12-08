@@ -24,8 +24,6 @@
 			--inset: clamp(1cap, 3vw, var(--gutter));
 			--size:  var(--size--small);
 
-			margin-inline-start: var(--sidebar);
-
 			/* Park when the `info.liquid` is `open`. */
 			details[open]:first-of-type + & {
 				--controls: hidden;
@@ -85,12 +83,13 @@
 
 			/* Projects by year. */
 			> ul {
-				filter:            var(--filter);
-				inset-block-start: var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
-				inset-inline:      0;
-				mask-image:        var(--mask);
-				position:          var(--position);
-				transition:        filter var(--timing) ease-in-out;
+				filter:              var(--filter);
+				inset-block-start:   var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
+				inset-inline:        0;
+				margin-inline-start: var(--sidebar);
+				mask-image:          var(--mask);
+				position:            var(--position);
+				transition:          filter var(--timing) ease-in-out;
 
 				details {
 					&[open] {
@@ -127,11 +126,12 @@
 			> aside {
 				--wrap: balance;
 
-				align-items: start;
-				column-gap:  var(--gutter);
-				display:     flex;
-				padding:     var(--gutter);
-				visibility:  var(--controls, visible);
+				align-items:         start;
+				column-gap:          var(--gutter);
+				display:             flex;
+				margin-inline-start: var(--sidebar);
+				padding:             var(--gutter);
+				visibility:          var(--controls, visible);
 
 				/* License badges. */
 				> a {
