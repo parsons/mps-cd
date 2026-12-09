@@ -76,8 +76,7 @@
 <style buildawesome:bucket="components">
 	@scope(body > details:last-of-type) {
 		:scope {
-			--inset: clamp(1cap, 3vw, var(--gutter));
-			--size:  var(--size--small);
+			--size: var(--size--small);
 
 			/* For fading iOS address-bar edge. 🙄 */
 			--fold: calc(100dvh - var(--scroll, 0em));
@@ -116,10 +115,9 @@
 				--size: initial;
 
 				aspect-ratio:      1;
-				background-color:  var(--color);
-				background-color: var(--hover, var(--color));
+				background-color:  var(--hover, var(--color));
 				border-radius:     100%;
-				box-shadow:       var(--border--shadow);
+				box-shadow:        var(--border--shadow);
 				display:           grid;
 				inline-size:       fit-content;
 				inset-block-start: var(--inset);
@@ -262,7 +260,9 @@
 
 </style>
 <details name="main">
-	<summary><h2>{{ text.explore.heading }}</h2></summary>
+	<summary>
+		<h2>{{ text.explore.heading }}</h2>
+	</summary>
 	<ul id="explore">
 		{% for cohort in projects %}
 			<li>

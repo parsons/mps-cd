@@ -41,55 +41,68 @@
 				padding-block:     var(--corners--left);
 				position:          sticky;
 
-				/* Labels. */
-				p {
+				> h2 {
+					--size: initial;
+
+					aspect-ratio:       1;
+					background-color:   var(--hover, var(--color));
+					border-radius:      100%;
+					box-shadow:         var(--border--shadow);
+					color:              var(--background);
+					display:            grid;
+					inline-size:        fit-content;
+					inset-block-end:    var(--inset);
+					inset-inline-start: var(--inset);
+					padding:            1cap;
+					place-items:        center;
+					position:           fixed;
+					visibility:         var(--info, visible);
+					z-index:            1;
+
+					@media (hover: hover) {
+					&:hover { /* On the dot-whack itself. */
+						--hover: var(--background);
+
+						-webkit-text-fill-color:   var(--background);
+						-webkit-text-stroke-color: var(--color);
+						-webkit-text-stroke-width: var(--outline);
+					}
+				}
+				}
+
+				/* Program labels. */
+				> p {
+					align-self:   center;
 					grid-area:    1 / 1;
 					padding:      1cap;
 					white-space:  nowrap;
 					writing-mode: sideways-lr;
 
-					/* When closed. */
-					&:first-child {
-						align-self: start;
-						visibility: var(--info, visible);
+					span { white-space: inherit }
 
-						> svg {
-							block-size:          1cap;
-							margin-inline-start: 1ch;
-							stroke-width:        var(--stroke);
-						}
+					span:nth-child(1) { display: var(--short) }
+					span:nth-child(2) { display: var(--medium) }
+					span:nth-child(3) { display: var(--long) }
+					span:nth-child(4) { display: var(--full) }
+
+					--short:  inline;
+					--medium: none;
+					--long:   none;
+					--full:   none;
+
+					@media (height >= 26em) {
+						--short:  none;
+						--medium: inline;
 					}
 
-					/* Program label. */
-					&:has(span) {
-						align-self: center;
-
-						span { white-space: inherit }
-
-						span:nth-child(1) { display: var(--short) }
-						span:nth-child(2) { display: var(--medium) }
-						span:nth-child(3) { display: var(--long) }
-						span:nth-child(4) { display: var(--full) }
-
-						--short:  inline;
+					@media (height >= 36em) {
 						--medium: none;
+						--long:   inline;
+					}
+
+					@media (height >= 46em) {
 						--long:   none;
-						--full:   none;
-
-						@media (height >= 26em) {
-							--short:  none;
-							--medium: inline;
-						}
-
-						@media (height >= 36em) {
-							--medium: none;
-							--long:   inline;
-						}
-
-						@media (height >= 46em) {
-							--long:   none;
-							--full:   inline;
-						}
+						--full:   inline;
 					}
 				}
 			}
@@ -108,7 +121,7 @@
 
 <details name="main" open>
 	<summary>
-		<p>Info{% inlineSvg 'assets/icons/arrow.svg' %}</p>
+		<h2>Info</h2>
 		<p>
 			<span>{{ text.schoolShort }} – {{ text.programShort }}</span>
 			<span>{{ text.schoolShort }} – {{ text.program }}</span>

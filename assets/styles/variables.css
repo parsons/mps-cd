@@ -31,6 +31,8 @@
 	--spacing:       calc(2 * var(--alley));
 	--spacing--line: calc(var(--spacing) - var(--line--serif)); /* `--spacing` total, in body copy. */
 
+	--inset: clamp(1cap, 3vw, var(--gutter));
+
 	--sidebar: calc(3 * var(--size--small) * (1rcap / 1rem) + var(--safe--left, 0em));
 
 	--main:      min(var(--main--min), var(--main--med), var(--main--max));
