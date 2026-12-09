@@ -6,7 +6,7 @@
 			display:          flex;
 			flex-direction:   var(--direction);
 			gap:              var(--gutter);
-			overflow:         var(--overflow, auto clip);
+			overflow:         auto;
 			padding:          var(--alley);
 			scroll-snap-type: both mandatory;
 			scrollbar-width:  none;
@@ -14,10 +14,7 @@
 			&:has(img:only-child) { justify-content: center }
 
 			/* From `dialog.liquid` media query. */
-			@container style(--rotated) {
-				--direction: column;
-				--overflow:  clip auto;
-			}
+			@container style(--rotated) { --direction: column }
 
 			/* Contain within the largest square that fits the container. */
 			img {
