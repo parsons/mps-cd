@@ -1,11 +1,17 @@
 :where(:root) { -webkit-tap-highlight-color: transparent }
 
-/* Focus. */
+/* Cursor. */
 a:where([href]),
 button,
 summary {
 	cursor: pointer;
+}
 
+/* Focus. */
+a:where([href]),
+button,
+summary,
+figure[tabindex="0"] {
 	&:focus-visible {
 		outline-color: var(--color);
 		outline-style: solid;
