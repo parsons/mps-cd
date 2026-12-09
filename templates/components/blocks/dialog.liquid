@@ -71,17 +71,16 @@
 					/* Make for vertically-centered short ones. */
 					--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--vertical, 0em));
 
-					display:              grid;
-					grid-area:            description;
-					grid-template-rows:   min-content 1fr;
-					inline-size:          100%;
-					justify-self:         center;
-					max-inline-size:      var(--inline--max);
-					padding-block-end:    var(--spacer);
-					padding-block-start:  var(--vertical);
-					padding-inline-end:   var(--horizontal, var(--gutter));
-					padding-inline-start: var(--gutter);
-					row-gap:              var(--line--serif);
+					display:             grid;
+					grid-area:           description;
+					grid-template-rows:  min-content 1fr;
+					inline-size:         100%;
+					justify-self:        center;
+					max-inline-size:     var(--inline--max);
+					padding-block-end:   var(--spacer);
+					padding-block-start: var(--gutter);
+					padding-inline:      var(--gutter);
+					row-gap:             var(--line--serif);
 
 					> hgroup {
 						--wrap: balance;

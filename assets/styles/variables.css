@@ -60,6 +60,7 @@
 	--color:      black;
 	--background: white;
 
+	--color--tinge:  color-mix(in srgb, var(--color) 8%, transparent );
 	--color--tint:  color-mix(in srgb, var(--color), transparent );
 	--color--alias: color-mix(in srgb, var(--color), transparent 10%); /* Lighten to match aliasing. */
 
