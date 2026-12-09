@@ -40,7 +40,7 @@
 	}
 </style>
 
-<ul>
+<ul id="{{ cohort.year }}">
 	{% assign shuffledProjects = cohort.projects | shuffle %}
 	{% for project in shuffledProjects %}
 		<li>
