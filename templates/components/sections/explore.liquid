@@ -117,7 +117,9 @@
 
 				aspect-ratio:      1;
 				background-color:  var(--color);
+				background-color: var(--hover, var(--color));
 				border-radius:     100%;
+				box-shadow:       var(--border--shadow);
 				display:           grid;
 				inline-size:       fit-content;
 				inset-block-start: var(--inset);
@@ -128,7 +130,32 @@
 				visibility:        var(--cta, hidden);
 				z-index:           2;
 
-				h2 { --color: var(--background) }
+				@media (hover: hover) {
+					&:has(h2:hover) { /* On the dot-whack itself. */
+						--hover: var(--background);
+
+						-webkit-text-fill-color:   var(--background);
+						-webkit-text-stroke-color: var(--color);
+						-webkit-text-stroke-width: var(--outline);
+					}
+				}
+
+				h2 {
+					--color: var(--background);
+
+					/* Enlarged `:hover` target. */
+					&::after {
+						aspect-ratio:  1;
+						border-radius: 100%;
+						content:       '';
+						inline-size:   fit-content;
+						inset:         0;
+						margin:        calc(-1 * var(--gutter));
+						padding:       var(--gutter);
+						position:      absolute;
+						z-index:       1;
+					}
+				}
 
 				/* Click “cover” over examples. */
 				&::after {

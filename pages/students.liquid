@@ -87,8 +87,9 @@ order: 3
 					/* Dot-whack. */
 					> a {
 						aspect-ratio:     1;
-						background-color: var(--color);
+						background-color: var(--hover, var(--color));
 						border-radius:    100%;
+						box-shadow:       var(--border--shadow);
 						display:          grid;
 						inline-size:      fit-content;
 						margin:           -0.5ex;
@@ -96,6 +97,16 @@ order: 3
 						place-items:      center;
 
 						p { --color: var(--background) }
+
+						@media (hover: hover) {
+							&:hover{
+								--hover: var(--background);
+
+								-webkit-text-fill-color:   var(--background);
+								-webkit-text-stroke-color: var(--color);
+								-webkit-text-stroke-width: var(--outline);
+							}
+						}
 					}
 				}
 			}
