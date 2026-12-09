@@ -3,11 +3,9 @@ html {
 	scroll-behavior:  var(--scrolling);
 	scrollbar-width:  none;
 
-	/* Prevent background poking into overscroll area.  */
-	&:has(dialog[open]) { overscroll-behavior: none }
-
 	body {
 		background: var(--fades);
+		clip-path:  inset(0); /* Prevent `fixed` stuff from showing in overscroll. */
 		display:    grid;
 
 		> * { grid-area: 1 / 1 } /* Stacked in same place. */
