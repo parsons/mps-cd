@@ -19,7 +19,7 @@ jobs:
     runs-on: macos-latest # For Helvetica `sans-serif` in generated images.
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - name: Checkout repo…
         uses: actions/checkout@v6
@@ -44,6 +44,17 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
       - name: Deploy Pages!
+        id: deployment
+        continue-on-error: true # Artifact listing can lag behind the upload: github.com/actions/deploy-pages/issues/451
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait for artifact listing…
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deploy…
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
