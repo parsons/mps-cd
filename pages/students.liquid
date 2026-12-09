@@ -49,7 +49,7 @@ order: 3
 
 				/* Add a top edge in iOS Safari. 🤌 */
 				@supports (-webkit-touch-callout: none) {
-					@media (orientation: portrait) {
+					@media (orientation: portrait) and (width < 30em) {
 						border-block-start:  var(--border) solid var(--edge, var(--background));
 						padding-block-start: calc(var(--above) - var(--border));
 					}

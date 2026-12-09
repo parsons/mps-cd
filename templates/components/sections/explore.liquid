@@ -181,8 +181,8 @@
 				/* Fade behind address bar in iOS Safari. 🤌 */
 				@supports (-webkit-touch-callout: none) {
 					@container style(--filter) {
-						@media (orientation: portrait) { --mask: var(--fade) }
-						@container style(--squat)      { --mask: var(--fade) }
+						@media (orientation: portrait) and (width < 30em) { --mask: var(--fade) }
+						@container style(--squat)                         { --mask: var(--fade) }
 					}
 				}
 

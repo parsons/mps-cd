@@ -61,8 +61,8 @@
 
 					/* Cinch it down into “liquid glass” negative space.  */
 					@supports (-webkit-touch-callout: none) {
-						@media (orientation: portrait) { --end: 0.5cap }
-						@container style(--squat)      { --end: 0.5cap }
+						@media (orientation: portrait) and (width < 30em) { --end: 0.5cap }
+						@container style(--squat)                         { --end: 0.5cap }
 					}
 
 					@media (hover: hover) {
