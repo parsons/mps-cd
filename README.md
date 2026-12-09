@@ -11,15 +11,36 @@ This is the program site for [Parsons’ Master of Professional Studies in Com
 
 ## The Setup
 
-The site is made with [Build Awesome](https://www.11ty.dev) (née Eleventy).
+You will need `pnpm` [on your machine](https://pnpm.io/installation). Then run `pnpm install` once to grab our handful of [build dependencies](package.json).
 
-Our content is fully abstracted and separated into the [`data` folder](data/), organized in [YAML files](https://www.11ty.dev/docs/data-custom/#yaml) (over JSON) for commenting and syntax forgiveness. Original/high-res project images are included here too, for simplicity—they are then resized, as needed, on build.
+The site is made with [Build Awesome](https://www.11ty.dev) (née Eleventy). The commented [config file](buildawesome.config.js) tells much of our story.
 
-Pulling from this, our [pages](pages/) are strung together with some [components](templates/components/) using 11ty’s default `.liquid` [template engine](https://www.11ty.dev/docs/languages/liquid/) to generate good, old-fashioned HTML.
+### Data
 
-Our CSS is all native, too! We pull in a [reset](assets/reset.css), using BA to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files. These use [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) with newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) on top of these.
+Our content is fully abstracted and separated into the [`data` folder](data/), organized in [YAML files](https://www.11ty.dev/docs/data-custom/#yaml) (over JSON) for commenting and syntax forgiveness—even our [Markdown text strings](data/text.yaml)!
 
-You will need `pnpm` [on your machine](https://pnpm.io/installation). Then run `pnpm install` once to grab our handful of [build dependencies](package.json).
+We don’t need to generate/manage any project lists; files-in-folders builds our BA/11ty [global data](https://www.11ty.dev/docs/data-global/) schema via some [`buildawesomeComputed.js`](data/buildawesomeComputed.js) construction.
+
+Original/high-res project images are included there too, for simplicity—they are then resized, as needed, on build.
+
+### HTML
+
+Pulling from this, our [pages](pages/) are strung together with some [components](templates/components/) using 11ty’s default `.liquid` [template engine](https://www.11ty.dev/docs/languages/liquid/) to generate good, old-fashioned, semantic HTML.
+
+[Pages](pages/) and template [“sections”](templates/components/sections/) are singular/used once; [“blocks”](templates/components/blocks/) are looped/used multiple times. Everything is wrapped through the [`base.liquid`](/templates/base.liquid) layout.
+
+### CSS
+
+Our CSS is all native, too! We pull in a [reset](assets/reset.css), using “BA” just to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files ([like](templates/components/blocks/pages.liquid#L1-L9) [so](templates/components/sections/article.liquid#L1-L50)). These are output to [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) targeting; the bundling gives us newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) [on top](pages/apply.liquid#L5-L42) of these.
+
+Broadly, the site tries to embrace our current, modern CSS *renaissance*: [`@container` queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries), [`@scope` targeting](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope), [`:has()` parent-selection](https://developer.mozilla.org/en-US/docs/Web/CSS/:has), [`anchor-name` positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning), [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹, [`@layer` cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), [`::details-content` visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content), [stock nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting), [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values), [copious variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties), a bit of [`round()`-ing](https://developer.mozilla.org/en-US/docs/Web/CSS/round) and even some [`random()` ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)—thus it will play best with recent, auto-updating Chrome/Safari/Firefox. What a time to be alive!
+
+### JS
+
+Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple](templates/components/sections/explore.liquid#L1-L74) [component-based](templates/components/blocks/dialog.liquid#L1-L49) enhancements, and a little [inline page script](pages/students.liquid#L140-L164).
+
+Javascript is really *optional*, though—our core site functionality should work without it! We make heavy use of recent, native HTML behaviors—[`details` groups](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name), [`dialog` attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes), [`button` commands](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command), etc. towards this. The best JS is the least JS!
+
 
 <br>
 
