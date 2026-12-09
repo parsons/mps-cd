@@ -72,7 +72,7 @@
 				--inline--max: 30rem;
 
 				--areas: 'images' 'description';
-				--rows:  calc(100svh - max(var(--block--min), var(--block--snap))) min-content;
+				--rows:  calc(100svh - max(var(--block--min), var(--block--snap))) minmax(min-content, 1fr);
 
 				@media (orientation: landscape) and (width > 35em) {
 					--areas:      'description images';
