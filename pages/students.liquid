@@ -75,14 +75,14 @@ order: 3
 	<ul>
 		{% for cohort in students %}
 			<li>
-				<a href="#{{ cohort.year }}">{{ cohort.year }}</a>
+				<a href="#{{ cohort.year }}-students">{{ cohort.year }}</a>
 			</li>
 		{% endfor %}
 	</ul>
 </nav>
 {% for cohort in students %}
 	<section>
-		<h2 id="{{ cohort.year }}">{{ cohort.year }}</h2>
+		<h2 id="{{ cohort.year }}-students">{{ cohort.year }}</h2>
 		{% render 'blocks/people.liquid', people: cohort.students %}
 	</section>
 {% endfor %}
