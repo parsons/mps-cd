@@ -210,14 +210,23 @@
 
 			/* CC notice. */
 			> aside {
-				--wrap: balance;
+				--wrap:  balance;
+				--shift: calc(var(--inset) + var(--gutter) + 1cap); /* Clear “Info” dot whack. */
 
 				align-items:         start;
 				column-gap:          var(--gutter);
 				display:             flex;
-				margin-inline-start: var(--sidebar);
+				flex-direction:      var(--direction, column);
+				justify-content:     var(--justify);
+				margin-inline-start: calc(var(--shift, 0em) + var(--sidebar));
 				padding:             var(--gutter);
+				row-gap:             var(--line);
 				visibility:          var(--controls, visible);
+
+				@media (width >= 39em) {
+					--direction: row;
+					--justify:   end;
+				}
 
 				/* License badges. */
 				> a {
@@ -268,12 +277,12 @@
 		{% endfor %}
 	</ul>
 	<aside>
+		{{ text.explore.license | markdown }}
 		<a aria-label="Creative Commons license" href="{{ links.license.student }}" tabindex="-1">
 			{% inlineSvg 'assets/icons/cc.svg' %}
 			{% inlineSvg 'assets/icons/cc--by.svg' %}
 			{% inlineSvg 'assets/icons/cc--nc.svg' %}
 			{% inlineSvg 'assets/icons/cc--nd.svg' %}
 		</a>
-		{{ text.explore.license | markdown }}
 	</aside>
 </details>
