@@ -58,6 +58,19 @@
 	// Keep one `open` by blocking closes.
 	explore.addEventListener('click', (event) =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
+
+	// Update the hash.
+	explore.addEventListener('toggle', ({ target }) => {
+		if (target !== explore && !target.matches('details[name="explore"]')) return
+
+		if (target === explore && !target.open)
+			setHash()
+		else if (explore.open && target.open && !document.querySelector('dialog:modal')) {
+			const cohort = explore.querySelector('details[name="explore"][open] > ul[id]')
+
+			if (cohort) setHash(cohort.id)
+		}
+	}, true)
 </script>
 
 <style buildawesome:bucket="components">

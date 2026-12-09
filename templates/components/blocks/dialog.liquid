@@ -1,4 +1,37 @@
 <script buildawesome:bucket="components">
+	// Close the previous modal; open the linked dialog and its enclosing `details`.
+	const openDialogFromHash = () => {
+		// Match our slugified URL fragments.
+		const dialog = location.hash ? document.getElementById(location.hash.slice(1)) : null
+
+		const openDialog = document.querySelector('dialog:modal')
+
+		if (openDialog && openDialog !== dialog) openDialog.close()
+
+		if (!(dialog instanceof HTMLDialogElement)) return
+
+		for (let details = dialog.closest('details'); details; details = details.parentElement?.closest('details'))
+			details.open = true
+
+		if (!dialog.open) dialog.showModal()
+	}
+
+	// Update the URL when a dialog opens; `toggle` doesn't bubble.
+	document.addEventListener('toggle', ({ target, newState }) => {
+		if (target instanceof HTMLDialogElement && target.id && newState === 'open' && target.open)
+			setHash(target.id)
+	}, true)
+
+	// Restore the cohort year on close, unless navigation already changed the URL.
+	document.addEventListener('close', ({ target }) => {
+		if (!(target instanceof HTMLDialogElement) || target.open || location.hash !== `#${target.id}`) return
+
+		setHash(target.closest('details[name="main"][open] details[name="explore"] > ul[id]')?.id)
+	}, true)
+
+	addEventListener('hashchange', openDialogFromHash)
+	openDialogFromHash()
+
 	// Safari needs pointer events to scroll the `figure`, but still dismiss clicks on its empty space.
 	if (CSS.supports('font', '-apple-system-body'))
 		document.addEventListener('click', ({ target }) =>
