@@ -66,26 +66,33 @@ order: 3
 		}
 
 		section {
+			--size:    var(--size--large);
+			--resolve: calc(2cap + var(--line--serif)); /* Pass down. */
+
 			/* Headings below. */
 			[id] { scroll-margin-block-start: var(--sticky) }
 
 			> * { grid-column: 1 }
 
 			> div {
+				--size: initial;
+
 				&:first-of-type { grid-row: 2 } /* Names. */
 
 				&:last-of-type {
-					margin-block-start: var(--alley);
-					display:            grid;
-					place-content:      center;
 					block-size:         1cap;
+					display:            grid;
 					grid-row:           2;
-					position:           sticky;
-					place-self:         end;
 					inset-block-end:    var(--alley);
+					margin-block-start: var(--resolve);
+					place-content:      center;
+					place-self:         end;
+					position:           sticky;
 
 					/* Dot-whack. */
 					> a {
+						--size: initial;
+
 						aspect-ratio:     1;
 						background-color: var(--hover, var(--color));
 						border-radius:    100%;

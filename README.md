@@ -50,6 +50,7 @@ Broadly, the site tries to embrace our current, modern CSS *renaissance*:
 - [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content)/[`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility)
 - [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹
 - [`color-mix()` blending](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
+- [`@property` computation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property)
 - [Native nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting)
 - [Logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values)
 - [Copious variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
