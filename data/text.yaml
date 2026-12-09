@@ -76,7 +76,7 @@ footer:
   colophon:
     heading: Colophon
     blurb:   |
-      This site was built with the help of Parsons MPS [faculty](/faculty) and [students](/students), past and present.
+      This site was built with the help of Parsons MPS [faculty]({{ '/faculty/' | url }}) and [students]({{ '/students/' | url }}), past and present.
     license: |
       It is licensed under [<nobr>CC BY-NC-SA 4.0</nobr>]({{ links.license.site}}) for personal and educational, non-commercial use. The [source code]({{ links.repo }}) is also available.
 
