@@ -1,16 +1,30 @@
 <script buildawesome:bucket="components">
 	// Park “Explore” when the `info.liquid` “Info” is open.
 	const info = document.querySelector('body > details:first-of-type')
-	const explore = document.querySelector('body > details:last-of-type > ul')
+	const explore = document.querySelector('body > details:last-of-type')
 
-	// Use `click`, not `toggle`; it runs before `open` flips.
-	info.querySelector(':scope > summary').addEventListener('click', () => {
+	// Watch “Info”…
+	info.addEventListener('toggle', ({ oldState }) => {
+		if (!info.open || oldState === 'open') return
+
 		const { top } = explore.getBoundingClientRect()
 
-		explore.style.setProperty('--parked', `${top}px`) // Same value when closing; harmless.
+		document.documentElement.style.setProperty('--scroll', `${top}px`)
+		requestAnimationFrame(() => info.open && scrollTo({ behavior: 'instant', top: 0 }))
+	})
 
-		// Reset to top; `instant` as `html` is `scroll-behavior: smooth`.
-		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: info.open ? 0 : -top }))
+	// Watch “Explore”…
+	explore.addEventListener('toggle', ({ oldState }) => {
+		if (!explore.open || oldState === 'open') return
+
+		const top = parseFloat(document.documentElement.style.getPropertyValue('--scroll')) || 0
+
+		requestAnimationFrame(() => {
+			if (!explore.open || document.querySelector('dialog:modal')) return
+
+			scrollTo({ behavior: 'instant', top: -top })
+			document.documentElement.style.removeProperty('--scroll')
+		})
 	})
 
 	// Watch for changes in `dialog` to pass to `body`.
@@ -20,26 +34,29 @@
 		document.documentElement.style.setProperty('--dialog', `${dialog.getBoundingClientRect().top + scrollY + dialog.scrollHeight}px`)
 	})
 
-	// Park before a dialog opens; restore the same position after it closes.
+	// Park before `dialog` opens; restore the same position after it closes.
 	explore.addEventListener('beforetoggle', (event) => {
 		if (!(event.target instanceof HTMLDialogElement)) return
 
-		const { top } = explore.getBoundingClientRect()
+		const { top } = explore.querySelector(':scope > ul').getBoundingClientRect()
 
 		if (event.newState === 'open') {
-			explore.style.setProperty('--parked', `${top}px`)
+			document.documentElement.style.setProperty('--scroll', `${top}px`)
 			dialogSize.observe(event.target)
 			dialogSize.observe(event.target.firstElementChild)
 		} else {
 			dialogSize.disconnect()
+			document.documentElement.style.removeProperty('--scroll')
 			document.documentElement.style.removeProperty('--dialog')
 		}
 
 		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: event.newState === 'open' ? 0 : -top }))
 	}, true)
 
+	// TODO `main` often way taller, breaks open/closing.
+
 	// Keep one `open` by blocking closes.
-	explore.addEventListener('click', event =>
+	explore.addEventListener('click', (event) =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
 </script>
 
@@ -69,6 +86,14 @@
 			&:has(dialog[open]) {
 				--controls: hidden;
 				--position: fixed;
+				--filter:   var(--blur--more);
+
+
+				/* --fold: 200px; */
+
+				/* --fade: linear-gradient(transparent, black); */
+
+				/* > ul { background-color: red } */
 			}
 
 			/* “Explore” CTA. */
@@ -106,7 +131,7 @@
 			/* Projects by year. */
 			> ul {
 				filter:              var(--filter);
-				inset-block-start:   var(--parked, auto); /* Set by the script above; offsets this to where it was scrolled. */
+				inset-block-start:   var(--scroll, auto); /* Set by the script above; offsets this to where it was scrolled. */
 				inset-inline:        0;
 				margin-inline-start: var(--sidebar);
 				mask-image:          var(--mask);
