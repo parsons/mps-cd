@@ -183,7 +183,7 @@
 
 							display:            grid;
 							inset-block-end:    var(--gutter);
-							inset-inline-start: calc(var(--sidebar) + var(--gutter));
+							inset-inline-start: calc(var(--sidebar) + 1em + var(--gutter)); /* Clear “Info” dot-whack. */
 							pointer-events:     none;
 							position:           fixed;
 							z-index:            1;
