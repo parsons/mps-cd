@@ -18,10 +18,8 @@
 
 			/* Contain within the largest square that fits the container. */
 			img {
-				--limit: min(100cqi, 100cqb); /* Square limit. */
-
-				--block:  min(var(--limit), var(--limit) / var(--ratio));
-				--inline: min(var(--limit), var(--limit) * var(--ratio));
+				--block:  min(100cqb, 100cqi / max(1, var(--ratio))); /* Limit vertical to square. */
+				--inline: calc(var(--block) * var(--ratio));
 
 				--space--inline: calc((100cqi - var(--inline)) / 2);
 
