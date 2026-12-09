@@ -57,6 +57,16 @@
 	explore.addEventListener('click', (event) =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
 
+	// Switch sections with `ESC`, leaving modal dismissal to the browser.
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape' || event.repeat || event.defaultPrevented || document.querySelector('dialog:modal')) return
+
+		const section = info.open ? explore : info
+
+		section.open = true
+		section.querySelector(section === info ? ':scope > summary' : 'details[name="explore"][open] > summary')?.focus({ preventScroll: true })
+	})
+
 	// Update the hash.
 	explore.addEventListener('toggle', ({ target }) => {
 		if (target !== explore && !target.matches('details[name="explore"]')) return
