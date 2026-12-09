@@ -5,10 +5,12 @@
 			background-color:      var(--background);
 			border-inline-end:     var(--border--solid);
 			display:               grid;
+			filter:                var(--filter);
 			grid-template-columns: auto 1fr;
 			inline-size:           fit-content;
 			max-inline-size:       var(--main);
 			scroll-snap-align:     start; /* When closed! */
+			transition:            filter var(--timing) ease-in-out;
 			z-index:               1; /* In front of “Explore” `details`. */
 
 			/* State. */
@@ -21,6 +23,9 @@
 					--sidebar: 0;
 				}
 			}
+
+			/* “Overlay” `dialog.liquid` is open. */
+			&:has(+ details dialog[open]) { --filter: var(--blur--more) }
 
 			/* The sidebar. */
 			> summary {

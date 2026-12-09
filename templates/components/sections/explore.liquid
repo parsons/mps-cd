@@ -66,14 +66,16 @@
 			--inset: clamp(1cap, 3vw, var(--gutter));
 			--size:  var(--size--small);
 
+			/* For fading iOS address-bar edge. 🙄 */
+			--fold: calc(100dvh - var(--scroll, 0em));
+			--fade: linear-gradient(black calc(var(--fold) - var(--alley)), transparent var(--fold));
+
 			/* Park when the `info.liquid` is `open`. */
 			details[open]:first-of-type + & {
 				--controls: hidden;
 				--cta:      visible;
 				--filter:   var(--blur);
 				--position: fixed;
-
-				--fade: linear-gradient(black calc(100dvh - var(--alley)), transparent 100dvh);
 
 				@media (hover: hover) {
 					--filter: var(--blur--more);
