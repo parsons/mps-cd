@@ -210,8 +210,8 @@
 		</button>
 		{% include 'blocks/carousel.liquid' %}
 		<section>
-			<hgroup>
-				<h4 id="{{ projectId }}-title">
+			<hgroup id="{{ projectId }}-title">
+				<h4>
 					{% capture title %}
 						{{- project.title -}}
 					{% endcapture %}

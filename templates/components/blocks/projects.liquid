@@ -45,7 +45,7 @@
 	{% for project in shuffledProjects %}
 		<li>
 			{%- assign projectId = cohort.year | append: ' ' | append: project.student.first | append: ' ' | append: project.title | slugify -%}
-			<button{% unless meta == true %} command="show-modal" commandfor="{{ projectId }}"{% endunless %}>
+			<button{% unless meta == true %} aria-labelledby="{{ projectId }}-title" command="show-modal" commandfor="{{ projectId }}"{% endunless %}>
 				{% resizedImg project.images[0] 440 %}
 			</button>
 			{% unless meta == true %}{% include 'blocks/dialog.liquid' %}{% endunless %}
