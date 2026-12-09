@@ -32,14 +32,14 @@
 				--size: var(--size--medium);
 
 				/* Text limits. */
-				--block--min:  9.25rem;
-				--block--snap: round(33vh, 1.346rem) - 0.2rem; /* Slice a line. */
+				--block--min:  8.9rem;
+				--block--snap: round(33vh, 1.346rem) - 0.55rem; /* Slice a line. */
 
 				--inline--min: 14rem;
 				--inline--max: 30rem;
 
 				--areas: 'images' 'description';
-				--rows:  calc(100vh - max(var(--block--min), var(--block--snap))) min-content;
+				--rows:  calc(100svh - max(var(--block--min), var(--block--snap))) min-content;
 
 				@media (orientation: landscape) and (width > 35em) {
 					--areas:      'description images';
