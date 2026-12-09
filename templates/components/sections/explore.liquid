@@ -227,6 +227,12 @@
 			}
 		}
 	}
+
+	/* Firefox needs it outside `@scope` until 163: https://bugzil.la/2063991 */
+	@supports (-moz-appearance: none) {
+		body > details:last-of-type::details-content { content-visibility: visible }
+	}
+
 </style>
 <details name="main">
 	<summary><h2>{{ text.explore.heading }}</h2></summary>
