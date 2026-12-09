@@ -37,7 +37,7 @@ Pulling from this, our [pages](pages/) are strung together with some [components
 
 ### CSS
 
-Our CSS is all native, too! We pull in a [reset](assets/reset.css), using “BA” just to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files ([like](templates/components/blocks/pages.liquid#L1-L9) [so](templates/components/sections/article.liquid#L1-L50)). These are output to [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) targeting; the bundling gives us newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) [on top](pages/apply.liquid#L5-L42) of these.
+Our CSS is all native, too! We pull in a [reset](assets/styles/reset.css), using “BA” just to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files ([like so](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22%3Cstyle%20buildawesome%3Abucket%3D%5C%22components%5C%22%3E%22&type=code)). These are output to [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) targeting; the bundling gives us newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) [on top](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22%3Cstyle%3E%22&type=code) of these.
 
 Broadly, the site tries to embrace our current, modern CSS *renaissance*:
 
@@ -64,7 +64,7 @@ Broadly, the site tries to embrace our current, modern CSS *renaissance*:
 
 ### JS
 
-Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple](templates/components/sections/explore.liquid#L1-L92) [component-based](templates/components/blocks/dialog.liquid#L1-L49) enhancements, and a little [inline page script](pages/students.liquid#L147-L171).
+Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple component-based](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22%3Cscript%20buildawesome%3Abucket%3D%5C%22components%5C%22%3E%22&type=code) enhancements, and a little [inline page script](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22%3Cscript%3E%22&type=code).
 
 Javascript is really *optional*, though—our core site functionality should work without it! We make heavy use of recent, native HTML behaviors—[`details` groups](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name), [`dialog` attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes), [`button` commands](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command), etc. towards this. The best JS is the least JS!
 
@@ -74,15 +74,15 @@ Javascript is really *optional*, though—our core site functionality should wor
 
 Some other things to note:
 
-- Some JS is used [to update](templates/components/sections/explore.liquid#L80-L91) [the URL](templates/components/blocks/dialog.liquid#L2-L34) with the “Explore” (work examples) state—for sharing and such. On interior pages (like `curriculum/`) we remove the folder name so shared links will open on the landing/index.
+- Some JS is used [to update](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22explore.addEventListener%28%27toggle%27%2C%20%28%7B%20target%20%7D%29%20%3D%3E%20%7B%22&type=code) [the URL](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22const%20openDialogFromHash%20%3D%20%28%29%20%3D%3E%20%7B%22&type=code) with the “Explore” (work examples) state—for sharing and such. On interior pages (like `curriculum/`) we remove the folder name so shared links will open on the landing/index.
 
-- To avoid any ordering decisions/problems/ranking, we [shuffle](https://github.com/parsons/mps-cd/blob/main/buildawesome.config.js#:~:text=config.addFilter%28%27shuffle%27%2C) our [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L49-L50) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L57).
+- To avoid any ordering decisions/problems/ranking, we [shuffle](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22config.addFilter%28%27shuffle%27%2C%20%28items%29%20%3D%3E%20%7B%22&type=code) our [people and projects](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22%7C%20shuffle%20%25%7D%22&type=code) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22--random%3A%20random%281%2C%20sibling-count%28%29%2C%201%29%22&type=code).
 
-- We’re all-in on relative URLs with [`url` and `getBundleUrl`](buildawesome.config.js#L75-L89) filter overrides, for dev/hosting ergonomics/portability. We also get [`SITE_URL`](.github/workflows/build-deploy.yaml#L38) from the Pages CI, so things should “just work.”
+- We’re all-in on [relative URLs](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22const%20toRelative%20%3D%20%28from%2C%20target%29%20%3D%3E%20%7B%22&type=code) with [`url`](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22config.addFilter%28%27url%27%2C%20function%20%28target%29%20%7B%22&type=code) and [`getBundleFileUrl`](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22config.addShortcode%28%27getBundleFileUrl%27%2C%20%28%28%29%20%3D%3E%20%7B%22&type=code) filter overrides, for dev/hosting ergonomics/portability. We also get [`SITE_URL`](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22SITE_URL%22&type=code) from the Pages CI, so things should “just work.”
 
-- No asset production required! Each page [generates](buildawesome.config.js#L144-L155) its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
+- No asset production required! Each page [generates](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22templates%2Fmeta.liquid%22&type=code) its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
 
-- This currently uses a [`macos-latest`](.github/workflows/build-deploy.yaml#L19-L20) CI runner, to get *Helvetica* for the `sans-serif` in the images. This *might* slow down our deploys; using proper `@font-face` later will obviate.
+- This currently uses a [`macos-latest`](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22macos-latest%22&type=code) CI runner, to get *Helvetica* for the `sans-serif` in the images. This *might* slow down our deploys; using proper `@font-face` later will obviate.
 
 - A legacy `favicon.ico` is likewise generated on build from the modern [`favicon.svg`](assets/icons/favicon.svg) using [`png-to-ico`](https://github.com/steambap/png-to-ico)—we’re all code, here.
 
