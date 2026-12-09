@@ -19,9 +19,13 @@ const setHash = (id) => history.replaceState(history.state, '', id
 	? `${siteRoot}${location.search}#${encodeURIComponent(id)}` : pageUrl)
 
 // Fade images in when they load.
-document.querySelectorAll('img.loading').forEach((img) =>
-	img
-		.decode()
-		.catch(() => {})
-		.finally(() => img.classList.remove('loading')),
-)
+document.querySelectorAll('img.loading').forEach((img) => {
+	const reveal = () => img.classList.remove('loading')
+	const fadeIn = () => img.decode().catch(reportError).finally(reveal)
+
+	if (img.complete) return img.naturalWidth ? fadeIn() : reveal()
+
+	// Firefox can reject decode() before a lazy image starts loading.
+	img.addEventListener('load', fadeIn, { once: true })
+	img.addEventListener('error', reveal, { once: true })
+})
