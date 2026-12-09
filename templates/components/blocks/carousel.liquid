@@ -1,13 +1,15 @@
 <style buildawesome:bucket="components">
 	@scope (figure) {
 		:scope {
+			--gap: var(--gutter);
+
 			align-items:      center;
 			container-type:   size;
 			display:          flex;
 			flex-direction:   var(--direction);
-			gap:              var(--gutter);
+			gap:              var(--gap);
 			overflow:         auto;
-			padding:          var(--alley);
+			padding:          calc(var(--gap) + var(--gutter));
 			scroll-snap-type: both mandatory;
 			scrollbar-width:  none;
 
@@ -15,6 +17,12 @@
 
 			/* From `dialog.liquid` media query. */
 			@container style(--rotated) { --direction: column }
+
+			@media (width > 35em) {
+				--gap: var(--alley);
+
+				@media (orientation: landscape) and (height > 60em) { --gap: var(--spacing) }
+			}
 
 			/* Contain within the largest square that fits the container. */
 			img {
