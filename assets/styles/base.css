@@ -3,7 +3,7 @@ html {
 	scroll-behavior:  var(--scrolling);
 	scrollbar-width:  none;
 
-	&::view-transition-group(*) { animation-duration: calc(var(--timing) * 2) }
+	&::view-transition-group(*) { animation-duration: var(--timing) }
 
 	/* Prevent background poking into overscroll area.  */
 	&:has(dialog[open]) { overscroll-behavior: none }

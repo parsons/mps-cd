@@ -73,7 +73,7 @@
 	@media (prefers-reduced-motion: no-preference) {
 		--scrolling: smooth;
 
-		--timing: 200ms;
+		--timing: 333ms;
 	}
 
 	/* Scale down south of `402px` (iPhones 17). */
