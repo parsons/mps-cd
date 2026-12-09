@@ -25,17 +25,40 @@ We don’t need to generate/manage any project lists; files-in-folders builds ou
 
 Original/high-res project images are included there too, for simplicity—they are then resized, as needed, on build.
 
+<br>
+
 ### HTML
 
 Pulling from this, our [pages](pages/) are strung together with some [components](templates/components/) using 11ty’s default `.liquid` [template engine](https://www.11ty.dev/docs/languages/liquid/) to generate good, old-fashioned, semantic HTML.
 
 [Pages](pages/) and template [“sections”](templates/components/sections/) are singular/used once; [“blocks”](templates/components/blocks/) are looped/used multiple times. Everything is wrapped through the [`base.liquid`](/templates/base.liquid) layout.
 
+<br>
+
 ### CSS
 
 Our CSS is all native, too! We pull in a [reset](assets/reset.css), using “BA” just to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files ([like](templates/components/blocks/pages.liquid#L1-L9) [so](templates/components/sections/article.liquid#L1-L50)). These are output to [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) targeting; the bundling gives us newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) [on top](pages/apply.liquid#L5-L42) of these.
 
-Broadly, the site tries to embrace our current, modern CSS *renaissance*: [`@container` queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries), [`@scope` targeting](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope), [`:has()` parent-selection](https://developer.mozilla.org/en-US/docs/Web/CSS/:has), [`anchor-name` positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning), [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹, [`@layer` cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), [`::details-content` visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content), [stock nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting), [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values), [copious variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties), a bit of [`round()`-ing](https://developer.mozilla.org/en-US/docs/Web/CSS/round) and even some [`random()` ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)—thus it will play best with recent, auto-updating Chrome/Safari/Firefox. What a time to be alive!
+Broadly, the site tries to embrace our current, modern CSS *renaissance*:
+
+- [`@container` queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries)
+- [`@scope` targeting](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope)
+- [`@layer` cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer)
+- [`grid-lanes` (née *masonry*)](https://webkit.org/blog/17660/introducing-css-grid-lanes/)
+- [`anchor-name` positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning)
+- [`:has()` parent-selection](https://developer.mozilla.org/en-US/docs/Web/CSS/:has)
+- [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content)/[`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility)
+- [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹
+- [`color-mix()` blending](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
+- [Native nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting)
+- [Logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values)
+- [Copious variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- A bit of [`round()`-ing](https://developer.mozilla.org/en-US/docs/Web/CSS/round)
+- Even some [`random()` ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
+
+…thus it will play best with recent, auto-updating Chrome/Safari/Firefox. What a time to be alive!
+
+<br>
 
 ### JS
 
@@ -43,9 +66,13 @@ Our (pretty minimal) JS follows a similar strategy: some small shared utilities
 
 Javascript is really *optional*, though—our core site functionality should work without it! We make heavy use of recent, native HTML behaviors—[`details` groups](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name), [`dialog` attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes), [`button` commands](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command), etc. towards this. The best JS is the least JS!
 
+<br>
+
 ### Etc.
 
 Some other things to note:
+
+- Some JS is used [to update](templates/components/sections/explore.liquid#L60-L72) [the URL]((templates/components/blocks/dialog.liquid#L2-L34)) with the “Explore” (work examples) state—for sharing and such. On interior pages (like `curriculum/`) we remove the folder name so shared links will open on the landing/index.
 
 - To avoid any ordering decisions/problems/ranking, we [shuffle](buildawesome.config.js#L90-L99) [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L44-L45) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L53).
 
