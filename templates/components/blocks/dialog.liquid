@@ -115,6 +115,13 @@
 					padding-inline:      var(--gutter);
 					row-gap:             var(--line--serif);
 
+					/* No description! */
+					&:has(hgroup:only-child) {
+						align-items:        center;
+						grid-template-rows: 1fr;
+						padding-bottom:     var(--gutter);
+					}
+
 					> hgroup {
 						--wrap: balance;
 
