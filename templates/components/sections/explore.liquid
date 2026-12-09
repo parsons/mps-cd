@@ -263,7 +263,7 @@
 </style>
 <details name="main">
 	<summary><h2>{{ text.explore.heading }}</h2></summary>
-	<ul>
+	<ul id="explore">
 		{% for cohort in projects %}
 			<li>
 				<details {%- if forloop.first %} open{% endif %} name="explore">
