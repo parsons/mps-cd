@@ -53,8 +53,6 @@
 		requestAnimationFrame(() => scrollTo({ behavior: 'instant', top: event.newState === 'open' ? 0 : -top }))
 	}, true)
 
-	// TODO `main` often way taller, breaks open/closing.
-
 	// Keep one `open` by blocking closes.
 	explore.addEventListener('click', (event) =>
 		event.target.closest('details[name="explore"][open] > summary') && event.preventDefault())
@@ -101,13 +99,6 @@
 				--controls: hidden;
 				--position: fixed;
 				--filter:   var(--blur--more);
-
-
-				/* --fold: 200px; */
-
-				/* --fade: linear-gradient(transparent, black); */
-
-				/* > ul { background-color: red } */
 			}
 
 			/* “Explore” CTA. */
