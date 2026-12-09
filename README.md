@@ -48,6 +48,7 @@ Broadly, the site tries to embrace our current, modern CSS *renaissance*:
 - [`anchor-name` positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning)
 - [`:has()` parent-selection](https://developer.mozilla.org/en-US/docs/Web/CSS/:has)
 - [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content)/[`content-visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility)
+- [`interactivity` in CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interactivity)
 - [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹
 - [`color-mix()` blending](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
 - [`@property` computation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property)

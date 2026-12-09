@@ -3,6 +3,13 @@
 	const info = document.querySelector('body > details:first-of-type')
 	const explore = document.querySelector('body > details:last-of-type')
 
+	// Fallback for browsers without CSS inertness on `::details-content`.
+	const updateExploreInert = () =>
+		!CSS.supports('(interactivity: inert) and selector(::details-content)') &&
+		explore.querySelectorAll(':scope > :not(summary)').forEach((element) => element.inert = !explore.open)
+
+	updateExploreInert()
+
 	// Watch “Info”…
 	info.addEventListener('toggle', ({ oldState }) => {
 		if (!info.open || oldState === 'open') return
@@ -15,6 +22,8 @@
 
 	// Watch “Explore”…
 	explore.addEventListener('toggle', ({ oldState }) => {
+		updateExploreInert()
+
 		if (!explore.open || oldState === 'open') return
 
 		const top = parseFloat(document.documentElement.style.getPropertyValue('--scroll')) || 0
@@ -64,6 +73,7 @@
 		const section = info.open ? explore : info
 
 		section.open = true
+		updateExploreInert()
 		section.querySelector(section === info ? ':scope > summary' : 'details[name="explore"][open] > summary')?.focus({ preventScroll: true })
 	})
 
@@ -92,10 +102,11 @@
 
 			/* Park when the `info.liquid` is `open`. */
 			details[open]:first-of-type + & {
-				--controls: hidden;
-				--cta:      visible;
-				--filter:   var(--blur);
-				--position: fixed;
+				--controls:      hidden;
+				--cta:           visible;
+				--filter:        var(--blur);
+				--interactivity: inert;
+				--position:      fixed;
 
 				@media (hover: hover) {
 					--filter: var(--blur--more);
@@ -166,8 +177,11 @@
 				}
 			}
 
-			/* Always show through. */
-			&::details-content { content-visibility: visible }
+
+			&::details-content {
+				content-visibility: visible; /* Always show through. */
+				interactivity:      var(--interactivity, auto); /* But non-interactive until `open`. */
+			}
 
 			/* Projects by year. */
 			> ul {
