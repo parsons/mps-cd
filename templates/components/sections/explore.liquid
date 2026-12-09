@@ -56,13 +56,7 @@
 				--filter:   var(--blur);
 				--position: fixed;
 
-				/* Fade behind address bar in iOS Safari. 🤌 */
-				@supports (-webkit-touch-callout: none) {
-					--fade: linear-gradient(black calc(100dvh - var(--alley)), transparent 100dvh);
-
-					@media (orientation: portrait) { --mask: var(--fade) }
-					@container style(--squat)      { --mask: var(--fade) }
-				}
+				--fade: linear-gradient(black calc(100dvh - var(--alley)), transparent 100dvh);
 
 				@media (hover: hover) {
 					--filter: var(--blur--more);
@@ -118,6 +112,14 @@
 				mask-image:          var(--mask);
 				position:            var(--position);
 				transition:          filter var(--timing) ease-in-out;
+
+				/* Fade behind address bar in iOS Safari. 🤌 */
+				@supports (-webkit-touch-callout: none) {
+					@container style(--filter) {
+						@media (orientation: portrait) { --mask: var(--fade) }
+						@container style(--squat)      { --mask: var(--fade) }
+					}
+				}
 
 				details {
 					&[open] {
