@@ -8,6 +8,16 @@ updateRotation()
 
 screen.orientation?.addEventListener('change', updateRotation)
 
+// Remember this page for returning to Info.
+const pageUrl = location.pathname + location.search
+
+// Bundled scripts live in `assets/scripts/`, including on subdirectory deployments.
+const siteRoot = new URL('../../', import.meta.url).pathname
+
+// Removes folder from URL when browsing “Explore” so sharing goes to index.
+const setHash = (id) => history.replaceState(history.state, '', id
+	? `${siteRoot}${location.search}#${encodeURIComponent(id)}` : pageUrl)
+
 // Fade images in when they load.
 document.querySelectorAll('img.loading').forEach((img) =>
 	img
