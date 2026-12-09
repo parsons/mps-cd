@@ -65,8 +65,42 @@ order: 3
 			}
 		}
 
-		/* Headings below. */
-		section [id] { scroll-margin-block-start: var(--sticky) }
+		section {
+			/* Headings below. */
+			[id] { scroll-margin-block-start: var(--sticky) }
+
+			> * { grid-column: 1 }
+
+			> div {
+				&:first-of-type { grid-row: 2 } /* Names. */
+
+				&:last-of-type {
+					margin-block-start: var(--alley);
+					display:            grid;
+					place-content:      center;
+					block-size:         1cap;
+					grid-row:           2;
+					position:           sticky;
+					place-self:         end;
+					inset-block-end:    var(--alley);
+
+					/* Dot-whack. */
+					> a {
+						aspect-ratio:     1;
+						background-color: var(--color);
+						border-radius:    100%;
+						display:          grid;
+						inline-size:      fit-content;
+						margin:           -0.5ex;
+						padding:          1ex;
+						place-items:      center;
+
+						p { --color: var(--background) }
+					}
+				}
+			}
+
+		}
 	}
 </style>
 
@@ -84,6 +118,11 @@ order: 3
 	<section>
 		<h2 id="{{ cohort.year }}-students">{{ cohort.year }}</h2>
 		{% render 'blocks/people.liquid', people: cohort.students %}
+		<div>
+			<a href="#{{ cohort.year }}">
+				<p>{{ cohort.year }}</p>
+			</a>
+		</div>
 	</section>
 {% endfor %}
 
