@@ -53,6 +53,8 @@ Some other things to note:
 
 - No asset production required! Each page [generates](buildawesome.config.js#L144-L155) its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
 
+- This currently uses a [`macos-latest`](.github/workflows/build-deploy.yaml#L19-L20) CI runner, to get *Helvetica* for the `sans-serif` in the images. This *might* slow down our deploys; using proper `@font-face` later will obviate.
+
 - A legacy `favicon.ico` is likewise generated on build from the modern [`favicon.svg`](assets/icons/favicon.svg) using [`png-to-ico`](https://github.com/steambap/png-to-ico)—we’re all code, here.
 
 - A `robots.txt` and `sitemap.xml` are also generated on deployment, via BA/11ty [virtual templates](https://www.11ty.dev/docs/virtual-templates/).
