@@ -32,18 +32,20 @@
 				--size: var(--size--medium);
 
 				/* Text limits. */
-				--block--min:  11.666rem;
+				--block--min:  9.25rem;
 				--inline--min: 14rem;
 				--inline--max: 30rem;
 
 				--areas: 'images' 'description';
-				--rows:  max(var(--block--min), 66.666vh) min-content;
+				--rows:  min(100vh - var(--block--min), 66.666vh) min-content;
 
 				@media (orientation: landscape) and (width > 35em) {
-					--areas:   'description images';
-					--columns: minmax(var(--inline--min), 1fr) 2fr;
-					--rotated: center;
-					--rows:    initial;
+					--areas:      'description images';
+					--columns:    minmax(var(--inline--min), 1fr) 2fr;
+					--horizontal: none;
+					--rotated:    center;
+					--rows:       initial;
+					--vertical:   var(--gutter);
 				}
 
 				backdrop-filter:       var(--blur--more);
@@ -58,7 +60,7 @@
 				> figure {
 					grid-area:         images;
 					inset-block-start: 0;
-					max-block-size:    100vh;
+					max-block-size:    100dvh;
 					position:          sticky;
 					z-index:           1;
 				}
@@ -66,18 +68,19 @@
 				/* Title/links and description. */
 				> section {
 					/* Make for vertically-centered short ones. */
-					--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--gutter));
+					--spacer: calc(2cap + var(--lead) + var(--line--serif) + var(--vertical, 0em));
 
-					display:             grid;
-					grid-area:           description;
-					grid-template-rows:  min-content 1fr;
-					inline-size:         100%;
-					justify-self:        center;
-					max-inline-size:     var(--inline--max);
-					padding-block-end:   var(--spacer);
-					padding-block-start: var(--gutter);
-					padding-inline:      var(--gutter);
-					row-gap:             var(--line--serif);
+					display:              grid;
+					grid-area:            description;
+					grid-template-rows:   min-content 1fr;
+					inline-size:          100%;
+					justify-self:         center;
+					max-inline-size:      var(--inline--max);
+					padding-block-end:    var(--spacer);
+					padding-block-start:  var(--vertical);
+					padding-inline-end:   var(--horizontal, var(--gutter));
+					padding-inline-start: var(--gutter);
+					row-gap:              var(--line--serif);
 
 					> hgroup {
 						--wrap: balance;
