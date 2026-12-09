@@ -47,7 +47,11 @@ Javascript is really *optional*, though—our core site functionality should wor
 
 Some other things to note:
 
-- No asset production required! Each page generates its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
+- To avoid any ordering decisions/problems/ranking, we [shuffle](buildawesome.config.js#L90-L99) [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L44-L45) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L53).
+
+- We’re all-in on relative URLs with [`url` and `getBundleUrl`](buildawesome.config.js#L75-L89) filter overrides, for dev/hosting ergonomics/portability. We also get [`SITE_URL`](.github/workflows/build-deploy.yaml#L38) from the Pages CI, so things should “just work.”
+
+- No asset production required! Each page [generates](buildawesome.config.js#L144-L155) its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
 
 - A legacy `favicon.ico` is likewise generated on build from the modern [`favicon.svg`](assets/icons/favicon.svg) using [`png-to-ico`](https://github.com/steambap/png-to-ico)—we’re all code, here.
 
