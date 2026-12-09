@@ -51,13 +51,19 @@
 					color:              var(--background);
 					display:            grid;
 					inline-size:        fit-content;
-					inset-block-end:    var(--inset);
+					inset-block-end:    var(--end, var(--inset));
 					inset-inline-start: var(--inset);
 					padding:            1cap;
 					place-items:        center;
 					position:           fixed;
 					visibility:         var(--info, visible);
 					z-index:            1;
+
+					/* Cinch it down into “liquid glass” negative space.  */
+					@supports (-webkit-touch-callout: none) {
+						@media (orientation: portrait) { --end: 0.5cap }
+						@container style(--squat)      { --end: 0.5cap }
+					}
 
 					@media (hover: hover) {
 					&:hover { /* On the dot-whack itself. */
