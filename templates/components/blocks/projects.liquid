@@ -15,6 +15,15 @@
 
 			@supports (display: grid-lanes) { display: grid-lanes }
 
+
+			/* Show titles through with `:focus` or `:hover` (not simultaneously). */
+			@media (hover: hover) {
+				> li > button:focus-visible,
+				&:not(:has(> li > button:focus-visible)) > li > button:hover {
+					+ dialog { --title: contents } /* Show its titles ”through.” */
+				}
+			}
+
 			> li {
 				container-type:   inline-size;
 				display:          grid;
@@ -29,10 +38,6 @@
 					img {
 						block-size:   min(100cqi, 100cqi / var(--ratio));
 						inline-size:  min(100cqi, 100cqi * var(--ratio));
-					}
-
-					@media (hover: hover) {
-						&:hover + dialog { --title: contents } /* Show titles through. */
 					}
 				}
 			}
