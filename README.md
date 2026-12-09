@@ -76,7 +76,7 @@ Some other things to note:
 
 - Some JS is used [to update](templates/components/sections/explore.liquid#L80-L91) [the URL](templates/components/blocks/dialog.liquid#L2-L34) with the “Explore” (work examples) state—for sharing and such. On interior pages (like `curriculum/`) we remove the folder name so shared links will open on the landing/index.
 
-- To avoid any ordering decisions/problems/ranking, we [shuffle](buildawesome.config.js#L90-L99) our [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L49-L50) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L57).
+- To avoid any ordering decisions/problems/ranking, we [shuffle](https://github.com/parsons/mps-cd/blob/main/buildawesome.config.js#:~:text=config.addFilter%28%27shuffle%27%2C) our [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L49-L50) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L57).
 
 - We’re all-in on relative URLs with [`url` and `getBundleUrl`](buildawesome.config.js#L75-L89) filter overrides, for dev/hosting ergonomics/portability. We also get [`SITE_URL`](.github/workflows/build-deploy.yaml#L38) from the Pages CI, so things should “just work.”
 
