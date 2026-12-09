@@ -64,7 +64,7 @@ Broadly, the site tries to embrace our current, modern CSS *renaissance*:
 
 ### JS
 
-Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple](templates/components/sections/explore.liquid#L1-L74) [component-based](templates/components/blocks/dialog.liquid#L1-L49) enhancements, and a little [inline page script](pages/students.liquid#L140-L164).
+Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple](templates/components/sections/explore.liquid#L1-L92) [component-based](templates/components/blocks/dialog.liquid#L1-L49) enhancements, and a little [inline page script](pages/students.liquid#L147-L171).
 
 Javascript is really *optional*, though—our core site functionality should work without it! We make heavy use of recent, native HTML behaviors—[`details` groups](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name), [`dialog` attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes), [`button` commands](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command), etc. towards this. The best JS is the least JS!
 
@@ -74,9 +74,9 @@ Javascript is really *optional*, though—our core site functionality should wor
 
 Some other things to note:
 
-- Some JS is used [to update](templates/components/sections/explore.liquid#L60-L72) [the URL]((templates/components/blocks/dialog.liquid#L2-L34)) with the “Explore” (work examples) state—for sharing and such. On interior pages (like `curriculum/`) we remove the folder name so shared links will open on the landing/index.
+- Some JS is used [to update](templates/components/sections/explore.liquid#L80-L91) [the URL](templates/components/blocks/dialog.liquid#L2-L34) with the “Explore” (work examples) state—for sharing and such. On interior pages (like `curriculum/`) we remove the folder name so shared links will open on the landing/index.
 
-- To avoid any ordering decisions/problems/ranking, we [shuffle](buildawesome.config.js#L90-L99) [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L44-L45) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L53).
+- To avoid any ordering decisions/problems/ranking, we [shuffle](buildawesome.config.js#L90-L99) our [people](templates/components/blocks/people.liquid#L48-L49) and [projects](templates/components/blocks/projects.liquid#L49-L50) each time the site is built. This is also mixed up (visually) each load with some new, fancy [`random()` CSS](assets/styles/variables.css#L57).
 
 - We’re all-in on relative URLs with [`url` and `getBundleUrl`](buildawesome.config.js#L75-L89) filter overrides, for dev/hosting ergonomics/portability. We also get [`SITE_URL`](.github/workflows/build-deploy.yaml#L38) from the Pages CI, so things should “just work.”
 
