@@ -237,20 +237,16 @@
 				--wrap:  balance;
 				--shift: calc(var(--inset) + var(--gutter) + 1cap); /* Clear “Info” dot whack. */
 
-				align-items:         start;
 				column-gap:          var(--gutter);
 				display:             flex;
-				flex-direction:      var(--direction, column);
+				flex-wrap:           wrap;
 				justify-content:     var(--justify);
 				margin-inline-start: calc(var(--shift, 0em) + var(--sidebar));
 				padding:             var(--gutter);
 				row-gap:             var(--line);
 				visibility:          var(--controls, visible);
 
-				@media (width >= 39em) {
-					--direction: row;
-					--justify:   end;
-				}
+				@media (width >= 62em) { --justify: end }
 
 				/* License badges. */
 				> a {
