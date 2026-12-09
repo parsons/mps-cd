@@ -1,5 +1,5 @@
 > [!NOTE]
-> This is an in-progress, ground-up rebuild of the [previous MPS CD site](https://github.com/parsons/mpscd.parsons.edu), for reasons of simplicity, flexibility, and longevity. More to come!
+> This is an in-progress, ground-up rebuild of the [previous MPS CD site](https://github.com/parsons/mpscd.parsons.edu), for reasons of simplicity, flexibility, and longevity. More to come!
 
 <br>
 
@@ -14,6 +14,8 @@ This is the program site for [Parsons’ Master of Professional Studies in Com
 You will need `pnpm` [on your machine](https://pnpm.io/installation). Then run `pnpm install` once to grab our handful of [build dependencies](package.json).
 
 The site is made with [Build Awesome](https://www.11ty.dev) (née Eleventy). The commented [config file](buildawesome.config.js) tells much of our story.
+
+<br>
 
 ### Data
 
@@ -31,15 +33,27 @@ Pulling from this, our [pages](pages/) are strung together with some [components
 
 ### CSS
 
-Our CSS is all native, too! We pull in a [reset](assets/reset.css), using “BA” just to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files ([like](templates/components/blocks/pages.liquid#L1-L9) [so](templates/components/sections/article.liquid#L1-L50)). These are output to [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) targeting; the bundling gives us newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) [on top](pages/apply.liquid#L5-L42) of these.
+Our CSS is all native, too! We pull in a [reset](assets/reset.css), using “BA” just to [bundle](https://www.11ty.dev/docs/plugins/bundle/) the [base styles](assets/styles/) listed in [`styles.liquid`](templates/components/styles.liquid) and at the start of component files ([like](templates/components/blocks/pages.liquid#L1-L9) [so](templates/components/sections/article.liquid#L1-L50)). These are output to [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) and [`@scope`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope) targeting; the bundling gives us newly-hashed filenames each build. Page-specific styles/overrides are included inline (and unlayered) [on top](pages/apply.liquid#L5-L42) of these.
 
-Broadly, the site tries to embrace our current, modern CSS *renaissance*: [`@container` queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries), [`@scope` targeting](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope), [`:has()` parent-selection](https://developer.mozilla.org/en-US/docs/Web/CSS/:has), [`anchor-name` positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning), [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹, [`@layer` cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), [`::details-content` visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content), [stock nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting), [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values), [copious variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties), a bit of [`round()`-ing](https://developer.mozilla.org/en-US/docs/Web/CSS/round) and even some [`random()` ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)—thus it will play best with recent, auto-updating Chrome/Safari/Firefox. What a time to be alive!
+Broadly, the site tries to embrace our current, modern CSS *renaissance*: [`@container` queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries), [`@scope` targeting](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope), [`:has()` parent-selection](https://developer.mozilla.org/en-US/docs/Web/CSS/:has), [`anchor-name` positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning), [`text-box` trimming](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) 🥹, [`@layer` cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), [`::details-content` visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content), [stock nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting), [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values), [copious variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties), a bit of [`round()`-ing](https://developer.mozilla.org/en-US/docs/Web/CSS/round) and even some [`random()` ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)—thus it will play best with recent, auto-updating Chrome/Safari/Firefox. What a time to be alive!
 
 ### JS
 
-Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple](templates/components/sections/explore.liquid#L1-L74) [component-based](templates/components/blocks/dialog.liquid#L1-L49) enhancements, and a little [inline page script](pages/students.liquid#L140-L164).
+Our (pretty minimal) JS follows a similar strategy: some small shared utilities in [`base.js`](assets/scripts/base.js), a bundle for [a couple](templates/components/sections/explore.liquid#L1-L74) [component-based](templates/components/blocks/dialog.liquid#L1-L49) enhancements, and a little [inline page script](pages/students.liquid#L140-L164).
 
 Javascript is really *optional*, though—our core site functionality should work without it! We make heavy use of recent, native HTML behaviors—[`details` groups](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name), [`dialog` attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#attributes), [`button` commands](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command), etc. towards this. The best JS is the least JS!
+
+### Etc.
+
+Some other things to note:
+
+- No asset production required! Each page generates its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
+
+- A legacy `favicon.ico` is likewise generated on build from the modern [`favicon.svg`](assets/icons/favicon.svg) using [`png-to-ico`](https://github.com/steambap/png-to-ico)—we’re all code, here.
+
+- A `robots.txt` and `sitemap.xml` are also generated on deployment, via BA/11ty [virtual templates](https://www.11ty.dev/docs/virtual-templates/).
+
+- Getting the “outline” look on a `stroke` SVG (our big “Apply” button) is unnecessarily complicated. To avoid expanding/baking the path in a new asset, we use an [SVG filter](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/filter) in [`outline.liquid`](templates/components/outline.liquid). (I would *not* recommend this to others.)
 
 
 <br>
