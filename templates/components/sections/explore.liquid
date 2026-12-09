@@ -240,6 +240,7 @@
 					{% include 'blocks/projects.liquid' %}
 				</details>
 			</li>
+			{% if meta == true %}{% break %}{% endif %}
 		{% endfor %}
 	</ul>
 	<aside>

@@ -56,4 +56,4 @@
 	{% if meta.fileSlug %}<p>{{ meta.data.title }}</p>{% endif %}
 	<p>{{ text.schoolShort }} {{ text.program }} <strong>{{ text.concentration }}</strong></p>
 </header>
-{% include 'sections/explore.liquid' %}
+{% include 'sections/explore.liquid', meta: true %}
