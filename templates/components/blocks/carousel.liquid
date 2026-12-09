@@ -20,10 +20,31 @@
 			img {
 				--limit: min(100cqi, 100cqb); /* Square limit. */
 
-				block-size:        min(var(--limit), var(--limit) / var(--ratio));
-				inline-size:       min(var(--limit), var(--limit) * var(--ratio));
+				--block:  min(var(--limit), var(--limit) / var(--ratio));
+				--inline: min(var(--limit), var(--limit) * var(--ratio));
+
+				--space--inline: calc((100cqi - var(--inline)) / 2);
+
+				@container style(--rotated) {
+					--space--block:  calc((100cqb - var(--block)) / 2);
+					--space--inline: initial;
+				}
+
+				block-size:        var(--block);
+				flex-shrink:       0;
+				inline-size:       var(--inline);
 				scroll-snap-align: center;
 				scroll-snap-stop:  always;
+
+				&:first-child {
+					margin-block-start:  var(--space--block);
+					margin-inline-start: var(--space--inline);
+				}
+
+				&:last-child {
+					margin-block-end:  var(--space--block);
+					margin-inline-end: var(--space--inline);
+				}
 			}
 		}
 	}
