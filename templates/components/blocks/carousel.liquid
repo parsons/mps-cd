@@ -58,7 +58,7 @@
 	}
 </style>
 
-<figure>
+<figure aria-labelledby="{{ projectId }}-title" role="region" tabindex="0">
 	{% for image in project.images %}
 		{% resizedImg image 1000 %}
 	{% endfor %}

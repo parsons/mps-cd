@@ -203,7 +203,7 @@
 	}
 </style>
 
-<dialog autofocus closedby="any" id="{{ projectId }}">
+<dialog aria-labelledby="{{ projectId }}-title" autofocus closedby="any" id="{{ projectId }}">
 	<div>
 		<button aria-label="Close" command="close" commandfor="{{ projectId }}">
 			{% inlineSvg 'assets/icons/x.svg' %}
@@ -211,7 +211,7 @@
 		{% include 'blocks/carousel.liquid' %}
 		<section>
 			<hgroup>
-				<h4>
+				<h4 id="{{ projectId }}-title">
 					{% capture title %}
 						{{- project.title -}}
 					{% endcapture %}
