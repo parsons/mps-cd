@@ -82,7 +82,7 @@ Some other things to note:
 
 - No asset production required! Each page [generates](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22templates%2Fmeta.liquid%22%20NOT%20path%3A%2F%5EREADME%5C.md%24%2F&type=code) its own `og:image` through a sidecar [`meta.liquid`](templates/meta.liquid)—which is saved to a PNG, on build, with [Puppeteer](https://pptr.dev/). (Everything is a web page, [indeed](https://typography-interaction-2627.github.io/topic/everything/)!)
 
-- This currently uses a [`macos-latest`](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22macos-latest%22%20NOT%20path%3A%2F%5EREADME%5C.md%24%2F&type=code) CI runner, to get *Helvetica* for the `sans-serif` in the images. This *might* slow down our deploys; using proper `@font-face` later will obviate.
+- This currently uses a [`macos-latest`](https://github.com/search?q=repo%3Aparsons%2Fmps-cd%20content%3A%22macos-latest%22%20NOT%20path%3A%2F%5EREADME%5C.md%24%2F&type=code) CI runner, to get *Helvetica* for the `sans-serif` in the images. This seems to cause intermittent failures, [GitHub-side](https://github.com/actions/runner/issues/4833); using proper `@font-face` later will likely obviate.
 
 - A legacy `favicon.ico` is likewise generated on build from the modern [`favicon.svg`](assets/icons/favicon.svg) using [`png-to-ico`](https://github.com/steambap/png-to-ico)—we’re all code, here.
 
