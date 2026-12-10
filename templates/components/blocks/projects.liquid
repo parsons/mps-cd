@@ -12,9 +12,14 @@
 			padding:               var(--gap);
 			place-content:         center;
 			place-items:           center;
+			transition:            --preview 0s var(--delay, var(--timing)) allow-discrete; /* Delay titles until blur stops repositioning them. */
 
 			@supports (display: grid-lanes) { display: grid-lanes }
 
+			&:has(dialog[open]) {
+				--delay:   none;
+				--preview: hidden;
+			}
 
 			/* Show titles through with `:focus` or `:hover` (not simultaneously). */
 			@media (hover: hover) {
