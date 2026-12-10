@@ -235,18 +235,26 @@
 			/* CC notice. */
 			> aside {
 				--wrap:  balance;
-				--shift: calc(var(--inset) + var(--gutter) + 1cap); /* Clear “Info” dot whack. */
+				--shift: calc(var(--inset) + var(--gutter) + 2cap); /* Clear “Info” dot whack. */
 
 				column-gap:          var(--gutter);
 				display:             flex;
-				flex-wrap:           wrap;
+				flex-direction:      var(--direction, column);
 				justify-content:     var(--justify);
 				margin-inline-start: calc(var(--shift, 0em) + var(--sidebar));
 				padding:             var(--gutter);
 				row-gap:             var(--line);
 				visibility:          var(--controls, visible);
 
-				@media (width >= 62em) { --justify: end }
+				> p { max-inline-size: var(--inline) }
+
+				@media (width >= 39em) {
+					--direction: row;
+					--inline:    28em;
+					--justify:   end;
+				}
+
+				@media (width >= 62em) { --inline: initial }
 
 				/* License badges. */
 				> a {
