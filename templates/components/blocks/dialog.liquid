@@ -128,7 +128,6 @@
 						display:     grid;
 						row-gap:     var(--lead);
 						text-indent: var(--gutter) hanging;
-						visibility:  var(--preview, visible);
 					}
 
 					/* Description mimicking `article > p`. */
@@ -190,6 +189,7 @@
 							inset-inline-start: calc(var(--sidebar) + var(--gutter));
 							pointer-events:     none;
 							position:           fixed;
+							visibility:         var(--preview, visible);
 							z-index:            1;
 
 							* { pointer-events: none }
