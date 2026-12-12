@@ -196,13 +196,32 @@
 
 							svg { display: none }
 
-							/* Covers for “high-contrast.” */
-							@container not style(--blur) {
-								span {
-									background-color: var(--color);
-									margin:           calc(-1 * var(--lead) / 2);
-									mix-blend-mode:   screen;
-									padding:          calc(var(--lead) / 2);
+							span {
+								position: relative;
+
+								/* Blur behind. */
+								&::before {
+									backdrop-filter: var(--blur--less);
+									content:         '';
+									inset:           0;
+									margin:          calc(-1 * var(--lead));
+									mask-composite:  intersect;
+									padding:         var(--lead);
+									position:        absolute;
+									z-index:         -1;
+
+									/* Feathered edges. */
+									mask-image:
+										linear-gradient(to right, transparent, black var(--lead), black calc(100% - var(--lead)), transparent),
+										linear-gradient(to bottom, transparent, black var(--lead), black calc(100% - var(--lead)), transparent);
+
+									/* Covers for “high-contrast.” */
+									@container not style(--blur) {
+										backdrop-filter:  initial;
+										background-color: var(--color);
+										mix-blend-mode:   screen;
+										mask:             none;
+									}
 								}
 							}
 						}
