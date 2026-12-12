@@ -201,7 +201,7 @@
 
 								/* Blur behind. */
 								&::before {
-									backdrop-filter: var(--blur--less);
+									backdrop-filter: var(--blur);
 									content:         '';
 									inset:           0;
 									margin:          calc(-1 * var(--lead));
@@ -212,8 +212,8 @@
 
 									/* Feathered edges. */
 									mask-image:
-										linear-gradient(to right, transparent, black var(--lead), black calc(100% - var(--lead)), transparent),
-										linear-gradient(to bottom, transparent, black var(--lead), black calc(100% - var(--lead)), transparent);
+										linear-gradient(to right, transparent, black 1cap, black calc(100% - 1cap), transparent),
+										linear-gradient(to bottom, transparent, black 1cap, black calc(100% - 1cap), transparent);
 
 									/* Covers for “high-contrast.” */
 									@container not style(--blur) {
