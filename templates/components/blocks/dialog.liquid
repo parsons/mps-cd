@@ -195,6 +195,16 @@
 							* { pointer-events: none }
 
 							svg { display: none }
+
+							/* Covers for “high-contrast.” */
+							@container not style(--blur) {
+								span {
+									background-color: var(--color);
+									margin:           calc(-1 * var(--lead) / 2);
+									mix-blend-mode:   screen;
+									padding:          calc(var(--lead) / 2);
+								}
+							}
 						}
 
 						> *:not(hgroup) { display: none }
