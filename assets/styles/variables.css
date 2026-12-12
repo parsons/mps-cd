@@ -56,31 +56,42 @@
 
 	--random: random(1, sibling-count(), 1); /* Change (visual) order on load, when possible. */
 
-	--blur: blur(0.5rem);
-
-	--blur--slight: blur(0.125rem);
-	--blur--less:   blur(0.333rem);
-	--blur--more:   blur(0.666rem);
-
-	/* Colors. */
+	/* Colors/effects (default high-contrast). */
 	--color:      black;
 	--background: white;
 
-	--color--tinge: color-mix(in srgb, var(--color) 8%, transparent);
-	--color--tint:  color-mix(in srgb, var(--color),    transparent);
-	--color--alias: color-mix(in srgb, var(--color),    transparent 10%); /* Lighten to match aliasing. */
+	--color--tinge: #999;
+	--color--tint:  var(--color);
+	--color--alias: var(--color);
 
-	--background--wash: color-mix(in srgb, var(--background), transparent);
+	--background--wash: white;
 
-	--fades:
-			linear-gradient(155deg, lightcyan, transparent min(75vh, 75vw)) fixed,
-			linear-gradient(25deg, mediumslateblue, aquamarine) fixed
-		;
+	--fades: var(--color--tinge);
 
+	/* User prefs. */
 	@media (prefers-reduced-motion: no-preference) {
 		--scrolling: smooth;
 
 		--timing: 333ms;
+	}
+
+	@media (prefers-contrast: no-preference) {
+		--blur: blur(0.5rem);
+
+		--blur--slight: blur(0.125rem);
+		--blur--less:   blur(0.333rem);
+		--blur--more:   blur(0.666rem);
+
+		--color--tinge: color-mix(in srgb, var(--color) 7%, transparent);
+		--color--tint:  color-mix(in srgb, var(--color),    transparent);
+		--color--alias: color-mix(in srgb, var(--color),    transparent 10%); /* Lighten to match aliasing. */
+
+		--background--wash: color-mix(in srgb, var(--background), transparent);
+
+		--fades:
+			linear-gradient(155deg, lightcyan, transparent min(75vh, 75vw)) fixed,
+			linear-gradient(25deg, mediumslateblue, aquamarine) fixed
+		;
 	}
 
 	/* Scale down south of `402px` (iPhones 17). */
